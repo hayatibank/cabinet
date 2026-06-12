@@ -54,15 +54,11 @@ const STUB_ORDERS = [
 ];
 
 const ORDER_TABS = [
-  { key: 'all', i18n: 'orders.tab.all', label: 'All' },
-  { key: 'paid', i18n: 'orders.tab.paid', label: 'Paid' },
-  { key: 'refunded', i18n: 'orders.tab.refunded', label: 'Refunded' },
-  { key: 'cancelled', i18n: 'orders.tab.cancelled', label: 'Cancelled' },
-  { key: 'pending', i18n: 'orders.tab.pending', label: 'Pending' },
-  { key: 'failed', i18n: 'orders.tab.failed', label: 'Failed' }
+  { key: 'active', i18n: 'orders.tab.active', label: 'Active', filter: (o) => o.status === 'paid' },
+  { key: 'inactive', i18n: 'orders.tab.inactive', label: 'Inactive', filter: (o) => ['refunded', 'cancelled', 'pending', 'failed'].includes(o.status) }
 ];
 
-let orderActiveTab = 'all';
+let orderActiveTab = 'active';
 
 function t(key, fallback) {
   return window.i18n?.t?.(key) || fallback;
@@ -110,15 +106,19 @@ function card(order) {
   `;
 }
 
-function filteredOrders(tab) {
-  return tab === 'all' ? STUB_ORDERS : STUB_ORDERS.filter(o => o.status === tab);
+function currentTab() {
+  return ORDER_TABS.find(t => t.key === orderActiveTab) || ORDER_TABS[0];
+}
+
+function filteredOrders() {
+  return STUB_ORDERS.filter(currentTab().filter);
 }
 
 function renderOrderList() {
   const list = document.getElementById('orderList');
   if (!list) return;
 
-  const items = filteredOrders(orderActiveTab);
+  const items = filteredOrders();
 
   if (items.length === 0) {
     list.innerHTML = `
@@ -154,7 +154,7 @@ export function renderOrders() {
       `).join('')}
     </div>
     <div class="section-scroll" id="orderList">
-      <div class="order-grid">${filteredOrders(orderActiveTab).map(card).join('')}</div>
+      <div class="order-grid">${filteredOrders().map(card).join('')}</div>
     </div>
   `;
 

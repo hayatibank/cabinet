@@ -581,11 +581,7 @@
   "orders.product.finreport-db-setup": "FinReport DB Setup",
   "orders.product.finreport-platform": "FinReport Platform",
   "orders.product.hayati-money": "Hayati Money",
-  "orders.tab.all": "All",
-  "orders.tab.paid": "Paid",
-  "orders.tab.refunded": "Refunded",
-  "orders.tab.cancelled": "Cancelled",
-  "orders.tab.pending": "Pending",
-  "orders.tab.failed": "Failed",
+  "orders.tab.active": "Active",
+  "orders.tab.inactive": "Inactive",
   "orders.emptyTab": "No orders in this status"
 }

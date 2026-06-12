@@ -529,6 +529,18 @@
     border-radius: 8px;
     text-align: center;
   }
+
+  .sub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+
+  .order-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
 }
 
 /* Cabinet sections (desktop + mobile) */
@@ -604,11 +616,6 @@
   }
 
   /* Subscriptions */
-  .sub-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 12px;
-  }
   .sub-card {
     background: var(--card-bg);
     border: 1px solid var(--border);
@@ -689,11 +696,6 @@
   }
 
   /* Orders */
-  .order-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 12px;
-  }
   .order-card {
     background: var(--card-bg);
     border: 1px solid var(--border);
