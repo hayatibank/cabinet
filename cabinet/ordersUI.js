@@ -5,7 +5,6 @@ const STUB_ORDERS = [
     orderId: 'ORD-20260601-001',
     productId: 'finreport-db-setup',
     nameKey: 'orders.product.finreport-db-setup',
-    nameFallback: 'FinReport DB Setup',
     amount: '19 990 ₽',
     status: 'paid',
     createdAt: '2026-06-01 14:23',
@@ -15,7 +14,6 @@ const STUB_ORDERS = [
     orderId: 'ORD-20260515-002',
     productId: 'finreport-platform',
     nameKey: 'orders.product.finreport-platform',
-    nameFallback: 'FinReport Platform',
     amount: '199 ₽',
     status: 'paid',
     createdAt: '2026-05-15 09:10',
@@ -25,7 +23,6 @@ const STUB_ORDERS = [
     orderId: 'ORD-20260515-003',
     productId: 'hayati-money',
     nameKey: 'orders.product.hayati-money',
-    nameFallback: 'Hayati Money',
     amount: '299 ₽',
     status: 'refunded',
     createdAt: '2026-05-15 09:12',
@@ -35,7 +32,6 @@ const STUB_ORDERS = [
     orderId: 'ORD-20260510-004',
     productId: 'finreport-db-setup',
     nameKey: 'orders.product.finreport-db-setup',
-    nameFallback: 'FinReport DB Setup',
     amount: '19 990 ₽',
     status: 'cancelled',
     createdAt: '2026-05-10 11:00',
@@ -45,7 +41,6 @@ const STUB_ORDERS = [
     orderId: 'ORD-20260420-005',
     productId: 'hayati-money',
     nameKey: 'orders.product.hayati-money',
-    nameFallback: 'Hayati Money',
     amount: '299 ₽',
     status: 'paid',
     createdAt: '2026-04-20 08:30',
@@ -81,7 +76,7 @@ function card(order) {
   return `
     <div class="order-card" data-order-id="${order.orderId}">
       <div class="order-card-header">
-        <span class="order-name">${t(order.nameKey, order.nameFallback)}</span>
+        <span class="order-name">${t(order.nameKey)}</span>
         ${statusBadge(order.status)}
       </div>
       <div class="order-card-body">

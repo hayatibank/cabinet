@@ -4,7 +4,6 @@ const STUB_SUBSCRIPTIONS = [
   {
     productId: 'finreport-platform',
     nameKey: 'subscriptions.product.finreport-platform',
-    nameFallback: 'FinReport Platform',
     price: '199 ₽/мес',
     status: 'active',
     startDate: '2026-05-01',
@@ -14,7 +13,6 @@ const STUB_SUBSCRIPTIONS = [
   {
     productId: 'hayati-money',
     nameKey: 'subscriptions.product.hayati-money',
-    nameFallback: 'Hayati Money',
     price: '299 ₽/мес',
     status: 'expired',
     startDate: '2026-03-15',
@@ -41,7 +39,7 @@ function card(sub) {
   return `
     <div class="sub-card" data-product-id="${sub.productId}">
       <div class="sub-card-header">
-        <span class="sub-name">${t(sub.nameKey, sub.nameFallback)}</span>
+        <span class="sub-name">${t(sub.nameKey)}</span>
         ${statusBadge(sub.status)}
       </div>
       <div class="sub-card-body">
