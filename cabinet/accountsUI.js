@@ -311,6 +311,21 @@ if (typeof window !== 'undefined') {
     if (!restored) {
       await renderAccountsList();
     }
+
+    // Render subscriptions & orders sections (stub data)
+    try {
+      const { renderSubscriptions } = await import('./subscriptionsUI.js');
+      renderSubscriptions();
+    } catch (err) {
+      console.warn('Failed to render subscriptions:', err);
+    }
+
+    try {
+      const { renderOrders } = await import('./ordersUI.js');
+      renderOrders();
+    } catch (err) {
+      console.warn('Failed to render orders:', err);
+    }
   });
 }
 
@@ -331,5 +346,19 @@ if (typeof window !== 'undefined') {
       if (restored) return;
     }
     await renderAccountsList();
+
+    try {
+      const { renderSubscriptions } = await import('./subscriptionsUI.js');
+      renderSubscriptions();
+    } catch (err) {
+      console.warn('Failed to re-render subscriptions:', err);
+    }
+
+    try {
+      const { renderOrders } = await import('./ordersUI.js');
+      renderOrders();
+    } catch (err) {
+      console.warn('Failed to re-render orders:', err);
+    }
   });
 }
