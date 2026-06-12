@@ -529,16 +529,22 @@
     border-radius: 8px;
     text-align: center;
   }
+}
 
-  .cabinet-section {
-    margin-bottom: 24px;
-    padding: 20px;
-    background: rgba(15, 23, 42, 0.5);
-    border-radius: 8px;
-    text-align: left;
-  }
+/* Cabinet sections (desktop + mobile) */
+#cabinetScreen.cabinet-screen-in-account .cabinet-section {
+  display: none;
+}
 
-  .section-heading {
+.cabinet-section {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 8px;
+  text-align: left;
+}
+
+.section-heading {
     font-size: 18px;
     font-weight: 700;
     margin: 0 0 16px 0;
