@@ -575,7 +575,14 @@
   "orders.status.cancelled": "Отменён",
   "orders.product.finreport-db-setup": "FinReport БД Настройка",
   "orders.product.finreport-platform": "FinReport Платформа",
-  "orders.product.hayati-money": "Hayati Money"
+  "orders.product.hayati-money": "Hayati Money",
+  "orders.tab.all": "Все",
+  "orders.tab.paid": "Оплачено",
+  "orders.tab.refunded": "Возврат",
+  "orders.tab.cancelled": "Отменено",
+  "orders.tab.pending": "В обработке",
+  "orders.tab.failed": "Ошибка",
+  "orders.emptyTab": "Нет заказов в этом статусе"
 }
 
 

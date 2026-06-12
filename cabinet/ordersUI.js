@@ -1,4 +1,4 @@
-/* /webapp/cabinet/ordersUI.js v1.0.0 */
+/* /webapp/cabinet/ordersUI.js v1.1.0 */
 
 const STUB_ORDERS = [
   {
@@ -30,30 +30,59 @@ const STUB_ORDERS = [
     status: 'refunded',
     createdAt: '2026-05-15 09:12',
     paymentMethod: 'YooKassa'
+  },
+  {
+    orderId: 'ORD-20260510-004',
+    productId: 'finreport-db-setup',
+    nameKey: 'orders.product.finreport-db-setup',
+    nameFallback: 'FinReport DB Setup',
+    amount: '19 990 ₽',
+    status: 'cancelled',
+    createdAt: '2026-05-10 11:00',
+    paymentMethod: 'YooKassa'
+  },
+  {
+    orderId: 'ORD-20260420-005',
+    productId: 'hayati-money',
+    nameKey: 'orders.product.hayati-money',
+    nameFallback: 'Hayati Money',
+    amount: '299 ₽',
+    status: 'paid',
+    createdAt: '2026-04-20 08:30',
+    paymentMethod: 'YooKassa'
   }
 ];
+
+const ORDER_TABS = [
+  { key: 'all', i18n: 'orders.tab.all', label: 'All' },
+  { key: 'paid', i18n: 'orders.tab.paid', label: 'Paid' },
+  { key: 'refunded', i18n: 'orders.tab.refunded', label: 'Refunded' },
+  { key: 'cancelled', i18n: 'orders.tab.cancelled', label: 'Cancelled' },
+  { key: 'pending', i18n: 'orders.tab.pending', label: 'Pending' },
+  { key: 'failed', i18n: 'orders.tab.failed', label: 'Failed' }
+];
+
+let orderActiveTab = 'all';
 
 function t(key, fallback) {
   return window.i18n?.t?.(key) || fallback;
 }
 
-export function renderOrders() {
-  const container = document.getElementById('ordersSection');
-  if (!container) return;
+const STATUS_MAP = {
+  paid: { cls: 'order-status-paid', key: 'orders.status.paid' },
+  pending: { cls: 'order-status-pending', key: 'orders.status.pending' },
+  failed: { cls: 'order-status-failed', key: 'orders.status.failed' },
+  refunded: { cls: 'order-status-refunded', key: 'orders.status.refunded' },
+  cancelled: { cls: 'order-status-cancelled', key: 'orders.status.cancelled' }
+};
 
-  const statusBadge = (status) => {
-    const map = {
-      paid: { cls: 'order-status-paid', key: 'orders.status.paid' },
-      pending: { cls: 'order-status-pending', key: 'orders.status.pending' },
-      failed: { cls: 'order-status-failed', key: 'orders.status.failed' },
-      refunded: { cls: 'order-status-refunded', key: 'orders.status.refunded' },
-      cancelled: { cls: 'order-status-cancelled', key: 'orders.status.cancelled' }
-    };
-    const entry = map[status] || map.pending;
-    return `<span class="order-status ${entry.cls}" data-i18n="${entry.key}">${t(entry.key, status)}</span>`;
-  };
+function statusBadge(status) {
+  const entry = STATUS_MAP[status] || STATUS_MAP.pending;
+  return `<span class="order-status ${entry.cls}" data-i18n="${entry.key}">${t(entry.key, status)}</span>`;
+}
 
-  const card = (order) => `
+function card(order) {
+  return `
     <div class="order-card" data-order-id="${order.orderId}">
       <div class="order-card-header">
         <span class="order-name">${t(order.nameKey, order.nameFallback)}</span>
@@ -79,20 +108,57 @@ export function renderOrders() {
       </div>
     </div>
   `;
+}
 
-  if (STUB_ORDERS.length === 0) {
-    container.innerHTML = `
-      <h3 class="section-heading" data-i18n="orders.title">${t('orders.title', '📦 Orders')}</h3>
+function filteredOrders(tab) {
+  return tab === 'all' ? STUB_ORDERS : STUB_ORDERS.filter(o => o.status === tab);
+}
+
+function renderOrderList() {
+  const list = document.getElementById('orderList');
+  if (!list) return;
+
+  const items = filteredOrders(orderActiveTab);
+
+  if (items.length === 0) {
+    list.innerHTML = `
       <div class="order-empty">
-        <p data-i18n="orders.empty">${t('orders.empty', 'No orders yet')}</p>
-        <p class="order-empty-hint" data-i18n="orders.emptyHint">${t('orders.emptyHint', 'Your purchase history will appear here')}</p>
+        <p data-i18n="orders.emptyTab">${t('orders.emptyTab', 'No orders in this status')}</p>
       </div>
     `;
     return;
   }
 
+  list.innerHTML = `<div class="order-grid">${items.map(card).join('')}</div>`;
+}
+
+function setOrderTab(tab) {
+  orderActiveTab = tab;
+  document.querySelectorAll('.order-tab').forEach(el => {
+    el.classList.toggle('active', el.dataset.tab === tab);
+  });
+  renderOrderList();
+}
+
+export function renderOrders() {
+  const container = document.getElementById('ordersSection');
+  if (!container) return;
+
   container.innerHTML = `
     <h3 class="section-heading" data-i18n="orders.title">${t('orders.title', '📦 Orders')}</h3>
-    <div class="order-list">${STUB_ORDERS.map(card).join('')}</div>
+    <div class="section-tabs">
+      ${ORDER_TABS.map(({ key, i18n: i18nKey, label }) => `
+        <button class="order-tab section-tab ${key === orderActiveTab ? 'active' : ''}" data-tab="${key}">
+          ${t(i18nKey, label)}
+        </button>
+      `).join('')}
+    </div>
+    <div class="section-scroll" id="orderList">
+      <div class="order-grid">${filteredOrders(orderActiveTab).map(card).join('')}</div>
+    </div>
   `;
+
+  container.querySelectorAll('.order-tab').forEach(el => {
+    el.addEventListener('click', () => setOrderTab(el.dataset.tab));
+  });
 }

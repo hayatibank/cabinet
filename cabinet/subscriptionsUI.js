@@ -1,4 +1,4 @@
-/* /webapp/cabinet/subscriptionsUI.js v1.0.0 */
+/* /webapp/cabinet/subscriptionsUI.js v1.1.0 */
 
 const STUB_SUBSCRIPTIONS = [
   {
@@ -23,24 +23,22 @@ const STUB_SUBSCRIPTIONS = [
   }
 ];
 
+const SUB_STATUSES = ['active', 'expired'];
+
+let subActiveTab = 'active';
+
 function t(key, fallback) {
   return window.i18n?.t?.(key) || fallback;
 }
 
-export function renderSubscriptions() {
-  const container = document.getElementById('subscriptionsSection');
-  if (!container) return;
+function statusBadge(status) {
+  if (status === 'active') return `<span class="sub-status sub-status-active" data-i18n="subscriptions.status.active">${t('subscriptions.status.active', 'Active')}</span>`;
+  if (status === 'expired') return `<span class="sub-status sub-status-expired" data-i18n="subscriptions.status.expired">${t('subscriptions.status.expired', 'Expired')}</span>`;
+  return `<span class="sub-status sub-status-pending" data-i18n="subscriptions.status.pending">${t('subscriptions.status.pending', 'Pending')}</span>`;
+}
 
-  const active = STUB_SUBSCRIPTIONS.filter(s => s.status === 'active');
-  const expired = STUB_SUBSCRIPTIONS.filter(s => s.status === 'expired');
-
-  const statusBadge = (status) => {
-    if (status === 'active') return `<span class="sub-status sub-status-active" data-i18n="subscriptions.status.active">${t('subscriptions.status.active', 'Active')}</span>`;
-    if (status === 'expired') return `<span class="sub-status sub-status-expired" data-i18n="subscriptions.status.expired">${t('subscriptions.status.expired', 'Expired')}</span>`;
-    return `<span class="sub-status sub-status-pending" data-i18n="subscriptions.status.pending">${t('subscriptions.status.pending', 'Pending')}</span>`;
-  };
-
-  const card = (sub) => `
+function card(sub) {
+  return `
     <div class="sub-card" data-product-id="${sub.productId}">
       <div class="sub-card-header">
         <span class="sub-name">${t(sub.nameKey, sub.nameFallback)}</span>
@@ -75,28 +73,67 @@ export function renderSubscriptions() {
       `}
     </div>
   `;
+}
 
-  container.innerHTML = `
-    <h3 class="section-heading" data-i18n="subscriptions.title">${t('subscriptions.title', '📋 Subscriptions')}</h3>
-    ${active.length > 0 ? `
-      <div class="sub-group">
-        <h4 class="sub-group-title" data-i18n="subscriptions.active">${t('subscriptions.active', 'Active')}</h4>
-        <div class="sub-list">${active.map(card).join('')}</div>
-      </div>
-    ` : ''}
-    ${expired.length > 0 ? `
-      <div class="sub-group">
-        <h4 class="sub-group-title" data-i18n="subscriptions.expired">${t('subscriptions.expired', 'Expired')}</h4>
-        <div class="sub-list">${expired.map(card).join('')}</div>
-      </div>
-    ` : ''}
-    ${active.length === 0 && expired.length === 0 ? `
+function renderSubList() {
+  const items = STUB_SUBSCRIPTIONS.filter(s => s.status === subActiveTab);
+  const list = document.getElementById('subList');
+  if (!list) return;
+
+  if (items.length === 0) {
+    list.innerHTML = `
       <div class="sub-empty">
         <p data-i18n="subscriptions.empty">${t('subscriptions.empty', 'No subscriptions')}</p>
         <p class="sub-empty-hint" data-i18n="subscriptions.emptyHint">${t('subscriptions.emptyHint', 'Subscribe to a service on the Pricing page')}</p>
       </div>
-    ` : ''}
+    `;
+    return;
+  }
+
+  list.innerHTML = `<div class="sub-grid">${items.map(card).join('')}</div>`;
+
+  list.querySelectorAll('.sub-cancel-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      alert(t('subscriptions.cancelStub', 'Cancel subscription — feature in development'));
+    });
+  });
+
+  list.querySelectorAll('.sub-renew-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      window.open('https://hayatibank.ru/pricing', '_blank');
+    });
+  });
+}
+
+function setSubTab(tab) {
+  subActiveTab = tab;
+  document.querySelectorAll('.sub-tab').forEach(el => {
+    el.classList.toggle('active', el.dataset.tab === tab);
+  });
+  renderSubList();
+}
+
+export function renderSubscriptions() {
+  const container = document.getElementById('subscriptionsSection');
+  if (!container) return;
+
+  container.innerHTML = `
+    <h3 class="section-heading" data-i18n="subscriptions.title">${t('subscriptions.title', '📋 Subscriptions')}</h3>
+    <div class="section-tabs">
+      ${SUB_STATUSES.map(s => `
+        <button class="sub-tab section-tab ${s === subActiveTab ? 'active' : ''}" data-tab="${s}">
+          ${s === 'active' ? t('subscriptions.active', 'Active') : t('subscriptions.expired', 'Expired')}
+        </button>
+      `).join('')}
+    </div>
+    <div class="section-scroll" id="subList">
+      <div class="sub-grid">${STUB_SUBSCRIPTIONS.filter(s => s.status === subActiveTab).map(card).join('')}</div>
+    </div>
   `;
+
+  container.querySelectorAll('.sub-tab').forEach(el => {
+    el.addEventListener('click', () => setSubTab(el.dataset.tab));
+  });
 
   container.querySelectorAll('.sub-cancel-btn').forEach(btn => {
     btn.addEventListener('click', () => {
