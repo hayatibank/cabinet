@@ -86,21 +86,21 @@
 /* ==================== PRIMARY (Cyberpunk Gradient) ==================== */
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-pink) 100%);
+  background: linear-gradient(135deg, #004d40 0%, #00e676 100%);
   color: white;
   box-shadow: 
-    0 4px 15px rgba(0, 240, 255, 0.4),
-    0 0 30px rgba(255, 0, 110, 0.3),
+    0 4px 15px rgba(0, 230, 118, 0.4),
+    0 0 30px rgba(0, 77, 64, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-blue) 100%);
+  background: linear-gradient(135deg, #00e676 0%, #004d40 100%);
   transform: translateY(-2px);
   box-shadow: 
-    0 6px 20px rgba(0, 240, 255, 0.6),
-    0 0 40px rgba(255, 0, 110, 0.6),
+    0 6px 20px rgba(0, 230, 118, 0.6),
+    0 0 40px rgba(0, 77, 64, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
