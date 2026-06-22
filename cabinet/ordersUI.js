@@ -11,39 +11,12 @@ const STUB_ORDERS = [
     paymentMethod: 'YooKassa'
   },
   {
-    orderId: 'ORD-20260515-002',
-    productId: 'finreport-platform',
-    nameKey: 'orders.product.finreport-platform',
-    amount: '199 ₽',
-    status: 'paid',
-    createdAt: '2026-05-15 09:10',
-    paymentMethod: 'YooKassa'
-  },
-  {
-    orderId: 'ORD-20260515-003',
-    productId: 'hayati-money',
-    nameKey: 'orders.product.hayati-money',
-    amount: '299 ₽',
-    status: 'refunded',
-    createdAt: '2026-05-15 09:12',
-    paymentMethod: 'YooKassa'
-  },
-  {
     orderId: 'ORD-20260510-004',
     productId: 'finreport-db-setup',
     nameKey: 'orders.product.finreport-db-setup',
     amount: '19 990 ₽',
     status: 'cancelled',
     createdAt: '2026-05-10 11:00',
-    paymentMethod: 'YooKassa'
-  },
-  {
-    orderId: 'ORD-20260420-005',
-    productId: 'hayati-money',
-    nameKey: 'orders.product.hayati-money',
-    amount: '299 ₽',
-    status: 'paid',
-    createdAt: '2026-04-20 08:30',
     paymentMethod: 'YooKassa'
   }
 ];

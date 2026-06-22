@@ -8,16 +8,18 @@ const STUB_SUBSCRIPTIONS = [
     status: 'active',
     startDate: '2026-05-01',
     endDate: '2026-06-01',
-    autoRenew: true
+    autoRenew: true,
+    serviceUrl: 'https://finst.hayatibank.ru/'
   },
   {
     productId: 'hayati-money',
     nameKey: 'subscriptions.product.hayati-money',
     price: '299 ₽/мес',
-    status: 'expired',
-    startDate: '2026-03-15',
-    endDate: '2026-04-15',
-    autoRenew: false
+    status: 'active',
+    startDate: '2026-04-20',
+    endDate: '2026-05-20',
+    autoRenew: true,
+    serviceUrl: 'https://money.hayatibank.ru/'
   }
 ];
 
@@ -58,6 +60,9 @@ function card(sub) {
       </div>
       ${sub.status === 'active' ? `
         <div class="sub-card-actions">
+          <a href="${sub.serviceUrl}" target="_blank" class="btn btn-primary btn-small sub-service-btn" data-product-id="${sub.productId}">
+            <span data-i18n="subscriptions.goToService">${t('subscriptions.goToService', 'Go to service')}</span>
+          </a>
           <button class="btn btn-secondary btn-small sub-cancel-btn" data-product-id="${sub.productId}">
             <span data-i18n="subscriptions.cancel">${t('subscriptions.cancel', 'Cancel')}</span>
           </button>

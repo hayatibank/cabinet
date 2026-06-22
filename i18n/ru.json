@@ -558,6 +558,7 @@
   "subscriptions.no": "Нет",
   "subscriptions.cancel": "Отменить",
   "subscriptions.renew": "Продлить",
+  "subscriptions.goToService": "Перейти к сервису",
   "subscriptions.cancelStub": "Отмена подписки — функция в разработке",
   "subscriptions.product.finreport-platform": "Финансовый отчёт Хаяти (доступ к платформе)",
   "subscriptions.product.hayati-money": "Хаяти Деньги",
@@ -574,8 +575,6 @@
   "orders.status.refunded": "Возврат",
   "orders.status.cancelled": "Отменён",
   "orders.product.finreport-db-setup": "Финансовый отчёт Хаяти: создание базы данных",
-  "orders.product.finreport-platform": "Финансовый отчёт Хаяти (доступ к платформе)",
-  "orders.product.hayati-money": "Хаяти Деньги",
   "orders.tab.active": "Активные",
   "orders.tab.inactive": "Неактивные",
   "orders.emptyTab": "Нет заказов в этом статусе"

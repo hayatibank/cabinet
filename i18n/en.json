@@ -563,6 +563,7 @@
   "subscriptions.no": "No",
   "subscriptions.cancel": "Cancel",
   "subscriptions.renew": "Renew",
+  "subscriptions.goToService": "Go to service",
   "subscriptions.cancelStub": "Cancel subscription — feature in development",
   "subscriptions.product.finreport-platform": "Hayati Financial Report (Platform Access)",
   "subscriptions.product.hayati-money": "Hayati Money",
@@ -579,8 +580,6 @@
   "orders.status.refunded": "Refunded",
   "orders.status.cancelled": "Cancelled",
   "orders.product.finreport-db-setup": "Hayati Financial Report: Data Structuring & Setup",
-  "orders.product.finreport-platform": "Hayati Financial Report (Platform Access)",
-  "orders.product.hayati-money": "Hayati Money",
   "orders.tab.active": "Active",
   "orders.tab.inactive": "Inactive",
   "orders.emptyTab": "No orders in this status"
