@@ -1,11 +1,11 @@
-/* /webapp/cabinet/subscriptionsUI.js v1.2.0 */
+/* /webapp/cabinet/subscriptionsUI.js v1.2.1 */
 
 import { API_URL, CACHE_BUST } from '../js/config.js';
 import { getSession } from '../js/session.js';
 
 const PRODUCT_INFO = {
-  'finreport-platform': { price: '199 ₽/мес', serviceUrl: 'https://finst.hayatibank.ru/' },
-  'hayati-money': { price: '299 ₽/мес', serviceUrl: 'https://money.hayatibank.ru/' }
+  'report-platform': { price: '199 ₽/мес', serviceUrl: 'https://finst.hayatibank.ru/' },
+  'money': { price: '299 ₽/мес', serviceUrl: 'https://money.hayatibank.ru/' }
 };
 
 const SUB_STATUSES = ['active', 'expired'];
