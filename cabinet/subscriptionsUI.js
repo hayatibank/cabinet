@@ -1,31 +1,17 @@
-/* /webapp/cabinet/subscriptionsUI.js v1.1.0 */
+/* /webapp/cabinet/subscriptionsUI.js v1.2.0 */
 
-const STUB_SUBSCRIPTIONS = [
-  {
-    productId: 'finreport-platform',
-    nameKey: 'subscriptions.product.finreport-platform',
-    price: '199 ₽/мес',
-    status: 'active',
-    startDate: '2026-05-01',
-    endDate: '2026-06-01',
-    autoRenew: true,
-    serviceUrl: 'https://finst.hayatibank.ru/'
-  },
-  {
-    productId: 'hayati-money',
-    nameKey: 'subscriptions.product.hayati-money',
-    price: '299 ₽/мес',
-    status: 'active',
-    startDate: '2026-04-20',
-    endDate: '2026-05-20',
-    autoRenew: true,
-    serviceUrl: 'https://money.hayatibank.ru/'
-  }
-];
+import { API_URL, CACHE_BUST } from '../js/config.js';
+import { getSession } from '../js/session.js';
+
+const PRODUCT_INFO = {
+  'finreport-platform': { price: '199 ₽/мес', serviceUrl: 'https://finst.hayatibank.ru/' },
+  'hayati-money': { price: '299 ₽/мес', serviceUrl: 'https://money.hayatibank.ru/' }
+};
 
 const SUB_STATUSES = ['active', 'expired'];
 
 let subActiveTab = 'active';
+let cachedSubscriptions = [];
 
 function t(key, fallback) {
   return window.i18n?.t?.(key) || fallback;
@@ -35,6 +21,32 @@ function statusBadge(status) {
   if (status === 'active') return `<span class="sub-status sub-status-active" data-i18n="subscriptions.status.active">${t('subscriptions.status.active', 'Active')}</span>`;
   if (status === 'expired') return `<span class="sub-status sub-status-expired" data-i18n="subscriptions.status.expired">${t('subscriptions.status.expired', 'Expired')}</span>`;
   return `<span class="sub-status sub-status-pending" data-i18n="subscriptions.status.pending">${t('subscriptions.status.pending', 'Pending')}</span>`;
+}
+
+function toSubStatus(sub) {
+  if (!sub.active) return 'expired';
+  if (sub.expiresAt && new Date(sub.expiresAt) < new Date()) return 'expired';
+  return 'active';
+}
+
+function formatDate(iso) {
+  if (!iso) return '-';
+  const d = new Date(iso);
+  return d.toLocaleDateString('ru-RU', { year: 'numeric', month: '2-digit', day: '2-digit' });
+}
+
+function mapSub(productId, raw) {
+  const info = PRODUCT_INFO[productId] || { price: '-', serviceUrl: 'https://hayatibank.ru/pricing' };
+  return {
+    productId,
+    nameKey: `subscriptions.product.${productId}`,
+    price: info.price,
+    status: toSubStatus(raw),
+    startDate: formatDate(raw.startedAt),
+    endDate: formatDate(raw.expiresAt),
+    autoRenew: !!raw.autoRenew,
+    serviceUrl: info.serviceUrl
+  };
 }
 
 function card(sub) {
@@ -79,7 +91,7 @@ function card(sub) {
 }
 
 function renderSubList() {
-  const items = STUB_SUBSCRIPTIONS.filter(s => s.status === subActiveTab);
+  const items = cachedSubscriptions.filter(s => s.status === subActiveTab);
   const list = document.getElementById('subList');
   if (!list) return;
 
@@ -116,12 +128,33 @@ function setSubTab(tab) {
   renderSubList();
 }
 
-export function renderSubscriptions() {
+async function fetchSubscriptions() {
+  const session = getSession();
+  const token = session?.authToken;
+  if (!token) return [];
+
+  try {
+    const response = await fetch(`${API_URL}/api/me/subscription`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    if (!response.ok) return [];
+    const json = await response.json();
+    if (!json.ok || !json.subscription) return [];
+    return Object.entries(json.subscription).map(([productId, raw]) => mapSub(productId, raw));
+  } catch (err) {
+    console.warn('Failed to fetch subscriptions:', err);
+    return [];
+  }
+}
+
+export async function renderSubscriptions() {
   const container = document.getElementById('subscriptionsSection');
   if (!container) return;
 
+  cachedSubscriptions = await fetchSubscriptions();
+
   container.innerHTML = `
-    <h3 class="section-heading" data-i18n="subscriptions.title">${t('subscriptions.title', '📋 Subscriptions')}</h3>
+    <h3 class="section-heading" data-i18n="subscriptions.title">${t('subscriptions.title', 'Subscriptions')}</h3>
     <div class="section-tabs">
       ${SUB_STATUSES.map(s => `
         <button class="sub-tab section-tab ${s === subActiveTab ? 'active' : ''}" data-tab="${s}">
@@ -130,7 +163,10 @@ export function renderSubscriptions() {
       `).join('')}
     </div>
     <div class="section-scroll" id="subList">
-      <div class="sub-grid">${STUB_SUBSCRIPTIONS.filter(s => s.status === subActiveTab).map(card).join('')}</div>
+      ${cachedSubscriptions.filter(s => s.status === subActiveTab).length > 0
+        ? `<div class="sub-grid">${cachedSubscriptions.filter(s => s.status === subActiveTab).map(card).join('')}</div>`
+        : `<div class="sub-empty"><p data-i18n="subscriptions.empty">${t('subscriptions.empty', 'No subscriptions')}</p></div>`
+      }
     </div>
   `;
 
