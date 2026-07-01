@@ -150,7 +150,7 @@
             },
             {
               "key": "Cache-Control",
-              "value": "max-age=604800"
+              "value": "no-cache, must-revalidate"
             }
           ]
         },
@@ -163,7 +163,7 @@
             },
             {
               "key": "Cache-Control",
-              "value": "max-age=604800"
+              "value": "no-cache, must-revalidate"
             }
           ]
         },

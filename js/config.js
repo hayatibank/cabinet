@@ -18,4 +18,5 @@ export const API_URL = 'https://api.hayatibank.ru';
 // Canonical preferences sync endpoint (shared across apps)
 export const PREFERENCES_API_URL = 'https://api.hayatibank.ru/api/preferences';
 
-/*  */
+// Cache-busting version — bump on every deploy (format: YYYYMMDD+letter)
+export const CACHE_BUST = '20260701a';

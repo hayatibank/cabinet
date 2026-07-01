@@ -44,7 +44,7 @@ import { getUserData } from './js/userService.js'; // вњ… NEW
 import { setupSessionMonitor, setupVisibilityMonitor } from './js/sessionMonitor.js'; // вњ… NEW
 import { setupPreferencesCloudSync, refreshPreferencesCloudSync } from './js/settings/preferencesCloudSync.js';
 import './js/accountActions.js';
-import './cabinet/accountsUI.js';
+import './cabinet/accountsUI.js?v=20260701a';
 import { claimHYC } from './HayatiCoin/hycService.js';
 const ME_API_URL = 'https://api.hayatibank.ru/api/me';
 const B24_WIDGET_STATE_KEY = 'cabinetB24WidgetHidden';

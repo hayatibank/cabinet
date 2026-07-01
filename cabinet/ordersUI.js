@@ -1,25 +1,7 @@
-/* /webapp/cabinet/ordersUI.js v1.1.0 */
+/* /webapp/cabinet/ordersUI.js v2.1.0 */
 
-const STUB_ORDERS = [
-  {
-    orderId: 'ORD-20260601-001',
-    productId: 'finreport-db-setup',
-    nameKey: 'orders.product.finreport-db-setup',
-    amount: '19 990 ₽',
-    status: 'paid',
-    createdAt: '2026-06-01 14:23',
-    paymentMethod: 'YooKassa'
-  },
-  {
-    orderId: 'ORD-20260510-004',
-    productId: 'finreport-db-setup',
-    nameKey: 'orders.product.finreport-db-setup',
-    amount: '19 990 ₽',
-    status: 'cancelled',
-    createdAt: '2026-05-10 11:00',
-    paymentMethod: 'YooKassa'
-  }
-];
+import { API_URL } from '../js/config.js';
+import { getSession } from '../js/session.js';
 
 const ORDER_TABS = [
   { key: 'active', i18n: 'orders.tab.active', label: 'Active', filter: (o) => o.status === 'paid' },
@@ -27,6 +9,7 @@ const ORDER_TABS = [
 ];
 
 let orderActiveTab = 'active';
+let cachedOrders = [];
 
 function t(key, fallback) {
   return window.i18n?.t?.(key) || fallback;
@@ -45,11 +28,23 @@ function statusBadge(status) {
   return `<span class="order-status ${entry.cls}" data-i18n="${entry.key}">${t(entry.key, status)}</span>`;
 }
 
+function formatDate(ts) {
+  if (!ts) return '-';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleDateString('ru-RU', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+}
+
+function formatAmount(amount) {
+  if (amount == null) return '-';
+  return Number(amount).toLocaleString('ru-RU', { style: 'currency', currency: 'RUB', minimumFractionDigits: 0 });
+}
+
 function card(order) {
+  const nameKey = order.productId === 'report-db' ? 'orders.product.finreport-db-setup' : 'orders.product.' + order.productId;
   return `
     <div class="order-card" data-order-id="${order.orderId}">
       <div class="order-card-header">
-        <span class="order-name">${t(order.nameKey)}</span>
+        <span class="order-name">${t(nameKey, order.productTitle || order.productId)}</span>
         ${statusBadge(order.status)}
       </div>
       <div class="order-card-body">
@@ -59,15 +54,15 @@ function card(order) {
         </div>
         <div class="order-row">
           <span class="order-label" data-i18n="orders.amount">${t('orders.amount', 'Amount')}</span>
-          <span class="order-value">${order.amount}</span>
+          <span class="order-value">${formatAmount(order.paidAmount || order.amount)}</span>
         </div>
         <div class="order-row">
           <span class="order-label" data-i18n="orders.date">${t('orders.date', 'Date')}</span>
-          <span class="order-value">${order.createdAt}</span>
+          <span class="order-value">${formatDate(order.createdAt || order.paidAt)}</span>
         </div>
         <div class="order-row">
           <span class="order-label" data-i18n="orders.method">${t('orders.method', 'Payment method')}</span>
-          <span class="order-value">${order.paymentMethod}</span>
+          <span class="order-value">${order.paymentMethod || 'YooKassa'}</span>
         </div>
       </div>
     </div>
@@ -79,7 +74,7 @@ function currentTab() {
 }
 
 function filteredOrders() {
-  return STUB_ORDERS.filter(currentTab().filter);
+  return cachedOrders.filter(currentTab().filter);
 }
 
 function renderOrderList() {
@@ -108,12 +103,32 @@ function setOrderTab(tab) {
   renderOrderList();
 }
 
-export function renderOrders() {
+async function fetchOrders() {
+  const session = getSession();
+  const token = session?.authToken;
+  if (!token) return [];
+
+  try {
+    const response = await fetch(`${API_URL}/api/me/orders`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    if (!response.ok) return [];
+    const json = await response.json();
+    return json.orders || [];
+  } catch (err) {
+    console.warn('Failed to fetch orders:', err);
+    return [];
+  }
+}
+
+export async function renderOrders() {
   const container = document.getElementById('ordersSection');
   if (!container) return;
 
+  cachedOrders = await fetchOrders();
+
   container.innerHTML = `
-    <h3 class="section-heading" data-i18n="orders.title">${t('orders.title', '📦 Orders')}</h3>
+    <h3 class="section-heading" data-i18n="orders.title">${t('orders.title', 'Orders')}</h3>
     <div class="section-tabs">
       ${ORDER_TABS.map(({ key, i18n: i18nKey, label }) => `
         <button class="order-tab section-tab ${key === orderActiveTab ? 'active' : ''}" data-tab="${key}">
@@ -122,7 +137,10 @@ export function renderOrders() {
       `).join('')}
     </div>
     <div class="section-scroll" id="orderList">
-      <div class="order-grid">${filteredOrders().map(card).join('')}</div>
+      ${filteredOrders().length > 0
+        ? `<div class="order-grid">${filteredOrders().map(card).join('')}</div>`
+        : `<div class="order-empty"><p data-i18n="orders.emptyTab">${t('orders.emptyTab', 'No orders in this status')}</p></div>`
+      }
     </div>
   `;
 

@@ -14,6 +14,7 @@
 
 import { getUserAccounts, deleteAccount } from './accounts.js';
 import { showCreateAccountForm } from './createAccount.js';
+import { CACHE_BUST } from '../js/config.js';
 
 function setCabinetScreenMode(mode) {
   const cabinetScreen = document.getElementById('cabinetScreen');
@@ -321,8 +322,8 @@ if (typeof window !== 'undefined') {
     }
 
     try {
-      const { renderOrders } = await import('./ordersUI.js');
-      renderOrders();
+      const { renderOrders } = await import(`./ordersUI.js?v=${CACHE_BUST}`);
+      await renderOrders();
     } catch (err) {
       console.warn('Failed to render orders:', err);
     }
@@ -355,8 +356,8 @@ if (typeof window !== 'undefined') {
     }
 
     try {
-      const { renderOrders } = await import('./ordersUI.js');
-      renderOrders();
+      const { renderOrders } = await import(`./ordersUI.js?v=${CACHE_BUST}`);
+      await renderOrders();
     } catch (err) {
       console.warn('Failed to re-render orders:', err);
     }
