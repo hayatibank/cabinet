@@ -313,10 +313,9 @@ if (typeof window !== 'undefined') {
       await renderAccountsList();
     }
 
-    // Render subscriptions & orders sections (stub data)
     try {
-      const { renderSubscriptions } = await import('./subscriptionsUI.js');
-      renderSubscriptions();
+      const { renderSubscriptions } = await import(`./subscriptionsUI.js?v=${CACHE_BUST}`);
+      await renderSubscriptions();
     } catch (err) {
       console.warn('Failed to render subscriptions:', err);
     }
@@ -349,8 +348,8 @@ if (typeof window !== 'undefined') {
     await renderAccountsList();
 
     try {
-      const { renderSubscriptions } = await import('./subscriptionsUI.js');
-      renderSubscriptions();
+      const { renderSubscriptions } = await import(`./subscriptionsUI.js?v=${CACHE_BUST}`);
+      await renderSubscriptions();
     } catch (err) {
       console.warn('Failed to re-render subscriptions:', err);
     }
