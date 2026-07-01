@@ -580,6 +580,8 @@
   "orders.status.refunded": "Refunded",
   "orders.status.cancelled": "Cancelled",
   "orders.product.finreport-db-setup": "Hayati Financial Report: Data Structuring & Setup",
+  "orders.product.report-platform": "Hayati Financial Report (Platform Access)",
+  "orders.product.money": "Hayati Money",
   "orders.tab.active": "Active",
   "orders.tab.inactive": "Inactive",
   "orders.emptyTab": "No orders in this status"

@@ -575,6 +575,8 @@
   "orders.status.refunded": "Возврат",
   "orders.status.cancelled": "Отменён",
   "orders.product.finreport-db-setup": "Финансовый отчёт Хаяти: создание базы данных",
+  "orders.product.report-platform": "Финансовый отчёт Хаяти (доступ к платформе)",
+  "orders.product.money": "Хаяти Деньги",
   "orders.tab.active": "Активные",
   "orders.tab.inactive": "Неактивные",
   "orders.emptyTab": "Нет заказов в этом статусе"
