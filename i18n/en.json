@@ -199,6 +199,8 @@
   "report.modal.saved": "Saved",
   "report.modal.saveError": "Save failed",
   "report.modal.resetConfirm": "Reset this entry?",
+  "report.detailedInFinst": "Detailed in Fin.Report",
+  "report.openInFinst": "→ Open in Fin.Report",
   "report.total.income": "G. TOTAL INCOME",
   "report.total.expenses": "L. TOTAL EXPENSES",
   "report.total.assets.banker": "R. TOTAL ASSETS (banker)",

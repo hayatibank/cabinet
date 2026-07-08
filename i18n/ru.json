@@ -199,6 +199,8 @@
   "report.modal.saved": "Сохранено",
   "report.modal.saveError": "Ошибка сохранения",
   "report.modal.resetConfirm": "Обнулить эту запись?",
+  "report.detailedInFinst": "Детализировано в Fin.Отчёт",
+  "report.openInFinst": "→ Открыть в Fin.Отчёт",
   "report.total.income": "G. ДОХОДЫ ИТОГО",
   "report.total.expenses": "L. РАСХОДЫ ИТОГО",
   "report.total.assets.banker": "R. АКТИВЫ ИТОГО по банкиру",
