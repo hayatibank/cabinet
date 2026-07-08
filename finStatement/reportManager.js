@@ -47,7 +47,7 @@ export async function showEditModal(section, categoryCode) {
     const currentData = await fetchCategoryData(section, categoryCode);
     const currentAmount = currentData?.amount || 0;
 
-    const modal = createEditModal(template, currentAmount, section, categoryCode);
+    const modal = createEditModal(template, currentAmount, section, categoryCode, currentData);
     document.body.appendChild(modal);
 
     setTimeout(() => {
@@ -65,8 +65,9 @@ export async function showEditModal(section, categoryCode) {
   }
 }
 
-function createEditModal(template, currentAmount, section, categoryCode) {
+function createEditModal(template, currentAmount, section, categoryCode, currentData = null) {
   const t = window.i18n.t.bind(window.i18n);
+  const hasBreakdown = currentData?.breakdown && Array.isArray(currentData.breakdown);
   const modal = document.createElement('div');
   modal.className = 'modal report-edit-modal';
   modal.id = 'reportEditModal';
@@ -80,57 +81,92 @@ function createEditModal(template, currentAmount, section, categoryCode) {
 
   const info = sectionInfo[section];
 
-  modal.innerHTML = `
-    <div class="modal-overlay" onclick="window.closeReportEditModal()"></div>
-    <div class="modal-content report-modal-content">
-      <div class="modal-header">
-        <h3 style="color: ${info.color}">${info.title}</h3>
-        <button onclick="window.closeReportEditModal()" class="btn-close">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="edit-form">
-          <div class="category-info">
-            <div class="category-label">${template.label}</div>
-            <div class="category-code">${template.code} — ${template.group}</div>
-          </div>
-
-          <div class="input-group">
-            <label for="editAmount">${t('report.modal.amount')} (₽)</label>
-            <div class="amount-editor">
-              <button type="button" class="btn btn-secondary amount-step-btn" onclick="window.bumpReportAmount(-${AMOUNT_STEP})">-${AMOUNT_STEP}</button>
-              <input
-                type="number"
-                id="editAmount"
-                class="amount-input"
-                value="${currentAmount}"
-                placeholder="0"
-                step="${AMOUNT_STEP}"
-                min="0"
-                inputmode="numeric"
-                onkeypress="if(event.key === 'Enter') window.saveReportItem('${section}', '${categoryCode}')"
-              >
-              <button type="button" class="btn btn-secondary amount-step-btn" onclick="window.bumpReportAmount(${AMOUNT_STEP})">+${AMOUNT_STEP}</button>
+  if (hasBreakdown) {
+    const finstUrl = `https://finst-hb.web.app/report?code=${categoryCode}&year=${currentContext.year}&accountId=${currentContext.accountId}`;
+    modal.innerHTML = `
+      <div class="modal-overlay" onclick="window.closeReportEditModal()"></div>
+      <div class="modal-content report-modal-content">
+        <div class="modal-header">
+          <h3 style="color: ${info.color}">${info.title}</h3>
+          <button onclick="window.closeReportEditModal()" class="btn-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="edit-form">
+            <div class="category-info">
+              <div class="category-label">${template.label}</div>
+              <div class="category-code">${template.code} — ${template.group}</div>
+            </div>
+            <div class="input-group">
+              <label>${t('report.modal.amount')} (₽)</label>
+              <div class="amount-readonly">${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(currentAmount)} ₽</div>
+            </div>
+            <div class="finst-breakdown-notice">
+              <span class="finst-breakdown-icon">&#128203;</span>
+              <span class="finst-breakdown-text">${t('report.detailedInFinst', 'Детализировано в Fin.Отчёт')}</span>
+              <a href="${finstUrl}" target="_blank" class="btn btn-primary finst-open-btn">${t('report.openInFinst', '→ Открыть в Fin.Отчёт')}</a>
+            </div>
+            <div class="form-actions report-modal-actions">
+              <button onclick="window.closeReportEditModal()" class="btn btn-secondary report-action-btn">
+                <span class="btn-label">${t('common.cancel')}</span>
+              </button>
             </div>
           </div>
-
-          <div class="form-actions report-modal-actions">
-            <button onclick="window.saveReportItem('${section}', '${categoryCode}')" class="btn btn-primary btn-save report-action-btn">
-              <span class="btn-label">${t('common.save')}</span>
-            </button>
-            <button onclick="window.deleteReportItem('${section}', '${categoryCode}')" class="btn btn-danger btn-delete report-action-btn">
-              <span class="btn-label">${t('report.modal.reset')}</span>
-            </button>
-            <button onclick="window.closeReportEditModal()" class="btn btn-secondary report-action-btn">
-              <span class="btn-label">${t('common.cancel')}</span>
-            </button>
-          </div>
-
-          <div id="modalError" class="error hidden"></div>
-          <div id="modalSuccess" class="success hidden"></div>
         </div>
       </div>
-    </div>
-  `;
+    `;
+  } else {
+    modal.innerHTML = `
+      <div class="modal-overlay" onclick="window.closeReportEditModal()"></div>
+      <div class="modal-content report-modal-content">
+        <div class="modal-header">
+          <h3 style="color: ${info.color}">${info.title}</h3>
+          <button onclick="window.closeReportEditModal()" class="btn-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="edit-form">
+            <div class="category-info">
+              <div class="category-label">${template.label}</div>
+              <div class="category-code">${template.code} — ${template.group}</div>
+            </div>
+
+            <div class="input-group">
+              <label for="editAmount">${t('report.modal.amount')} (₽)</label>
+              <div class="amount-editor">
+                <button type="button" class="btn btn-secondary amount-step-btn" onclick="window.bumpReportAmount(-${AMOUNT_STEP})">-${AMOUNT_STEP}</button>
+                <input
+                  type="number"
+                  id="editAmount"
+                  class="amount-input"
+                  value="${currentAmount}"
+                  placeholder="0"
+                  step="${AMOUNT_STEP}"
+                  min="0"
+                  inputmode="numeric"
+                  onkeypress="if(event.key === 'Enter') window.saveReportItem('${section}', '${categoryCode}')"
+                >
+                <button type="button" class="btn btn-secondary amount-step-btn" onclick="window.bumpReportAmount(${AMOUNT_STEP})">+${AMOUNT_STEP}</button>
+              </div>
+            </div>
+
+            <div class="form-actions report-modal-actions">
+              <button onclick="window.saveReportItem('${section}', '${categoryCode}')" class="btn btn-primary btn-save report-action-btn">
+                <span class="btn-label">${t('common.save')}</span>
+              </button>
+              <button onclick="window.deleteReportItem('${section}', '${categoryCode}')" class="btn btn-danger btn-delete report-action-btn">
+                <span class="btn-label">${t('report.modal.reset')}</span>
+              </button>
+              <button onclick="window.closeReportEditModal()" class="btn btn-secondary report-action-btn">
+                <span class="btn-label">${t('common.cancel')}</span>
+              </button>
+            </div>
+
+            <div id="modalError" class="error hidden"></div>
+            <div id="modalSuccess" class="success hidden"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
   return modal;
 }
