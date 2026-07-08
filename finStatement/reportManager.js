@@ -1,8 +1,8 @@
-/* /webapp/js/cabinet/reports/reportManager.js v1.3.1 */
+﻿/* /webapp/js/cabinet/reports/reportManager.js v1.3.1 */
 // CRUD management for financial report snapshot items
 
-import { getSession } from '../js/session.js?v=20260701a';
-import { renderFinancialReport } from './financialReport.js?v=20260701a';
+import { getSession } from '../js/session.js?v=20260701b';
+import { renderFinancialReport } from './financialReport.js?v=20260701b';
 import {
   buildSnapshotDocument,
   ensureSnapshotCollections,
@@ -94,16 +94,16 @@ function createEditModal(template, currentAmount, section, categoryCode, current
           <div class="edit-form">
             <div class="category-info">
               <div class="category-label">${template.label}</div>
-              <div class="category-code">${template.code} — ${template.group}</div>
+              <div class="category-code">${template.code} вЂ” ${template.group}</div>
             </div>
             <div class="input-group">
-              <label>${t('report.modal.amount')} (₽)</label>
-              <div class="amount-readonly">${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(currentAmount)} ₽</div>
+              <label>${t('report.modal.amount')} (в‚Ѕ)</label>
+              <div class="amount-readonly">${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(currentAmount)} в‚Ѕ</div>
             </div>
             <div class="finst-breakdown-notice">
               <span class="finst-breakdown-icon">&#128203;</span>
-              <span class="finst-breakdown-text">${t('report.detailedInFinst', 'Детализировано в Fin.Отчёт')}</span>
-              <a href="${finstUrl}" target="_blank" class="btn btn-primary finst-open-btn">${t('report.openInFinst', '→ Открыть в Fin.Отчёт')}</a>
+              <span class="finst-breakdown-text">${t('report.detailedInFinst', 'Р”РµС‚Р°Р»РёР·РёСЂРѕРІР°РЅРѕ РІ Fin.РћС‚С‡С‘С‚')}</span>
+              <a href="${finstUrl}" target="_blank" class="btn btn-primary finst-open-btn">${t('report.openInFinst', 'в†’ РћС‚РєСЂС‹С‚СЊ РІ Fin.РћС‚С‡С‘С‚')}</a>
             </div>
             <div class="form-actions report-modal-actions">
               <button onclick="window.closeReportEditModal()" class="btn btn-secondary report-action-btn">
@@ -126,11 +126,11 @@ function createEditModal(template, currentAmount, section, categoryCode, current
           <div class="edit-form">
             <div class="category-info">
               <div class="category-label">${template.label}</div>
-              <div class="category-code">${template.code} — ${template.group}</div>
+              <div class="category-code">${template.code} вЂ” ${template.group}</div>
             </div>
 
             <div class="input-group">
-              <label for="editAmount">${t('report.modal.amount')} (₽)</label>
+              <label for="editAmount">${t('report.modal.amount')} (в‚Ѕ)</label>
               <div class="amount-editor">
                 <button type="button" class="btn btn-secondary amount-step-btn" onclick="window.bumpReportAmount(-${AMOUNT_STEP})">-${AMOUNT_STEP}</button>
                 <input

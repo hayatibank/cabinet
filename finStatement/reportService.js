@@ -1,4 +1,4 @@
-/* /webapp/finStatement/reportService.js v1.5.0 */
+﻿/* /webapp/finStatement/reportService.js v1.5.0 */
 // CHANGELOG v1.5.0:
 // - MOVED: Financial statement items to Firestore-backed reference book
 // - CHANGED: Snapshot collections are now the default cabinet source
@@ -6,7 +6,7 @@
 // CHANGELOG v1.4.0:
 // - FIXED: All analysis formulas updated to match exact requirements
 
-import { getSession } from '../js/session.js?v=20260701a';
+import { getSession } from '../js/session.js?v=20260701b';
 import {
   buildSectionStructures,
   ensureSnapshotCollections,

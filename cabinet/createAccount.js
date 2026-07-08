@@ -1,4 +1,4 @@
-/* /webapp/cabinet/createAccount.js v2.0.0 */
+﻿/* /webapp/cabinet/createAccount.js v2.0.0 */
 // CHANGELOG v2.0.0:
 // - ADDED: Check account availability before rendering form
 // - ADDED: Dynamic disabled state based on .env feature flags
@@ -8,7 +8,7 @@
 // - REMOVED: import { t } (Android freeze fix)
 
 import { createAccount } from './accounts.js';
-import { renderAccountsList } from './accountsUI.js?v=20260701a';
+import { renderAccountsList } from './accountsUI.js?v=20260701b';
 import { refreshHYCBalance } from '../HayatiCoin/hycUI.js';
 import { formatHYC } from '../HayatiCoin/hycService.js';
 
@@ -18,22 +18,22 @@ import { formatHYC } from '../HayatiCoin/hycService.js';
 export async function showCreateAccountForm() {
   const t = window.i18n.t.bind(window.i18n);
   
-  console.log('📝 Showing create account form');
+  console.log('рџ“ќ Showing create account form');
   
   const container = document.querySelector('.cabinet-content');
   
   if (!container) {
-    console.error('❌ Cabinet content container not found');
+    console.error('вќЊ Cabinet content container not found');
     return;
   }
   
-  // ✅ Check availability
+  // вњ… Check availability
   let availability;
   try {
     const { checkAccountAvailability } = await import('./accounts.js');
     availability = await checkAccountAvailability();
   } catch (err) {
-    console.error('⚠️ Failed to get availability:', err);
+    console.error('вљ пёЏ Failed to get availability:', err);
     // Default to individual only
     availability = {
       individual: { featureEnabled: true, canCreate: true },
@@ -59,19 +59,19 @@ export async function showCreateAccountForm() {
         
         <div class="type-cards">
           <div class="type-card ${availability.individual.canCreate ? (defaultType === 'individual' ? 'active' : '') : 'disabled'}" data-type="individual">
-            <div class="type-icon">👤</div>
+            <div class="type-icon">рџ‘¤</div>
             <h3 data-i18n="cabinet.createAccount.individual">${t('cabinet.createAccount.individual')}</h3>
             <p data-i18n="cabinet.createAccount.individualDesc">${t('cabinet.createAccount.individualDesc')}</p>
           </div>
           
           <div class="type-card ${availability.business.canCreate ? (defaultType === 'business' ? 'active' : '') : 'disabled'}" data-type="business">
-            <div class="type-icon">🏢</div>
+            <div class="type-icon">рџЏў</div>
             <h3 data-i18n="cabinet.createAccount.business">${t('cabinet.createAccount.business')}</h3>
             <p data-i18n="cabinet.createAccount.businessDesc">${t('cabinet.createAccount.businessDesc')}</p>
           </div>
           
           <div class="type-card ${availability.government.canCreate ? (defaultType === 'government' ? 'active' : '') : 'disabled'}" data-type="government">
-            <div class="type-icon">🏛️</div>
+            <div class="type-icon">рџЏ›пёЏ</div>
             <h3 data-i18n="cabinet.createAccount.government">${t('cabinet.createAccount.government')}</h3>
             <p data-i18n="cabinet.createAccount.governmentDesc">${t('cabinet.createAccount.governmentDesc')}</p>
           </div>
@@ -214,7 +214,7 @@ async function handleCreateIndividual() {
       birthDate: birthDate || null
     });
     
-    console.log('✅ Individual account created:', account.accountId);
+    console.log('вњ… Individual account created:', account.accountId);
     
     // 3D Success State
     btn.classList.remove('loading');
@@ -223,7 +223,7 @@ async function handleCreateIndividual() {
     // Silent HYC reward
     if (account.hycReward) {
       await refreshHYCBalance();
-      console.log(`🔇 Silent reward: ${formatHYC(account.hycReward.amount)} HYC`);
+      console.log(`рџ”‡ Silent reward: ${formatHYC(account.hycReward.amount)} HYC`);
     }
     
     setTimeout(async () => {
@@ -232,7 +232,7 @@ async function handleCreateIndividual() {
     }, 500);
     
   } catch (err) {
-    console.error('❌ Error creating individual account:', err);
+    console.error('вќЊ Error creating individual account:', err);
     
     const btn = document.getElementById('createIndividualBtn');
     
