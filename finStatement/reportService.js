@@ -6,7 +6,7 @@
 // CHANGELOG v1.4.0:
 // - FIXED: All analysis formulas updated to match exact requirements
 
-import { getSession } from '../js/session.js';
+import { getSession } from '../js/session.js?v=20260701a';
 import {
   buildSectionStructures,
   ensureSnapshotCollections,

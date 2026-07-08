@@ -1,8 +1,8 @@
 /* /webapp/js/cabinet/reports/reportManager.js v1.3.1 */
 // CRUD management for financial report snapshot items
 
-import { getSession } from '../js/session.js';
-import { renderFinancialReport } from './financialReport.js';
+import { getSession } from '../js/session.js?v=20260701a';
+import { renderFinancialReport } from './financialReport.js?v=20260701a';
 import {
   buildSnapshotDocument,
   ensureSnapshotCollections,
