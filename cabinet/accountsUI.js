@@ -307,7 +307,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('cabinetReady', async (event) => {
     console.log('Cabinet ready:', event.detail);
     showCreateAccountButton();
-    const navigation = await import('../accountDashboard/accountNavigation.js');
+    const navigation = await import(`../accountDashboard/accountNavigation.js?v=${CACHE_BUST}`);
     const restored = await navigation.restoreActiveAccountView();
     if (!restored) {
       await renderAccountsList();
@@ -341,7 +341,7 @@ if (typeof window !== 'undefined') {
 
     await showCreateAccountButton();
     if (window.currentAccountId) {
-      const navigation = await import('../accountDashboard/accountNavigation.js');
+      const navigation = await import(`../accountDashboard/accountNavigation.js?v=${CACHE_BUST}`);
       const restored = await navigation.restoreActiveAccountView();
       if (restored) return;
     }
