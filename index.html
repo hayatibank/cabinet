@@ -1,1 +1,1179 @@
-<!DOCTYPE html><html lang="ru"><head>  <meta charset="UTF-8">  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title data-i18n="app.title">?? FH of Hayati � Sign In</title>    <!-- Favicon -->  <link rel="icon" type="image/jpeg" href="https://hayati-coin.github.io/website/OfficialLogo.jpg">  <link rel="apple-touch-icon" href="https://hayati-coin.github.io/website/OfficialLogo.jpg">  <link rel="preconnect" href="https://fonts.googleapis.com">  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">    <link rel="stylesheet" href="css/main.css?v=20260701b">  <script src="https://telegram.org/js/telegram-web-app.js"></script></head><body class="i18n-pending">  <header class="topbar">    <div class="brand-wrap">      <a class="logo-seal logo-seal-link" href="https://hayatibank.ru" aria-label="HayatiBank home">        <svg class="logo-ring" viewBox="0 0 120 120" aria-hidden="true">          <defs>            <path id="sealCirclePath" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"></path>          </defs>          <text class="logo-ring-text">            <textPath href="#sealCirclePath" startOffset="0%">              ??? ????? � ??? ????? � ??? ????? �            </textPath>          </text>        </svg>        <img class="brand-logo" src="https://hayati-coin.github.io/website/OfficialLogo.jpg" alt="Hayati Bank">      </a>      <div class="header-rail header-rail-left">        <div class="header-rail-track header-rail-track-left">          <a class="home-button" href="https://hayatibank.ru" title="Back Home" aria-label="Home">            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">              <path d="M3 11.5L12 4l9 7.5"></path>              <path d="M5 10.5V20h14v-9.5"></path>              <path d="M9 20v-6h6v6"></path>            </svg>          </a>          <span class="identity-chip identity-chip-service" id="ecosystemChip" data-i18n="nav.cabinet">Cabinet</span>          <span class="identity-chip identity-chip-user is-auth-guest" id="userChip" data-i18n="auth.status.guest">Guest</span>        </div>      </div>    </div>    <div class="brand-frame">      <div class="brand brand-ar" aria-label="Hayati Bank in Arabic">??? ?????</div>    </div>    <div class="top-actions">      <label class="lang-mobile-wrap" for="langMobileSelect">        <select id="langMobileSelect" class="lang-mobile-select" aria-label="Language switch mobile">          <option value="en">EN</option>          <option value="ru">RU</option>        </select>      </label>      <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Open menu">?</button>    </div>    <div class="header-meta">      <div class="header-rail header-rail-right">        <div class="header-rail-track header-rail-track-right">          <span class="identity-chip identity-chip-service menu-ecosystem-chip" id="ecosystemChipMenu" data-i18n="nav.cabinet">Cabinet</span>          <span class="identity-chip identity-chip-user menu-user-chip is-auth-guest" id="userChipMenu" data-i18n="auth.status.guest">Guest</span>          <div class="menu-mobile-utility">            <a class="home-button drawer-home-button" href="https://hayatibank.ru" title="Back Home" aria-label="Home">              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">                <path d="M3 11.5L12 4l9 7.5"></path>                <path d="M5 10.5V20h14v-9.5"></path>                <path d="M9 20v-6h6v6"></path>              </svg>            </a>            <div class="lang-switch menu-lang-switch" role="group" aria-label="Language switch">              <button type="button" class="lang-btn" data-lang="en">EN</button>              <button type="button" class="lang-btn" data-lang="ru">RU</button>            </div>          </div>          <div class="lang-switch" id="langSwitch" role="group" aria-label="Language switch">            <button type="button" class="lang-btn" data-lang="en">EN</button>            <button type="button" class="lang-btn" data-lang="ru">RU</button>          </div>          <div class="pref-switchers" role="group" aria-label="Display preferences">            <label class="pref-switch">              <span data-i18n="prefs.currency.short">CCY</span>              <select id="topbarCurrencySwitch">                <option value="USD">USD</option>                <option value="AED">AED</option>                <option value="RUB">RUB</option>              </select>            </label>            <label class="pref-switch">              <span data-i18n="prefs.metric.short">UNIT</span>              <select id="topbarMetricSwitch">                <option value="imperial">Imperial</option>                <option value="metric">Metric</option>              </select>            </label>            <label class="pref-switch">              <span data-i18n="prefs.timezone.short">TZ</span>              <select id="topbarTimezoneSwitch">                <option value="utc" data-i18n="prefs.timezone.utc">UTC</option>                <option value="europe/moscow" data-i18n="prefs.timezone.msk">MSK</option>                <option value="asia/dubai" data-i18n="prefs.timezone.dxb">DXB</option>                <option value="europe/istanbul" data-i18n="prefs.timezone.ist">IST</option>              </select>            </label>          </div>          <span class="data-badge" id="topbarStatusBadge">Secure Access</span>          <button type="button" class="auth-btn" id="topbarAuthButton" data-i18n="auth.login.submit">Sign In</button>        </div>      </div>    </div>  </header>  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>  <div class="container">        <!-- ======================== -->    <!-- LOADING SCREEN -->    <!-- ======================== -->    <div id="loadingScreen" class="screen">      <div class="loading-center">        <div class="spinner"></div>      </div>    </div>    <!-- ======================== -->    <!-- AUTH SCREEN -->    <!-- ======================== -->    <div id="authScreen" class="screen hidden">      <div class="logo">        <h1 data-i18n="app.brand">FH of Hayati</h1>        <p class="subtitle" data-i18n="app.subtitle">Capital Management</p>      </div>      <!-- Login Form -->      <div id="loginForm" class="form-card">        <h2 data-i18n="auth.login.title">Sign In</h2>                <div class="input-group">          <label for="loginEmail" data-i18n="auth.login.email">Email</label>          <input type="email" id="loginEmail" data-i18n="auth.login.emailPlaceholder" placeholder="your@email.com" autocomplete="email">        </div>        <div class="input-group">          <label for="loginPassword" data-i18n="auth.login.password">Password</label>          <div class="password-input-wrapper">            <input type="password" id="loginPassword" data-i18n="auth.login.passwordPlaceholder" placeholder="��������" autocomplete="current-password">            <button type="button" class="btn-toggle-password" onclick="togglePassword('loginPassword')">              <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>                <circle cx="12" cy="12" r="3"/>              </svg>              <svg class="eye-off-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>                <line x1="1" y1="1" x2="23" y2="23"/>              </svg>            </button>          </div>        </div>        <button id="loginBtn" class="btn-3d btn-3d-compact btn-auth-prime">          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>          </svg>          <span data-i18n="auth.login.submit">Sign In</span>        </button>                <div class="links">          <button type="button" id="forgotPasswordLink" class="auth-link-btn" data-i18n="auth.login.forgotPassword">Forgot password?</button>          <button type="button" id="showRegisterLink" class="auth-link-btn" data-i18n="auth.login.register">Register</button>        </div>        <div id="loginError" class="error hidden"></div>      </div>      <!-- Register Form -->      <div id="registerForm" class="form-card hidden">        <h2 data-i18n="auth.register.title">Register</h2>                <div class="input-group">          <label for="registerEmail" data-i18n="auth.register.email">Email</label>          <input type="email" id="registerEmail" data-i18n="auth.register.emailPlaceholder" placeholder="your@email.com" autocomplete="email">        </div>        <div class="input-group">          <label for="registerPassword" data-i18n="auth.register.password">Password</label>          <div class="password-input-wrapper">            <input type="password" id="registerPassword" data-i18n="auth.register.passwordPlaceholder" placeholder="Minimum 6 characters" autocomplete="new-password">            <button type="button" class="btn-toggle-password" onclick="togglePassword('registerPassword')">              <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>                <circle cx="12" cy="12" r="3"/>              </svg>              <svg class="eye-off-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>                <line x1="1" y1="1" x2="23" y2="23"/>              </svg>            </button>          </div>        </div>        <div class="input-group">          <label for="registerPasswordConfirm" data-i18n="auth.register.passwordConfirm">Confirm Password</label>          <div class="password-input-wrapper">            <input type="password" id="registerPasswordConfirm" data-i18n="auth.register.passwordConfirmPlaceholder" placeholder="��������" autocomplete="new-password">            <button type="button" class="btn-toggle-password" onclick="togglePassword('registerPasswordConfirm')">              <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>                <circle cx="12" cy="12" r="3"/>              </svg>              <svg class="eye-off-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>                <line x1="1" y1="1" x2="23" y2="23"/>              </svg>            </button>          </div>        </div>        <button id="registerBtn" class="btn-3d btn-3d-compact btn-auth-prime">          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>          </svg>          <span data-i18n="auth.register.submit">Create Account</span>        </button>                <div class="links">          <button type="button" id="showLoginLink" class="auth-link-btn auth-link-btn-wide" data-i18n="auth.register.haveAccount">Already have an account? Sign In</button>        </div>        <div id="registerError" class="error hidden"></div>      </div>      <!-- Reset Password Form -->      <div id="resetForm" class="form-card hidden">        <h2 data-i18n="auth.reset.title">Reset Password</h2>                <p class="info-text" data-i18n="auth.reset.info">Enter your email and we will send you a password reset link</p>                <div class="input-group">          <label for="resetEmail" data-i18n="auth.reset.email">Email</label>          <input type="email" id="resetEmail" data-i18n="auth.reset.emailPlaceholder" placeholder="your@email.com" autocomplete="email">        </div>        <button id="resetBtn" class="btn-3d btn-3d-compact btn-auth-prime">          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">            <path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18zM18 14H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>          </svg>          <span data-i18n="auth.reset.submit">Send Reset Link</span>        </button>                <div class="links">          <button type="button" id="backToLoginLink" class="auth-link-btn auth-link-btn-wide" data-i18n="auth.reset.backToLogin">Back to Sign In</button>        </div>        <div id="resetError" class="error hidden"></div>        <div id="resetSuccess" class="success hidden"></div>      </div>    </div>    <!-- ======================== -->    <!-- CABINET SCREEN -->    <!-- ======================== -->    <div id="cabinetScreen" class="screen hidden">      <div class="cabinet-card">        <div class="cabinet-header">          <button id="dashboardBackIcon" class="dashboard-back-icon hidden" type="button" aria-label="Back">            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">              <path d="M10 20L0 10 10 0l2 2-6 6h14v4H6l6 6-2 2z"/>            </svg>          </button>          <h2 data-i18n="cabinet.title">?? Personal Cabinet</h2>          <div class="cabinet-ticker" aria-live="polite">            <div class="cabinet-ticker-track">              <span id="cabinetTickerText">-</span>            </div>          </div>          <div id="dashboardTopContext" class="dashboard-top-context hidden" aria-live="polite"></div>          <p class="user-email">loading...</p>          <!-- HYC balance will be rendered here by hycUI.js -->        </div>        <div class="cabinet-content">          <p data-i18n="app.cabinetWelcome">Welcome!</p>          <p data-i18n="app.cabinetDescription">Here will be your cabinet with balance, payments and capital management.</p>        </div>        <div id="subscriptionsSection" class="cabinet-section"></div>        <div id="ordersSection" class="cabinet-section"></div>        <div class="cabinet-actions">          <button onclick="showProfileMenu()" class="btn btn-ghost">            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">              <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>            </svg>            <span data-i18n="cabinet.settings">Settings</span>          </button>          <button onclick="logout()" class="btn btn-ghost">            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">              <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>            </svg>            <span data-i18n="auth.logout.button">Logout</span>          </button>        </div>      </div>    </div>    <!-- ======================== -->    <!-- PROFILE MENU MODAL -->    <!-- ======================== -->    <div id="profileMenu" class="modal hidden">      <div class="modal-overlay" onclick="closeProfileMenu()"></div>      <div class="modal-content">        <div class="modal-header">          <h3 data-i18n="settings.title">?? Profile Settings</h3>          <button onclick="closeProfileMenu()" class="btn-close">?</button>        </div>        <div class="modal-body">                    <!-- Profile Section -->          <div class="setting-item">            <h4 data-i18n="settings.profile.title">?? Profile</h4>            <p class="setting-description" data-i18n="settings.profile.description">Manage profile and personal data</p>            <button class="btn btn-secondary btn-small" onclick="openProfileEditor()">              <span data-i18n="settings.profile.edit">Edit Profile</span>            </button>          </div>                    <!-- Language & Region Section -->          <div class="setting-item">            <h4 data-i18n="settings.language.title">?? Language & Region</h4>            <p class="setting-description" data-i18n="settings.language.description">Language, currency and format settings</p>                        <div class="setting-group">              <label for="languageSelect" data-i18n="settings.language.language">Language</label>              <select id="languageSelect" class="setting-select" onchange="handleLanguageChange(this.value)">                <option value="ru">RU �������</option>                <option value="en">EN English</option>              </select>            </div>                        <div class="setting-group">              <label for="currencySelect" data-i18n="settings.language.currency">Currency</label>              <select id="currencySelect" class="setting-select">                <option value="rub">RUB Ruble</option>                <option value="usd">USD Dollar</option>                <option value="aed">AED Dirham</option>              </select>            </div>                        <div class="setting-group">              <label for="timezoneSelect" data-i18n="settings.language.timezone">Timezone</label>              <select id="timezoneSelect" class="setting-select">                <option value="europe/moscow">Europe/Moscow (MSK)</option>                <option value="asia/dubai">Asia/Dubai (GST)</option>                <option value="utc">UTC</option>              </select>            </div>            <div class="setting-group">              <label for="metricSystemSelect" data-i18n="settings.language.system">System</label>              <select id="metricSystemSelect" class="setting-select">                <option value="imperial" data-i18n="settings.language.systemImperial">Imperial</option>                <option value="metric" data-i18n="settings.language.systemMetric">Metric</option>              </select>            </div>          </div>                    <!-- Notifications Section -->          <div class="setting-item">            <h4 data-i18n="settings.notifications.title">?? Notifications</h4>            <p class="setting-description" data-i18n="settings.notifications.description">Configure notifications and alerts</p>            <button class="btn btn-secondary btn-small" onclick="alert(window.i18n.t('settings.inDevelopment'))">              <span data-i18n="settings.notifications.configure">Configure</span>            </button>          </div>                    <!-- Danger Zone -->          <div class="setting-item danger-zone">            <h4 data-i18n="settings.dangerZone.title">?? Danger Zone</h4>            <p class="setting-description warning-text" data-i18n="settings.dangerZone.warning">Deleting your account will permanently remove all your data from FH of Hayati system</p>            <button onclick="deleteAccount()" class="btn btn-danger btn-small">              <span data-i18n="settings.dangerZone.deleteButton">??? Delete from FH of Hayati</span>            </button>          </div>                  </div>      </div>    </div>    <!-- ======================== -->    <!-- PROFILE EDITOR MODAL -->    <!-- ======================== -->    <div id="profileEditorModal" class="modal hidden">      <div class="modal-overlay" data-editor-overlay="true"></div>      <div class="modal-content profile-editor-content">        <div class="modal-header">          <h3 data-i18n="profileEditor.title">Edit Profile</h3>          <button type="button" class="btn-close" onclick="attemptCloseProfileEditor()">?</button>        </div>        <div class="modal-body">          <div id="profileEditorError" class="error hidden"></div>          <div id="profileEditorSuccess" class="success hidden"></div>          <div class="profile-editor-layout">            <div class="profile-editor-media-col">              <div class="profile-photo-shell">                <img id="profileEditorPhotoPreview" class="profile-photo-preview" alt="Profile photo preview">                <div id="profileEditorPhotoSpinner" class="profile-photo-spinner hidden" aria-hidden="true"></div>              </div>              <input id="profileEditorPhotoFile" type="file" accept="image/*" class="setting-input-file-hidden">              <button type="button" class="btn btn-secondary btn-small profile-editor-upload-btn" onclick="document.getElementById('profileEditorPhotoFile').click()">                <span data-i18n="profileEditor.pickPhoto">Upload photo</span>              </button>              <div id="profileEditorPhotoFilename" class="setting-hint hidden" data-i18n="profileEditor.photoNoFile">No file selected</div>            </div>            <div class="profile-editor-fields-col">              <div class="setting-group profile-editor-field">                <div class="profile-editor-icon-row">                  <span class="profile-icon-cell" aria-hidden="true">??</span>                  <input id="profileEditorDisplayName" class="setting-input" type="text" maxlength="80" data-i18n-placeholder="profileEditor.displayNamePlaceholder" placeholder="Your name">                </div>              </div>              <div class="setting-group profile-editor-field">                <div class="profile-editor-verify-row">                  <div class="profile-editor-icon-row compact">                    <span class="profile-icon-cell" aria-hidden="true">??</span>                    <input id="profileEditorEmail" class="setting-input" type="text" readonly>                  </div>                  <span                    id="profileEditorEmailVerifiedBadge"                    class="profile-editor-icon-action profile-editor-email-state"                    aria-live="polite"                    data-tooltip=""                  >                    <svg class="profile-editor-action-icon profile-editor-action-icon-alert" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">                      <path d="M12 9v4"></path>                      <path d="M12 17h.01"></path>                      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>                    </svg>                  </span>                  <button                    id="profileEditorVerifyEmailBtn"                    type="button"                    class="profile-editor-icon-action profile-editor-email-action"                    onclick="sendProfileEmailVerification()"                    data-tooltip=""                  >                    <svg class="profile-editor-action-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">                      <path d="m22 2-7 20-4-9-9-4Z"></path>                      <path d="M22 2 11 13"></path>                    </svg>                  </button>                </div>              </div>              <div class="setting-group profile-editor-field">                <div class="profile-editor-icon-row">                  <span class="profile-icon-cell" aria-hidden="true">??</span>                  <input id="profileEditorPhoneNumber" class="setting-input" type="text" maxlength="20" data-i18n-placeholder="profileEditor.phoneNumberPlaceholder" placeholder="+79991234567">                </div>              </div>              <div class="setting-group profile-editor-field">                <div class="profile-editor-hayati-row">                  <span class="profile-icon-cell" aria-hidden="true">??</span>                  <input id="profileEditorHayatiId" class="setting-input" type="text" readonly>                  <span id="profileEditorHayatiTier" class="profile-editor-tier-badge">[ - ]</span>                  <button id="profileEditorEditHayatiBtn" type="button" class="btn btn-secondary btn-small" disabled>                    <span data-i18n="profileEditor.editLater">Edit (soon)</span>                  </button>                </div>              </div>            </div>          </div>          <div class="profile-editor-actions">            <button id="profileEditorSaveBtn" type="button" class="btn profile-editor-action-btn profile-editor-action-save" onclick="saveProfileEditor()">              <span id="profileEditorSaveText" data-i18n="profileEditor.save">Save</span>            </button>            <button id="profileEditorCancelBtn" type="button" class="btn profile-editor-action-btn profile-editor-action-cancel" onclick="attemptCloseProfileEditor()">              <span data-i18n="common.close">Close</span>            </button>          </div>        </div>      </div>    </div>    <div id="profileEditorCloseConfirm" class="modal hidden">      <div class="modal-overlay"></div>      <div class="modal-content profile-editor-confirm-content">        <div class="modal-header">          <h3 data-i18n="profileEditor.closeConfirmTitle">Unsaved changes</h3>        </div>        <div class="modal-body">          <p class="setting-description" data-i18n="profileEditor.closeConfirmText">Close form without saving? Entered data will be lost.</p>          <div class="profile-editor-actions">            <button type="button" class="btn btn-secondary" onclick="cancelCloseProfileEditor()">              <span data-i18n="common.stay">Stay</span>            </button>            <button type="button" class="btn btn-danger" onclick="forceCloseProfileEditor()">              <span data-i18n="common.closeWithoutSaving">Close without saving</span>            </button>          </div>        </div>      </div>    </div>  </div>  <!-- Profile Menu & Password Toggle Functions -->  <script type="module" src="js/settings/profileSettings.js?v=20260701b"></script>  <script type="module" src="js/settings/profileEditor.js?v=20260701b"></script>    <!-- Additional CSS for settings -->  <style>    .setting-group {      margin-top: 16px;    }    .setting-group label {      display: block;      font-size: 14px;      font-weight: 600;      color: var(--text);      margin-bottom: 8px;    }    .setting-select {      width: 100%;      padding: 10px 14px;      background: rgba(15, 23, 42, 0.8);      border: 1px solid var(--border);      border-radius: 8px;      color: var(--text);      font-size: 14px;      transition: all 0.2s;      cursor: pointer;    }    .setting-select:hover:not(:disabled) {      border-color: var(--neon-blue);    }    .setting-select:focus {      outline: none;      border-color: var(--neon-blue);      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);    }    .setting-select:disabled {      opacity: 0.5;      cursor: not-allowed;    }    .setting-note {      font-size: 12px;      color: var(--text-muted);      margin-top: 8px;      font-style: italic;    }    .setting-input {      width: 100%;      padding: 6px 10px;      background: rgba(15, 23, 42, 0.8);      border: 1px solid var(--border);      border-radius: 8px;      color: var(--text);      font-size: 13px;      transition: all 0.2s;      min-height: 34px;    }    .setting-input:focus {      outline: none;      border-color: var(--neon-blue);      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);    }    .setting-input[readonly] {      opacity: 0.85;      cursor: default;    }    .profile-editor-content {      max-width: 640px;      border-color: rgba(0, 240, 255, 0.45);      box-shadow:        0 20px 60px rgba(0, 0, 0, 0.5),        0 0 45px rgba(0, 240, 255, 0.24),        inset 0 1px 0 rgba(255, 255, 255, 0.06);      overflow: visible;    }    .profile-editor-content .modal-header {      position: relative;      justify-content: center;      text-align: center;      padding-right: 52px;    }    .profile-editor-content .modal-header h3 {      width: 100%;      text-align: center;      margin: 0 auto;    }    .profile-editor-content .modal-header .btn-close {      position: absolute;      right: 14px;      top: 50%;      transform: translateY(-50%);    }    .profile-editor-layout {      display: grid;      grid-template-columns: 132px 1fr;      gap: 12px;      align-items: start;    }    .profile-editor-media-col {      display: flex;      flex-direction: column;      gap: 10px;      align-items: stretch;      padding: 8px;      border: 1px solid rgba(0, 212, 255, 0.18);      border-radius: 12px;      background: linear-gradient(180deg, rgba(14, 34, 61, 0.9), rgba(7, 18, 37, 0.9));    }    .profile-editor-fields-col {      display: flex;      flex-direction: column;      gap: 10px;    }    .profile-editor-field {      margin-top: 0;    }    .profile-photo-preview {      width: 100%;      height: 112px;      border-radius: 12px;      border: 1px solid var(--border);      object-fit: cover;      background: rgba(15, 23, 42, 0.9);    }    .profile-photo-shell {      position: relative;      width: 100%;      min-height: 112px;    }    .profile-photo-spinner {      position: absolute;      inset: 0;      border-radius: 12px;      background: rgba(7, 18, 37, 0.72);      display: flex;      align-items: center;      justify-content: center;    }    .profile-photo-spinner::before {      content: '';      width: 34px;      height: 34px;      border-radius: 50%;      border: 3px solid rgba(0, 240, 255, 0.22);      border-top-color: rgba(0, 240, 255, 0.95);      animation: profilePhotoSpin 0.9s linear infinite;    }    @keyframes profilePhotoSpin {      to { transform: rotate(360deg); }    }    .setting-input-file-hidden {      position: absolute;      width: 1px;      height: 1px;      opacity: 0;      overflow: hidden;      pointer-events: none;    }    .profile-editor-inline-actions {      display: flex;      gap: 8px;      margin-top: 10px;      flex-wrap: wrap;    }    .profile-editor-icon-row {      display: grid;      grid-template-columns: 30px minmax(0, 1fr);      gap: 6px;      align-items: center;    }    .profile-editor-icon-row .setting-input {      white-space: nowrap;      overflow: hidden;      text-overflow: ellipsis;    }    .profile-editor-icon-row.compact {      min-width: 220px;    }    .profile-icon-cell {      display: inline-flex;      align-items: center;      justify-content: center;      width: 30px;      height: 34px;      border-radius: 8px;      border: 1px solid rgba(0, 240, 255, 0.25);      background: rgba(0, 240, 255, 0.08);      font-size: 14px;      line-height: 1;    }    .profile-editor-verify-row {      display: flex;      flex-wrap: nowrap;      gap: 8px;      align-items: center;      overflow: visible;    }    .profile-editor-verify-row > .profile-editor-icon-row {      flex: 1 1 auto;      min-width: 0;    }    #profileEditorEmail {      text-overflow: clip;      overflow-x: auto;      overflow-y: hidden;      scrollbar-width: none;      -ms-overflow-style: none;      font-size: 12px;      line-height: 1.2;    }    #profileEditorEmail::-webkit-scrollbar {      display: none;    }    .profile-editor-icon-action {      position: relative;      display: inline-flex;      align-items: center;      justify-content: center;      width: 34px;      height: 34px;      border-radius: 11px;      border: 1px solid rgba(0, 240, 255, 0.25);      background: rgba(0, 240, 255, 0.08);      color: #dffbff;      box-shadow: inset 0 0 16px rgba(0, 240, 255, 0.08);      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;      flex: 0 0 34px;    }    .profile-editor-icon-action:hover:not(:disabled) {      transform: translateY(-1px);      border-color: rgba(0, 240, 255, 0.48);      box-shadow: inset 0 0 18px rgba(0, 240, 255, 0.16), 0 0 18px rgba(0, 240, 255, 0.1);    }    .profile-editor-icon-action:disabled {      opacity: 0.58;      cursor: not-allowed;    }    .profile-editor-action-icon {      display: block;    }    .profile-editor-action-icon-alert {      transform: translateY(-0.5px);    }    .profile-editor-email-state {      border-color: rgba(255, 110, 135, 0.4);      background: rgba(255, 110, 135, 0.13);      color: #ffd2db;    }    .profile-editor-email-state.verified {      border-color: rgba(0, 255, 159, 0.42);      background: rgba(0, 255, 159, 0.14);      color: #b7ffdf;    }    .profile-editor-email-state.verified .profile-editor-action-icon-alert {      display: none;    }    .profile-editor-email-state::before {      content: '';      width: 14px;      height: 14px;      display: none;      background: currentColor;      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat;      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat;    }    .profile-editor-email-state.verified::before {      display: block;    }    .profile-editor-email-action {      cursor: pointer;    }    .profile-editor-icon-action[data-tooltip]::after {      content: attr(data-tooltip);      position: absolute;      left: 50%;      top: calc(100% + 10px);      transform: translateX(-50%) translateY(4px);      min-width: max-content;      max-width: 220px;      padding: 7px 9px;      border-radius: 10px;      background: rgba(7, 18, 37, 0.95);      border: 1px solid rgba(0, 240, 255, 0.28);      color: #edfaff;      font-size: 11px;      font-weight: 600;      line-height: 1.3;      white-space: normal;      text-align: center;      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);      opacity: 0;      pointer-events: none;      transition: opacity 0.18s ease, transform 0.18s ease;      z-index: 4;    }    .profile-editor-icon-action[data-tooltip]:hover::after,    .profile-editor-icon-action[data-tooltip]:focus-visible::after {      opacity: 1;      transform: translateX(-50%) translateY(0);    }    .profile-editor-hayati-row {      display: grid;      grid-template-columns: 30px minmax(120px, 1fr) auto auto;      gap: 8px;      align-items: center;    }    .profile-editor-tier-badge {      display: inline-flex;      align-items: center;      justify-content: center;      min-height: 34px;      padding: 0 10px;      border-radius: 10px;      border: 1px solid rgba(250, 204, 21, 0.42);      background: rgba(250, 204, 21, 0.12);      color: #ffe39b;      font-size: 11px;      font-weight: 700;      white-space: nowrap;    }    .profile-editor-upload-btn {      width: 100%;      min-height: 34px;      font-size: 12px;    }    .setting-hint {      color: var(--text-muted);      font-size: 12px;      text-align: center;    }    .profile-editor-actions {      display: flex;      gap: 0;      justify-content: center;      width: fit-content;      margin-top: 18px;      margin-left: auto;      margin-right: auto;      border: 1px solid rgba(0, 240, 255, 0.42);      border-radius: 12px;      overflow: hidden;      box-shadow: 0 0 20px rgba(0, 240, 255, 0.16);    }    .profile-editor-action-btn {      min-width: 170px;      min-height: 38px;      border: 0;      border-radius: 0;      padding: 0 14px;      font-size: 13px;      font-weight: 700;      letter-spacing: 0.01em;      transition: all 0.2s ease;      position: relative;    }    .profile-editor-action-cancel {      background: linear-gradient(180deg, rgba(29, 45, 74, 0.95), rgba(20, 33, 58, 0.95));      color: #cfe0ff;      border-left: 1px solid rgba(0, 240, 255, 0.3);    }    .profile-editor-action-save {      background: linear-gradient(180deg, rgba(0, 240, 255, 0.2), rgba(0, 168, 255, 0.18));      color: #dffbff;    }    .profile-editor-action-btn:hover {      filter: brightness(1.08);      box-shadow: inset 0 0 22px rgba(0, 240, 255, 0.18);    }    .profile-editor-action-btn:active {      transform: translateY(1px);    }    .profile-editor-action-btn:disabled {      opacity: 0.6;      cursor: not-allowed;    }    .profile-editor-confirm-content {      max-width: 520px;      border-color: rgba(255, 99, 132, 0.5);      box-shadow:        0 20px 60px rgba(0, 0, 0, 0.55),        0 0 45px rgba(255, 99, 132, 0.2);    }    .profile-toast-rail {      position: fixed;      left: 22px;      bottom: 22px;      z-index: 2500;      display: flex;      flex-direction: column;      gap: 10px;      pointer-events: none;      max-width: min(360px, calc(100vw - 32px));    }    .profile-toast-chip {      display: flex;      align-items: center;      gap: 10px;      width: fit-content;      min-height: 52px;      padding: 12px 14px;      border-radius: 16px;      border: 1px solid rgba(0, 240, 255, 0.32);      background:        linear-gradient(135deg, rgba(12, 27, 49, 0.97), rgba(18, 24, 49, 0.96)),        radial-gradient(circle at left center, rgba(0, 240, 255, 0.18), transparent 55%);      box-shadow:        0 16px 40px rgba(0, 0, 0, 0.36),        0 0 28px rgba(0, 240, 255, 0.14);      color: #edfaff;      transform: translateX(-18px);      opacity: 0;      transition: opacity 0.22s ease, transform 0.22s ease;      backdrop-filter: blur(14px);    }    .profile-toast-chip.is-visible {      opacity: 1;      transform: translateX(0);    }    .profile-toast-chip-success {      border-color: rgba(0, 255, 191, 0.34);      box-shadow:        0 16px 40px rgba(0, 0, 0, 0.36),        0 0 30px rgba(0, 255, 191, 0.18);    }    .profile-toast-chip-error {      border-color: rgba(255, 120, 142, 0.34);      box-shadow:        0 16px 40px rgba(0, 0, 0, 0.36),        0 0 30px rgba(255, 120, 142, 0.18);    }    .profile-toast-icon {      display: inline-flex;      align-items: center;      justify-content: center;      width: 26px;      height: 26px;      border-radius: 999px;      flex: 0 0 26px;      font-size: 14px;      font-weight: 800;      background: rgba(255, 255, 255, 0.08);      color: #e9ffff;    }    .profile-toast-chip-success .profile-toast-icon {      background: rgba(0, 255, 191, 0.18);      color: #9bffe4;    }    .profile-toast-chip-error .profile-toast-icon {      background: rgba(255, 120, 142, 0.16);      color: #ffd0d8;    }    .profile-toast-text {      font-size: 13px;      font-weight: 700;      line-height: 1.35;      letter-spacing: 0.01em;    }    @media (max-width: 700px) {      .profile-editor-layout {        grid-template-columns: 1fr;      }      .profile-photo-preview {        width: 100%;        height: 150px;      }      .profile-editor-verify-row {        display: flex;        flex-wrap: nowrap;        gap: 8px;        align-items: center;      }      .profile-editor-verify-row > .profile-editor-icon-row {        flex: 1 1 auto;        min-width: 0;      }      .profile-editor-email-state {        flex: 0 0 28px;      }      .profile-editor-email-action {        flex: 0 0 28px;      }      .profile-editor-hayati-row {        grid-template-columns: 24px minmax(0, 1fr) auto auto;        gap: 6px;      }      .profile-editor-verified-badge,      .profile-editor-tier-badge,      .profile-editor-hayati-row #profileEditorEditHayatiBtn {        font-size: 10px;        padding: 0 6px;        min-height: 32px;      }      .profile-editor-actions {        display: flex;        width: 100%;      }      .profile-editor-action-btn {        width: 50%;        min-width: 0;      }      .profile-toast-rail {        left: 12px;        right: 12px;        bottom: 12px;        max-width: none;      }      .profile-editor-icon-action {        width: 28px;        height: 28px;        border-radius: 10px;        flex-basis: 28px;      }      .profile-editor-icon-action[data-tooltip]::after {        left: 50%;        right: auto;        top: calc(100% + 8px);        transform: translateX(-50%) translateY(4px);        max-width: min(180px, calc(100vw - 36px));        font-size: 10px;      }      .profile-editor-icon-action[data-tooltip]:hover::after,      .profile-editor-icon-action[data-tooltip]:focus-visible::after {        transform: translateX(-50%) translateY(0);      }      #profileEditorEmail {        font-size: 11px;      }    }  </style><!-- ======================== -->  <!-- ANDROID FREEZE DETECTOR (TEMPORARY) -->  <!-- ======================== -->  <script>    // Freeze detector - logs when UI freezes for more than 2 seconds    let lastLog = Date.now();        const freezeDetector = setInterval(() => {      const now = Date.now();      const diff = now - lastLog;            if (diff > 2000) {        console.error('[freeze] detected:', diff + 'ms gap');        console.log('[freeze] debug info:');        console.log('  Current language:', window.i18n?.getCurrentLanguage());        console.log('  Initialized:', window.i18n?.initialized);        console.log('  Translations loaded:', Object.keys(window.i18n?.translations || {}).length);        console.log('  Current screen:', {          loading: !document.getElementById('loadingScreen')?.classList.contains('hidden'),          auth: !document.getElementById('authScreen')?.classList.contains('hidden'),          cabinet: !document.getElementById('cabinetScreen')?.classList.contains('hidden')        });      }            lastLog = now;    }, 500);        const clearI18nPending = () => {      document.body.classList.remove('i18n-pending');    };    // Log when i18n is ready    window.addEventListener('i18nReady', (e) => {      clearI18nPending();      console.log('[i18n] ready event fired:', e.detail);      console.log('  Time:', new Date().toLocaleTimeString());    });    // Safety fallback: don't keep UI hidden if i18n event was missed    setTimeout(clearI18nPending, 3000);        // Clear detector after 5 minutes (to prevent memory issues)    setTimeout(() => {      clearInterval(freezeDetector);      console.log('[freeze] detector stopped (5min timeout)');    }, 5 * 60 * 1000);  </script>  <!-- Firebase & App -->  <script type="module" src="app.js?v=20260701b"></script></body></html>
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="app.title">🏦 FH of Hayati — Sign In</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="https://hayati-coin.github.io/website/OfficialLogo.jpg">
+  <link rel="apple-touch-icon" href="https://hayati-coin.github.io/website/OfficialLogo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/main.css?v=20260701a">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body class="i18n-pending">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="logo-seal logo-seal-link" href="https://hayatibank.ru" aria-label="HayatiBank home">
+        <svg class="logo-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <path id="sealCirclePath" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"></path>
+          </defs>
+          <text class="logo-ring-text">
+            <textPath href="#sealCirclePath" startOffset="0%">
+              بنك حياتي • بنك حياتي • بنك حياتي •
+            </textPath>
+          </text>
+        </svg>
+        <img class="brand-logo" src="https://hayati-coin.github.io/website/OfficialLogo.jpg" alt="Hayati Bank">
+      </a>
+      <div class="header-rail header-rail-left">
+        <div class="header-rail-track header-rail-track-left">
+          <a class="home-button" href="https://hayatibank.ru" title="Back Home" aria-label="Home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 11.5L12 4l9 7.5"></path>
+              <path d="M5 10.5V20h14v-9.5"></path>
+              <path d="M9 20v-6h6v6"></path>
+            </svg>
+          </a>
+          <span class="identity-chip identity-chip-service" id="ecosystemChip" data-i18n="nav.cabinet">Cabinet</span>
+          <span class="identity-chip identity-chip-user is-auth-guest" id="userChip" data-i18n="auth.status.guest">Guest</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-frame">
+      <div class="brand brand-ar" aria-label="Hayati Bank in Arabic">بنك حياتي</div>
+    </div>
+
+    <div class="top-actions">
+      <label class="lang-mobile-wrap" for="langMobileSelect">
+        <select id="langMobileSelect" class="lang-mobile-select" aria-label="Language switch mobile">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+        </select>
+      </label>
+      <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Open menu">☰</button>
+    </div>
+
+    <div class="header-meta">
+      <div class="header-rail header-rail-right">
+        <div class="header-rail-track header-rail-track-right">
+          <span class="identity-chip identity-chip-service menu-ecosystem-chip" id="ecosystemChipMenu" data-i18n="nav.cabinet">Cabinet</span>
+          <span class="identity-chip identity-chip-user menu-user-chip is-auth-guest" id="userChipMenu" data-i18n="auth.status.guest">Guest</span>
+          <div class="menu-mobile-utility">
+            <a class="home-button drawer-home-button" href="https://hayatibank.ru" title="Back Home" aria-label="Home">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 11.5L12 4l9 7.5"></path>
+                <path d="M5 10.5V20h14v-9.5"></path>
+                <path d="M9 20v-6h6v6"></path>
+              </svg>
+            </a>
+            <div class="lang-switch menu-lang-switch" role="group" aria-label="Language switch">
+              <button type="button" class="lang-btn" data-lang="en">EN</button>
+              <button type="button" class="lang-btn" data-lang="ru">RU</button>
+            </div>
+          </div>
+          <div class="lang-switch" id="langSwitch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          </div>
+          <div class="pref-switchers" role="group" aria-label="Display preferences">
+            <label class="pref-switch">
+              <span data-i18n="prefs.currency.short">CCY</span>
+              <select id="topbarCurrencySwitch">
+                <option value="USD">USD</option>
+                <option value="AED">AED</option>
+                <option value="RUB">RUB</option>
+              </select>
+            </label>
+            <label class="pref-switch">
+              <span data-i18n="prefs.metric.short">UNIT</span>
+              <select id="topbarMetricSwitch">
+                <option value="imperial">Imperial</option>
+                <option value="metric">Metric</option>
+              </select>
+            </label>
+            <label class="pref-switch">
+              <span data-i18n="prefs.timezone.short">TZ</span>
+              <select id="topbarTimezoneSwitch">
+                <option value="utc" data-i18n="prefs.timezone.utc">UTC</option>
+                <option value="europe/moscow" data-i18n="prefs.timezone.msk">MSK</option>
+                <option value="asia/dubai" data-i18n="prefs.timezone.dxb">DXB</option>
+                <option value="europe/istanbul" data-i18n="prefs.timezone.ist">IST</option>
+              </select>
+            </label>
+          </div>
+          <span class="data-badge" id="topbarStatusBadge">Secure Access</span>
+          <button type="button" class="auth-btn" id="topbarAuthButton" data-i18n="auth.login.submit">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+  <div class="container">
+    
+    <!-- ======================== -->
+    <!-- LOADING SCREEN -->
+    <!-- ======================== -->
+    <div id="loadingScreen" class="screen">
+      <div class="loading-center">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <!-- ======================== -->
+    <!-- AUTH SCREEN -->
+    <!-- ======================== -->
+    <div id="authScreen" class="screen hidden">
+      <div class="logo">
+        <h1 data-i18n="app.brand">FH of Hayati</h1>
+        <p class="subtitle" data-i18n="app.subtitle">Capital Management</p>
+      </div>
+
+      <!-- Login Form -->
+      <div id="loginForm" class="form-card">
+        <h2 data-i18n="auth.login.title">Sign In</h2>
+        
+        <div class="input-group">
+          <label for="loginEmail" data-i18n="auth.login.email">Email</label>
+          <input type="email" id="loginEmail" data-i18n="auth.login.emailPlaceholder" placeholder="your@email.com" autocomplete="email">
+        </div>
+
+        <div class="input-group">
+          <label for="loginPassword" data-i18n="auth.login.password">Password</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="loginPassword" data-i18n="auth.login.passwordPlaceholder" placeholder="••••••••" autocomplete="current-password">
+            <button type="button" class="btn-toggle-password" onclick="togglePassword('loginPassword')">
+              <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="eye-off-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button id="loginBtn" class="btn-3d btn-3d-compact btn-auth-prime">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span data-i18n="auth.login.submit">Sign In</span>
+        </button>
+        
+        <div class="links">
+          <button type="button" id="forgotPasswordLink" class="auth-link-btn" data-i18n="auth.login.forgotPassword">Forgot password?</button>
+          <button type="button" id="showRegisterLink" class="auth-link-btn" data-i18n="auth.login.register">Register</button>
+        </div>
+
+        <div id="loginError" class="error hidden"></div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="registerForm" class="form-card hidden">
+        <h2 data-i18n="auth.register.title">Register</h2>
+        
+        <div class="input-group">
+          <label for="registerEmail" data-i18n="auth.register.email">Email</label>
+          <input type="email" id="registerEmail" data-i18n="auth.register.emailPlaceholder" placeholder="your@email.com" autocomplete="email">
+        </div>
+
+        <div class="input-group">
+          <label for="registerPassword" data-i18n="auth.register.password">Password</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="registerPassword" data-i18n="auth.register.passwordPlaceholder" placeholder="Minimum 6 characters" autocomplete="new-password">
+            <button type="button" class="btn-toggle-password" onclick="togglePassword('registerPassword')">
+              <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="eye-off-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="registerPasswordConfirm" data-i18n="auth.register.passwordConfirm">Confirm Password</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="registerPasswordConfirm" data-i18n="auth.register.passwordConfirmPlaceholder" placeholder="••••••••" autocomplete="new-password">
+            <button type="button" class="btn-toggle-password" onclick="togglePassword('registerPasswordConfirm')">
+              <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="eye-off-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button id="registerBtn" class="btn-3d btn-3d-compact btn-auth-prime">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+          </svg>
+          <span data-i18n="auth.register.submit">Create Account</span>
+        </button>
+        
+        <div class="links">
+          <button type="button" id="showLoginLink" class="auth-link-btn auth-link-btn-wide" data-i18n="auth.register.haveAccount">Already have an account? Sign In</button>
+        </div>
+
+        <div id="registerError" class="error hidden"></div>
+      </div>
+
+      <!-- Reset Password Form -->
+      <div id="resetForm" class="form-card hidden">
+        <h2 data-i18n="auth.reset.title">Reset Password</h2>
+        
+        <p class="info-text" data-i18n="auth.reset.info">Enter your email and we will send you a password reset link</p>
+        
+        <div class="input-group">
+          <label for="resetEmail" data-i18n="auth.reset.email">Email</label>
+          <input type="email" id="resetEmail" data-i18n="auth.reset.emailPlaceholder" placeholder="your@email.com" autocomplete="email">
+        </div>
+
+        <button id="resetBtn" class="btn-3d btn-3d-compact btn-auth-prime">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18zM18 14H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+          </svg>
+          <span data-i18n="auth.reset.submit">Send Reset Link</span>
+        </button>
+        
+        <div class="links">
+          <button type="button" id="backToLoginLink" class="auth-link-btn auth-link-btn-wide" data-i18n="auth.reset.backToLogin">Back to Sign In</button>
+        </div>
+
+        <div id="resetError" class="error hidden"></div>
+        <div id="resetSuccess" class="success hidden"></div>
+      </div>
+    </div>
+
+    <!-- ======================== -->
+    <!-- CABINET SCREEN -->
+    <!-- ======================== -->
+    <div id="cabinetScreen" class="screen hidden">
+      <div class="cabinet-card">
+        <div class="cabinet-header">
+          <button id="dashboardBackIcon" class="dashboard-back-icon hidden" type="button" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 20L0 10 10 0l2 2-6 6h14v4H6l6 6-2 2z"/>
+            </svg>
+          </button>
+          <h2 data-i18n="cabinet.title">💼 Personal Cabinet</h2>
+          <div class="cabinet-ticker" aria-live="polite">
+            <div class="cabinet-ticker-track">
+              <span id="cabinetTickerText">-</span>
+            </div>
+          </div>
+          <div id="dashboardTopContext" class="dashboard-top-context hidden" aria-live="polite"></div>
+          <p class="user-email">loading...</p>
+          <!-- HYC balance will be rendered here by hycUI.js -->
+        </div>
+
+        <div class="cabinet-content">
+          <p data-i18n="app.cabinetWelcome">Welcome!</p>
+          <p data-i18n="app.cabinetDescription">Here will be your cabinet with balance, payments and capital management.</p>
+        </div>
+
+        <div id="subscriptionsSection" class="cabinet-section"></div>
+        <div id="ordersSection" class="cabinet-section"></div>
+
+        <div class="cabinet-actions">
+          <button onclick="showProfileMenu()" class="btn btn-ghost">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+            </svg>
+            <span data-i18n="cabinet.settings">Settings</span>
+          </button>
+
+          <button onclick="logout()" class="btn btn-ghost">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+            </svg>
+            <span data-i18n="auth.logout.button">Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== -->
+    <!-- PROFILE MENU MODAL -->
+    <!-- ======================== -->
+    <div id="profileMenu" class="modal hidden">
+      <div class="modal-overlay" onclick="closeProfileMenu()"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 data-i18n="settings.title">⚙️ Profile Settings</h3>
+          <button onclick="closeProfileMenu()" class="btn-close">×</button>
+        </div>
+        <div class="modal-body">
+          
+          <!-- Profile Section -->
+          <div class="setting-item">
+            <h4 data-i18n="settings.profile.title">👤 Profile</h4>
+            <p class="setting-description" data-i18n="settings.profile.description">Manage profile and personal data</p>
+            <button class="btn btn-secondary btn-small" onclick="openProfileEditor()">
+              <span data-i18n="settings.profile.edit">Edit Profile</span>
+            </button>
+          </div>
+          
+          <!-- Language & Region Section -->
+          <div class="setting-item">
+            <h4 data-i18n="settings.language.title">🌍 Language & Region</h4>
+            <p class="setting-description" data-i18n="settings.language.description">Language, currency and format settings</p>
+            
+            <div class="setting-group">
+              <label for="languageSelect" data-i18n="settings.language.language">Language</label>
+              <select id="languageSelect" class="setting-select" onchange="handleLanguageChange(this.value)">
+                <option value="ru">RU Русский</option>
+                <option value="en">EN English</option>
+              </select>
+            </div>
+            
+            <div class="setting-group">
+              <label for="currencySelect" data-i18n="settings.language.currency">Currency</label>
+              <select id="currencySelect" class="setting-select">
+                <option value="rub">RUB Ruble</option>
+                <option value="usd">USD Dollar</option>
+                <option value="aed">AED Dirham</option>
+              </select>
+            </div>
+            
+            <div class="setting-group">
+              <label for="timezoneSelect" data-i18n="settings.language.timezone">Timezone</label>
+              <select id="timezoneSelect" class="setting-select">
+                <option value="europe/moscow">Europe/Moscow (MSK)</option>
+                <option value="asia/dubai">Asia/Dubai (GST)</option>
+                <option value="utc">UTC</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label for="metricSystemSelect" data-i18n="settings.language.system">System</label>
+              <select id="metricSystemSelect" class="setting-select">
+                <option value="imperial" data-i18n="settings.language.systemImperial">Imperial</option>
+                <option value="metric" data-i18n="settings.language.systemMetric">Metric</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Notifications Section -->
+          <div class="setting-item">
+            <h4 data-i18n="settings.notifications.title">🔔 Notifications</h4>
+            <p class="setting-description" data-i18n="settings.notifications.description">Configure notifications and alerts</p>
+            <button class="btn btn-secondary btn-small" onclick="alert(window.i18n.t('settings.inDevelopment'))">
+              <span data-i18n="settings.notifications.configure">Configure</span>
+            </button>
+          </div>
+          
+          <!-- Danger Zone -->
+          <div class="setting-item danger-zone">
+            <h4 data-i18n="settings.dangerZone.title">⚠️ Danger Zone</h4>
+            <p class="setting-description warning-text" data-i18n="settings.dangerZone.warning">Deleting your account will permanently remove all your data from FH of Hayati system</p>
+            <button onclick="deleteAccount()" class="btn btn-danger btn-small">
+              <span data-i18n="settings.dangerZone.deleteButton">🗑️ Delete from FH of Hayati</span>
+            </button>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== -->
+    <!-- PROFILE EDITOR MODAL -->
+    <!-- ======================== -->
+    <div id="profileEditorModal" class="modal hidden">
+      <div class="modal-overlay" data-editor-overlay="true"></div>
+      <div class="modal-content profile-editor-content">
+        <div class="modal-header">
+          <h3 data-i18n="profileEditor.title">Edit Profile</h3>
+          <button type="button" class="btn-close" onclick="attemptCloseProfileEditor()">×</button>
+        </div>
+        <div class="modal-body">
+          <div id="profileEditorError" class="error hidden"></div>
+          <div id="profileEditorSuccess" class="success hidden"></div>
+          <div class="profile-editor-layout">
+            <div class="profile-editor-media-col">
+              <div class="profile-photo-shell">
+                <img id="profileEditorPhotoPreview" class="profile-photo-preview" alt="Profile photo preview">
+                <div id="profileEditorPhotoSpinner" class="profile-photo-spinner hidden" aria-hidden="true"></div>
+              </div>
+              <input id="profileEditorPhotoFile" type="file" accept="image/*" class="setting-input-file-hidden">
+              <button type="button" class="btn btn-secondary btn-small profile-editor-upload-btn" onclick="document.getElementById('profileEditorPhotoFile').click()">
+                <span data-i18n="profileEditor.pickPhoto">Upload photo</span>
+              </button>
+              <div id="profileEditorPhotoFilename" class="setting-hint hidden" data-i18n="profileEditor.photoNoFile">No file selected</div>
+            </div>
+
+            <div class="profile-editor-fields-col">
+              <div class="setting-group profile-editor-field">
+                <div class="profile-editor-icon-row">
+                  <span class="profile-icon-cell" aria-hidden="true">👤</span>
+                  <input id="profileEditorDisplayName" class="setting-input" type="text" maxlength="80" data-i18n-placeholder="profileEditor.displayNamePlaceholder" placeholder="Your name">
+                </div>
+              </div>
+
+              <div class="setting-group profile-editor-field">
+                <div class="profile-editor-verify-row">
+                  <div class="profile-editor-icon-row compact">
+                    <span class="profile-icon-cell" aria-hidden="true">✉️</span>
+                    <input id="profileEditorEmail" class="setting-input" type="text" readonly>
+                  </div>
+                  <span
+                    id="profileEditorEmailVerifiedBadge"
+                    class="profile-editor-icon-action profile-editor-email-state"
+                    aria-live="polite"
+                    data-tooltip=""
+                  >
+                    <svg class="profile-editor-action-icon profile-editor-action-icon-alert" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 9v4"></path>
+                      <path d="M12 17h.01"></path>
+                      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    </svg>
+                  </span>
+                  <button
+                    id="profileEditorVerifyEmailBtn"
+                    type="button"
+                    class="profile-editor-icon-action profile-editor-email-action"
+                    onclick="sendProfileEmailVerification()"
+                    data-tooltip=""
+                  >
+                    <svg class="profile-editor-action-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m22 2-7 20-4-9-9-4Z"></path>
+                      <path d="M22 2 11 13"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="setting-group profile-editor-field">
+                <div class="profile-editor-icon-row">
+                  <span class="profile-icon-cell" aria-hidden="true">📱</span>
+                  <input id="profileEditorPhoneNumber" class="setting-input" type="text" maxlength="20" data-i18n-placeholder="profileEditor.phoneNumberPlaceholder" placeholder="+79991234567">
+                </div>
+              </div>
+
+              <div class="setting-group profile-editor-field">
+                <div class="profile-editor-hayati-row">
+                  <span class="profile-icon-cell" aria-hidden="true">🆔</span>
+                  <input id="profileEditorHayatiId" class="setting-input" type="text" readonly>
+                  <span id="profileEditorHayatiTier" class="profile-editor-tier-badge">[ - ]</span>
+                  <button id="profileEditorEditHayatiBtn" type="button" class="btn btn-secondary btn-small" disabled>
+                    <span data-i18n="profileEditor.editLater">Edit (soon)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-editor-actions">
+            <button id="profileEditorSaveBtn" type="button" class="btn profile-editor-action-btn profile-editor-action-save" onclick="saveProfileEditor()">
+              <span id="profileEditorSaveText" data-i18n="profileEditor.save">Save</span>
+            </button>
+            <button id="profileEditorCancelBtn" type="button" class="btn profile-editor-action-btn profile-editor-action-cancel" onclick="attemptCloseProfileEditor()">
+              <span data-i18n="common.close">Close</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="profileEditorCloseConfirm" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content profile-editor-confirm-content">
+        <div class="modal-header">
+          <h3 data-i18n="profileEditor.closeConfirmTitle">Unsaved changes</h3>
+        </div>
+        <div class="modal-body">
+          <p class="setting-description" data-i18n="profileEditor.closeConfirmText">Close form without saving? Entered data will be lost.</p>
+          <div class="profile-editor-actions">
+            <button type="button" class="btn btn-secondary" onclick="cancelCloseProfileEditor()">
+              <span data-i18n="common.stay">Stay</span>
+            </button>
+            <button type="button" class="btn btn-danger" onclick="forceCloseProfileEditor()">
+              <span data-i18n="common.closeWithoutSaving">Close without saving</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Profile Menu & Password Toggle Functions -->
+  <script type="module" src="js/settings/profileSettings.js?v=20260701a"></script>
+  <script type="module" src="js/settings/profileEditor.js?v=20260701a"></script>
+  
+  <!-- Additional CSS for settings -->
+  <style>
+    .setting-group {
+      margin-top: 16px;
+    }
+
+    .setting-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .setting-select {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 14px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .setting-select:hover:not(:disabled) {
+      border-color: var(--neon-blue);
+    }
+
+    .setting-select:focus {
+      outline: none;
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+    }
+
+    .setting-select:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .setting-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .setting-input {
+      width: 100%;
+      padding: 6px 10px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      transition: all 0.2s;
+      min-height: 34px;
+    }
+
+    .setting-input:focus {
+      outline: none;
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+    }
+
+    .setting-input[readonly] {
+      opacity: 0.85;
+      cursor: default;
+    }
+
+    .profile-editor-content {
+      max-width: 640px;
+      border-color: rgba(0, 240, 255, 0.45);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 45px rgba(0, 240, 255, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: visible;
+    }
+
+    .profile-editor-content .modal-header {
+      position: relative;
+      justify-content: center;
+      text-align: center;
+      padding-right: 52px;
+    }
+
+    .profile-editor-content .modal-header h3 {
+      width: 100%;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .profile-editor-content .modal-header .btn-close {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .profile-editor-layout {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .profile-editor-media-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+      padding: 8px;
+      border: 1px solid rgba(0, 212, 255, 0.18);
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(14, 34, 61, 0.9), rgba(7, 18, 37, 0.9));
+    }
+
+    .profile-editor-fields-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .profile-editor-field {
+      margin-top: 0;
+    }
+
+    .profile-photo-preview {
+      width: 100%;
+      height: 112px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .profile-photo-shell {
+      position: relative;
+      width: 100%;
+      min-height: 112px;
+    }
+
+    .profile-photo-spinner {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: rgba(7, 18, 37, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-photo-spinner::before {
+      content: '';
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(0, 240, 255, 0.22);
+      border-top-color: rgba(0, 240, 255, 0.95);
+      animation: profilePhotoSpin 0.9s linear infinite;
+    }
+
+    @keyframes profilePhotoSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .setting-input-file-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .profile-editor-inline-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .profile-editor-icon-row {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 6px;
+      align-items: center;
+    }
+
+    .profile-editor-icon-row .setting-input {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-editor-icon-row.compact {
+      min-width: 220px;
+    }
+
+    .profile-icon-cell {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      background: rgba(0, 240, 255, 0.08);
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .profile-editor-verify-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      align-items: center;
+      overflow: visible;
+    }
+
+    .profile-editor-verify-row > .profile-editor-icon-row {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    #profileEditorEmail {
+      text-overflow: clip;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    #profileEditorEmail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .profile-editor-icon-action {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      background: rgba(0, 240, 255, 0.08);
+      color: #dffbff;
+      box-shadow: inset 0 0 16px rgba(0, 240, 255, 0.08);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      flex: 0 0 34px;
+    }
+
+    .profile-editor-icon-action:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(0, 240, 255, 0.48);
+      box-shadow: inset 0 0 18px rgba(0, 240, 255, 0.16), 0 0 18px rgba(0, 240, 255, 0.1);
+    }
+
+    .profile-editor-icon-action:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .profile-editor-action-icon {
+      display: block;
+    }
+
+    .profile-editor-action-icon-alert {
+      transform: translateY(-0.5px);
+    }
+
+    .profile-editor-email-state {
+      border-color: rgba(255, 110, 135, 0.4);
+      background: rgba(255, 110, 135, 0.13);
+      color: #ffd2db;
+    }
+
+    .profile-editor-email-state.verified {
+      border-color: rgba(0, 255, 159, 0.42);
+      background: rgba(0, 255, 159, 0.14);
+      color: #b7ffdf;
+    }
+
+    .profile-editor-email-state.verified .profile-editor-action-icon-alert {
+      display: none;
+    }
+
+    .profile-editor-email-state::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      display: none;
+      background: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .profile-editor-email-state.verified::before {
+      display: block;
+    }
+
+    .profile-editor-email-action {
+      cursor: pointer;
+    }
+
+    .profile-editor-icon-action[data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 10px);
+      transform: translateX(-50%) translateY(4px);
+      min-width: max-content;
+      max-width: 220px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(7, 18, 37, 0.95);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      color: #edfaff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: normal;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 4;
+    }
+
+    .profile-editor-icon-action[data-tooltip]:hover::after,
+    .profile-editor-icon-action[data-tooltip]:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .profile-editor-hayati-row {
+      display: grid;
+      grid-template-columns: 30px minmax(120px, 1fr) auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .profile-editor-tier-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      background: rgba(250, 204, 21, 0.12);
+      color: #ffe39b;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .profile-editor-upload-btn {
+      width: 100%;
+      min-height: 34px;
+      font-size: 12px;
+    }
+
+    .setting-hint {
+      color: var(--text-muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .profile-editor-actions {
+      display: flex;
+      gap: 0;
+      justify-content: center;
+      width: fit-content;
+      margin-top: 18px;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.16);
+    }
+
+    .profile-editor-action-btn {
+      min-width: 170px;
+      min-height: 38px;
+      border: 0;
+      border-radius: 0;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .profile-editor-action-cancel {
+      background: linear-gradient(180deg, rgba(29, 45, 74, 0.95), rgba(20, 33, 58, 0.95));
+      color: #cfe0ff;
+      border-left: 1px solid rgba(0, 240, 255, 0.3);
+    }
+
+    .profile-editor-action-save {
+      background: linear-gradient(180deg, rgba(0, 240, 255, 0.2), rgba(0, 168, 255, 0.18));
+      color: #dffbff;
+    }
+
+    .profile-editor-action-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: inset 0 0 22px rgba(0, 240, 255, 0.18);
+    }
+
+    .profile-editor-action-btn:active {
+      transform: translateY(1px);
+    }
+
+    .profile-editor-action-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .profile-editor-confirm-content {
+      max-width: 520px;
+      border-color: rgba(255, 99, 132, 0.5);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.55),
+        0 0 45px rgba(255, 99, 132, 0.2);
+    }
+
+    .profile-toast-rail {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 2500;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+      max-width: min(360px, calc(100vw - 32px));
+    }
+
+    .profile-toast-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      background:
+        linear-gradient(135deg, rgba(12, 27, 49, 0.97), rgba(18, 24, 49, 0.96)),
+        radial-gradient(circle at left center, rgba(0, 240, 255, 0.18), transparent 55%);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.36),
+        0 0 28px rgba(0, 240, 255, 0.14);
+      color: #edfaff;
+      transform: translateX(-18px);
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      backdrop-filter: blur(14px);
+    }
+
+    .profile-toast-chip.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .profile-toast-chip-success {
+      border-color: rgba(0, 255, 191, 0.34);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.36),
+        0 0 30px rgba(0, 255, 191, 0.18);
+    }
+
+    .profile-toast-chip-error {
+      border-color: rgba(255, 120, 142, 0.34);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.36),
+        0 0 30px rgba(255, 120, 142, 0.18);
+    }
+
+    .profile-toast-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      flex: 0 0 26px;
+      font-size: 14px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e9ffff;
+    }
+
+    .profile-toast-chip-success .profile-toast-icon {
+      background: rgba(0, 255, 191, 0.18);
+      color: #9bffe4;
+    }
+
+    .profile-toast-chip-error .profile-toast-icon {
+      background: rgba(255, 120, 142, 0.16);
+      color: #ffd0d8;
+    }
+
+    .profile-toast-text {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+    }
+
+    @media (max-width: 700px) {
+      .profile-editor-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-photo-preview {
+        width: 100%;
+        height: 150px;
+      }
+
+      .profile-editor-verify-row {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .profile-editor-verify-row > .profile-editor-icon-row {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .profile-editor-email-state {
+        flex: 0 0 28px;
+      }
+
+      .profile-editor-email-action {
+        flex: 0 0 28px;
+      }
+
+      .profile-editor-hayati-row {
+        grid-template-columns: 24px minmax(0, 1fr) auto auto;
+        gap: 6px;
+      }
+
+      .profile-editor-verified-badge,
+      .profile-editor-tier-badge,
+      .profile-editor-hayati-row #profileEditorEditHayatiBtn {
+        font-size: 10px;
+        padding: 0 6px;
+        min-height: 32px;
+      }
+
+      .profile-editor-actions {
+        display: flex;
+        width: 100%;
+      }
+
+      .profile-editor-action-btn {
+        width: 50%;
+        min-width: 0;
+      }
+
+      .profile-toast-rail {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+      }
+
+      .profile-editor-icon-action {
+        width: 28px;
+        height: 28px;
+        border-radius: 10px;
+        flex-basis: 28px;
+      }
+
+      .profile-editor-icon-action[data-tooltip]::after {
+        left: 50%;
+        right: auto;
+        top: calc(100% + 8px);
+        transform: translateX(-50%) translateY(4px);
+        max-width: min(180px, calc(100vw - 36px));
+        font-size: 10px;
+      }
+
+      .profile-editor-icon-action[data-tooltip]:hover::after,
+      .profile-editor-icon-action[data-tooltip]:focus-visible::after {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      #profileEditorEmail {
+        font-size: 11px;
+      }
+    }
+  </style>
+
+<!-- ======================== -->
+  <!-- ANDROID FREEZE DETECTOR (TEMPORARY) -->
+  <!-- ======================== -->
+  <script>
+    // Freeze detector - logs when UI freezes for more than 2 seconds
+    let lastLog = Date.now();
+    
+    const freezeDetector = setInterval(() => {
+      const now = Date.now();
+      const diff = now - lastLog;
+      
+      if (diff > 2000) {
+        console.error('[freeze] detected:', diff + 'ms gap');
+        console.log('[freeze] debug info:');
+        console.log('  Current language:', window.i18n?.getCurrentLanguage());
+        console.log('  Initialized:', window.i18n?.initialized);
+        console.log('  Translations loaded:', Object.keys(window.i18n?.translations || {}).length);
+        console.log('  Current screen:', {
+          loading: !document.getElementById('loadingScreen')?.classList.contains('hidden'),
+          auth: !document.getElementById('authScreen')?.classList.contains('hidden'),
+          cabinet: !document.getElementById('cabinetScreen')?.classList.contains('hidden')
+        });
+      }
+      
+      lastLog = now;
+    }, 500);
+    
+    const clearI18nPending = () => {
+      document.body.classList.remove('i18n-pending');
+    };
+
+    // Log when i18n is ready
+    window.addEventListener('i18nReady', (e) => {
+      clearI18nPending();
+      console.log('[i18n] ready event fired:', e.detail);
+      console.log('  Time:', new Date().toLocaleTimeString());
+    });
+
+    // Safety fallback: don't keep UI hidden if i18n event was missed
+    setTimeout(clearI18nPending, 3000);
+    
+    // Clear detector after 5 minutes (to prevent memory issues)
+    setTimeout(() => {
+      clearInterval(freezeDetector);
+      console.log('[freeze] detector stopped (5min timeout)');
+    }, 5 * 60 * 1000);
+  </script>
+
+  <!-- Firebase & App -->
+  <script type="module" src="app.js?v=20260701a"></script>
+
+</body>
+</html>
+
