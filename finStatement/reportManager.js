@@ -82,7 +82,7 @@ function createEditModal(template, currentAmount, section, categoryCode, current
   const info = sectionInfo[section];
 
   if (hasBreakdown) {
-    const finstUrl = `https://finst-hb.web.app/report?code=${categoryCode}&year=${currentContext.year}&accountId=${currentContext.accountId}`;
+    const finstUrl = `https://finst.hayatibank.ru/report?code=${categoryCode}&year=${currentContext.year}&accountId=${currentContext.accountId}`;
     modal.innerHTML = `
       <div class="modal-overlay" onclick="window.closeReportEditModal()"></div>
       <div class="modal-content report-modal-content">
