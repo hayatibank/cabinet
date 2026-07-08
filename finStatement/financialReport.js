@@ -9,8 +9,8 @@
 // CHANGELOG v1.1.2:
 // - Fixed duplicate showEditModal import
 
-import { getFinancialReport, calculateAnalysis } from './reportService.js?v=20260701b';
-import { initReportManager } from './reportManager.js?v=20260701b';
+import { getFinancialReport, calculateAnalysis } from './reportService.js?v=20260701c';
+import { initReportManager } from './reportManager.js?v=20260701c';
 import { 
   formatIncomeSection, 
   formatExpensesSection,
@@ -18,7 +18,7 @@ import {
   formatLiabilitiesSection,
   formatAnalysisSection 
 } from './reportFormatters.js';
-import { renderOfferingZone } from '../offeringZone/offeringZone.js?v=20260701b';
+import { renderOfferingZone } from '../offeringZone/offeringZone.js?v=20260701c';
 
 let mobileExpandResizeBound = false;
 let mobileExpandKeydownBound = false;
@@ -76,7 +76,7 @@ export async function renderFinancialReport(accountId, year = new Date().getFull
     initReportManager(accountId, year);
     
     // Import and expose showEditModal dynamically
-    const { showEditModal } = await import('./reportManager.js?v=20260701b');
+    const { showEditModal } = await import('./reportManager.js?v=20260701c');
     window.reportManager = { showEditModal };
     
     // Render report
@@ -367,19 +367,10 @@ function attachReportListeners(accountId) {
       const headerClone = header.cloneNode(true);
       headerClone.querySelectorAll('.section-mobile-hint, .section-mobile-close').forEach((node) => node.remove());
       const section = headerClone.textContent.trim();
-      showEditModal(section, accountId);
+      window.reportManager?.showEditModal(section, accountId);
     });
   });
 }
-
-/**
- * Show edit modal (placeholder)
- */
-function showEditModal(section, accountId) {
-  alert(`🚧 Редактирование раздела "${section}" будет доступно в следующей версии`);
-  console.log(`📝 Edit modal: ${section} for account ${accountId}`);
-}
-
 // Export for global access
 if (typeof window !== 'undefined') {
   window.renderFinancialReport = renderFinancialReport;
