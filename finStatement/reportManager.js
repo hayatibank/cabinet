@@ -1,12 +1,13 @@
 ﻿/* /webapp/js/cabinet/reports/reportManager.js v1.3.1 */
 // CRUD management for financial report snapshot items
 
-import { getSession } from '../js/session.js?v=20260701c';
-import { renderFinancialReport } from './financialReport.js?v=20260701c';
+import { getSession } from '../js/session.js?v=20260701e';
+import { renderFinancialReport } from './financialReport.js?v=20260701e';
 import {
   buildSnapshotDocument,
   ensureSnapshotCollections,
   fetchFirestoreCollection,
+  fetchFirestoreDocument,
   getFinancialStatementInputItems,
   getLocalizedLabel,
   getSnapshotCollectionName,
@@ -14,7 +15,7 @@ import {
   getItemGroupCode,
   reportCodeToDocId,
   setFirestoreDocument
-} from './inputItemsReference.js';
+} from './inputItemsReference.js?v=20260701e';
 
 const AMOUNT_STEP = 500;
 
@@ -193,7 +194,18 @@ async function fetchCategoryData(section, categoryCode) {
     const collection = getSnapshotCollectionName(section);
     const basePath = `accounts/${accountId}/fin_statements/${year}`;
     const items = await fetchFirestoreCollection(`${basePath}/${collection}`, session.authToken);
-    return items.find((item) => item.code === categoryCode) || null;
+    const found = items.find((item) => item.code === categoryCode) || null;
+
+    // Race condition: Firestore listDocuments is eventually consistent.
+    // If the doc exists but has no breakdown, do a direct single-document
+    // get which has stronger consistency for existing docs.
+    if (found && !found.breakdown) {
+      const docId = reportCodeToDocId(categoryCode);
+      const direct = await fetchFirestoreDocument(`${basePath}/${collection}/${docId}`, session.authToken);
+      if (direct) return direct;
+    }
+
+    return found;
   } catch (err) {
     console.error('Error fetching category data:', err);
     return null;

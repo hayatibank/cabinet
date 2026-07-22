@@ -1,4 +1,4 @@
-﻿import { API_URL } from '../js/config.js?v=20260701c';
+﻿import { API_URL } from '../js/config.js?v=20260701e';
 
 const REFERENCE_COLLECTION_PATH = 'referenceBooksCabinet/financialStatementInputItemsIndividualDefault/items';
 
@@ -235,6 +235,20 @@ export async function fetchFirestoreCollection(path, authToken) {
   } catch (_error) {
     return [];
   }
+}
+
+export async function fetchFirestoreDocument(path, authToken) {
+  const response = await fetch(`${API_URL}/api/firestore/get`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'ngrok-skip-browser-warning': 'true'
+    },
+    body: JSON.stringify({ path, authToken })
+  });
+  if (!response.ok) return null;
+  const result = await response.json();
+  return result?.data || null;
 }
 
 export async function setFirestoreDocument(path, docId, data, authToken) {
