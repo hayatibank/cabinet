@@ -90,7 +90,7 @@ export async function checkPremiumStatus() {
     data.uid = data.uid || session.uid;
     writeCachedPermissions(data);
 
-    console.log('[permissions] Loaded:', data);
+    // console.log('[permissions] Loaded:', data);
     return data;
   } catch (err) {
     console.error('[permissions] API error:', err);

@@ -224,7 +224,7 @@ function attachDashboardListeners(account, premiumStatus) {
 
       if (!isStepUnlocked(step, premiumStatus)) {
         const message = t('premium.locked.message');
-        console.log('[dashboard] step locked:', step, message);
+        // console.log('[dashboard] step locked:', step, message);
         return;
       }
 
@@ -241,7 +241,7 @@ export async function showAccountDashboard(accountId, options = {}) {
   await claimHYC('dashboard_entry', accountId);
 
   try {
-    console.log('[dashboard] loading account:', accountId);
+    // console.log('[dashboard] loading account:', accountId);
     const selectedStep = Number(options?.step || window.currentDashboardStep || 1) || 1;
     saveActiveAccountRuntime(accountId, selectedStep);
     setCabinetScreenMode('in-account');
@@ -256,7 +256,7 @@ export async function showAccountDashboard(accountId, options = {}) {
     try {
       premiumStatus = await checkPremiumStatus();
       premiumStatus = normalizePremiumStatus(premiumStatus);
-      console.log('[dashboard] premium status loaded:', premiumStatus);
+      // console.log('[dashboard] premium status loaded:', premiumStatus);
     } catch (err) {
       console.warn('[dashboard] premium check failed:', err.message);
       premiumStatus = getDefaultPremiumStatus();

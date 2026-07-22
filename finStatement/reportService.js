@@ -38,7 +38,7 @@ function localizeStructureItem(item) {
 
 export async function getFinancialReport(accountId, year) {
   try {
-    console.log(`Loading financial report: ${accountId}, year ${year}`);
+    // console.log(`Loading financial report: ${accountId}, year ${year}`);
 
     const session = getSession();
     if (!session) throw new Error('No active session');

@@ -51,7 +51,7 @@ function syncReportLabelOverflow() {
 export async function renderFinancialReport(accountId, year = new Date().getFullYear()) {
   try {
     closeMobileExpandedSection();
-    console.log(`📊 Rendering financial report: ${accountId}, ${year}`);
+    // console.log(`📊 Rendering financial report: ${accountId}, ${year}`);
     const t = window.i18n?.t ? window.i18n.t.bind(window.i18n) : (_key, fallback) => fallback || _key;
     
     // Show loading
@@ -102,7 +102,7 @@ export async function renderFinancialReport(accountId, year = new Date().getFull
     attachReportListeners(accountId);
     syncReportLabelOverflow();
     
-    console.log('вњ… Financial report rendered');
+    // console.log('вњ… Financial report rendered');
     
     // Offering zone is temporarily disabled.
     // renderOfferingZoneAsync(accountId, year, reportData).catch(err => {
