@@ -84,6 +84,32 @@ export async function deleteAccount(accountId) {
 }
 
 /**
+ * Get a single account by ID
+ * @param {string} accountId - Account ID
+ */
+export async function getAccountById(accountId) {
+  try {
+    const session = getSession();
+    if (!session) throw new Error('No active session');
+
+    const response = await fetch(withAuthTokenQuery(`${API_URL}/api/accounts/${accountId}`, session), {
+      method: 'GET',
+      headers: authHeaders(session)
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch account: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.account || data || null;
+  } catch (err) {
+    console.error('Error fetching account by ID:', err);
+    throw err;
+  }
+}
+
+/**
  * Check account creation availability
  */
 export async function checkAccountAvailability() {

@@ -33,11 +33,11 @@ export async function requestRegistrationReward(uid) {
   try {
     const session = getSession();
     if (!session) {
-      console.warn('⚠️ [HYC] No session for registration reward');
+      // console.warn('⚠️ [HYC] No session for registration reward');
       return null;
     }
     
-    console.log('🪙 [HYC] Requesting registration reward...');
+    // console.log('🪙 [HYC] Requesting registration reward...');
     
     const response = await fetch(`${API_URL}/api/hyc/reward`, {
       method: 'POST',
@@ -53,12 +53,12 @@ export async function requestRegistrationReward(uid) {
     
     if (!response.ok) {
       const error = await response.json();
-      console.log('ℹ️ [HYC] Registration reward not granted:', error.error);
+      // console.log('ℹ️ [HYC] Registration reward not granted:', error.error);
       return null;
     }
     
     const result = await response.json();
-    console.log('✅ [HYC] Registration reward granted:', result.amount);
+    // console.log('✅ [HYC] Registration reward granted:', result.amount);
     
     // ✅ NEW: Auto-refresh UI
     await refreshHYCBalanceUI();
@@ -77,11 +77,11 @@ export async function claimHYC(type, accountId = null) {
   try {
     const session = getSession();
     if (!session) {
-      console.warn('⚠️ [HYC] No session for claim');
+      // console.warn('⚠️ [HYC] No session for claim');
       return null;
     }
     
-    console.log(`🪙 [HYC] Claiming ${type}...`);
+    // console.log(`🪙 [HYC] Claiming ${type}...`);
     
     const response = await fetch(`${API_URL}/api/hyc/claim`, {
       method: 'POST',
@@ -100,16 +100,16 @@ export async function claimHYC(type, accountId = null) {
       const error = await response.json();
       
       if (response.status === 429) {
-        console.log('ℹ️ [HYC] Cooldown active:', error.error);
+        // console.log('ℹ️ [HYC] Cooldown active:', error.error);
       } else {
-        console.log('ℹ️ [HYC] Claim not granted:', error.error);
+        // console.log('ℹ️ [HYC] Claim not granted:', error.error);
       }
       
       return null;
     }
     
     const result = await response.json();
-    console.log('✅ [HYC] Claim successful:', result.amount);
+    // console.log('✅ [HYC] Claim successful:', result.amount);
     
     // ✅ NEW: Auto-refresh UI
     await refreshHYCBalanceUI();
@@ -174,6 +174,6 @@ async function refreshHYCBalanceUI() {
       await window.refreshHYCBalance();
     }
   } catch (err) {
-    console.warn('⚠️ [HYC] Could not refresh UI:', err);
+    // console.warn('⚠️ [HYC] Could not refresh UI:', err);
   }
 }
