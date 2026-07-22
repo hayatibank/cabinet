@@ -10,7 +10,7 @@
  */
 export function renderHayatiIdInCabinet(userData) {
   if (!userData || !userData.hayatiId) {
-    // console.warn('[hayati-id] No Hayati ID found in user data');
+    console.warn('[hayati-id] No Hayati ID found in user data');
     return;
   }
 

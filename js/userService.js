@@ -24,24 +24,38 @@ export async function getUserData(uid) {
       return null;
     }
 
-    const response = await fetch(withAuthTokenQuery(`${API_URL}/api/me`, session.authToken), {
+    const response = await fetch(withAuthTokenQuery(`${API_URL}/api/users/${uid}`, session.authToken), {
+      method: 'GET',
       headers: {
-        'Authorization': `Bearer ${session.authToken}`,
-        'Accept': 'application/json'
+        Authorization: `Bearer ${session.authToken}`,
+        Accept: 'application/json'
       }
     });
 
     if (!response.ok) {
-      if (response.status === 401) {
-        return null;
-      }
-      console.error(`[UserService] HTTP ${response.status}`);
+      console.error(`[UserService] API error: ${response.status}`);
       return null;
     }
 
-    return await response.json();
+    const data = await response.json();
+    if (!data.success) {
+      console.error('[UserService] API returned success=false');
+      return null;
+    }
+
+    return data.userData;
   } catch (err) {
-    console.error('[UserService] Network error:', err);
+    console.error('[UserService] Error fetching user data:', err);
+    return null;
+  }
+}
+
+export async function getUserHayatiId(uid) {
+  try {
+    const userData = await getUserData(uid);
+    return userData?.hayatiId || null;
+  } catch (err) {
+    console.error('[UserService] Error fetching Hayati ID:', err);
     return null;
   }
 }

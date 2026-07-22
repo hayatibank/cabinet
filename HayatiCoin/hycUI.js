@@ -11,7 +11,7 @@ export function renderHYCBalance(balance) {
     const header = document.querySelector('.cabinet-header');
 
     if (!header) {
-      // console.warn('[HYC UI] Cabinet header not found');
+      console.warn('[HYC UI] Cabinet header not found');
       return;
     }
 
@@ -62,7 +62,7 @@ export async function refreshHYCBalance() {
       renderHYCBalance(result.balance);
       // console.log('[HYC] Balance refreshed:', result.balance);
     } else {
-      // console.warn('[HYC] Failed to refresh balance');
+      console.warn('[HYC] Failed to refresh balance');
     }
   } catch (err) {
     console.error('[HYC UI] Error refreshing balance:', err);
