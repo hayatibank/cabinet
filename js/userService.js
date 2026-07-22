@@ -16,7 +16,7 @@ function withAuthTokenQuery(url, authToken) {
 
 export async function getUserData(uid) {
   try {
-    console.log(`[UserService] Fetching user data for: ${uid}`);
+    // console.log(`[UserService] Fetching user data for: ${uid}`);
 
     const session = getSession();
     if (!session || !session.authToken) {
@@ -24,38 +24,24 @@ export async function getUserData(uid) {
       return null;
     }
 
-    const response = await fetch(withAuthTokenQuery(`${API_URL}/api/users/${uid}`, session.authToken), {
-      method: 'GET',
+    const response = await fetch(withAuthTokenQuery(`${API_URL}/api/me`, session.authToken), {
       headers: {
-        Authorization: `Bearer ${session.authToken}`,
-        Accept: 'application/json'
+        'Authorization': `Bearer ${session.authToken}`,
+        'Accept': 'application/json'
       }
     });
 
     if (!response.ok) {
-      console.error(`[UserService] API error: ${response.status}`);
+      if (response.status === 401) {
+        return null;
+      }
+      console.error(`[UserService] HTTP ${response.status}`);
       return null;
     }
 
-    const data = await response.json();
-    if (!data.success) {
-      console.error('[UserService] API returned success=false');
-      return null;
-    }
-
-    return data.userData;
+    return await response.json();
   } catch (err) {
-    console.error('[UserService] Error fetching user data:', err);
-    return null;
-  }
-}
-
-export async function getUserHayatiId(uid) {
-  try {
-    const userData = await getUserData(uid);
-    return userData?.hayatiId || null;
-  } catch (err) {
-    console.error('[UserService] Error fetching Hayati ID:', err);
+    console.error('[UserService] Network error:', err);
     return null;
   }
 }

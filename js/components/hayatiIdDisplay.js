@@ -10,7 +10,7 @@
  */
 export function renderHayatiIdInCabinet(userData) {
   if (!userData || !userData.hayatiId) {
-    console.warn('[hayati-id] No Hayati ID found in user data');
+    // console.warn('[hayati-id] No Hayati ID found in user data');
     return;
   }
 
@@ -25,7 +25,7 @@ export function renderHayatiIdInCabinet(userData) {
 
   const existingContainer = document.querySelector('.hayati-id-container');
   if (existingContainer) {
-    console.log('[hayati-id] already rendered, skipping');
+    // console.log('[hayati-id] already rendered, skipping');
     return;
   }
 
@@ -80,7 +80,7 @@ export function renderHayatiIdInCabinet(userData) {
     // no-op
   }
 
-  console.log('[hayati-id] rendered successfully');
+  // console.log('[hayati-id] rendered successfully');
 }
 
 /**
@@ -94,7 +94,7 @@ function handleCopyHayatiId(hayatiId, btn, copiedText, copyText) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(hayatiId)
       .then(() => {
-        console.log('[hayati-id] copied:', hayatiId);
+        // console.log('[hayati-id] copied:', hayatiId);
         showCopySuccess(btn, copiedText, copyText);
       })
       .catch((err) => {
@@ -144,7 +144,7 @@ function fallbackCopy(text) {
 
   try {
     document.execCommand('copy');
-    console.log('[hayati-id] fallback copy successful');
+    // console.log('[hayati-id] fallback copy successful');
   } catch (err) {
     console.error('[hayati-id] fallback copy failed:', err);
   }

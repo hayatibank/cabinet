@@ -36,8 +36,8 @@ export async function getUserAccounts() {
     const session = getSession();
     if (!session) throw new Error('No active session');
 
-    console.log('Fetching accounts...');
-    console.log('API URL:', API_URL);
+    // console.log('Fetching accounts...');
+    // console.log('API URL:', API_URL);
 
     const response = await fetch(withAuthTokenQuery(`${API_URL}/api/accounts`, session), {
       method: 'GET',
@@ -49,8 +49,8 @@ export async function getUserAccounts() {
       throw new Error(errorData.error || `Failed to fetch accounts: ${response.status}`);
     }
 
-    const result = await response.json();
-    return result.accounts;
+    const data = await response.json();
+    return data.accounts || data || [];
   } catch (err) {
     console.error('Error fetching accounts:', err);
     throw err;
@@ -58,64 +58,8 @@ export async function getUserAccounts() {
 }
 
 /**
- * Get account by ID
- */
-export async function getAccountById(accountId) {
-  try {
-    const session = getSession();
-    if (!session) throw new Error('No active session');
-
-    const response = await fetch(withAuthTokenQuery(`${API_URL}/api/accounts/${accountId}`, session), {
-      method: 'GET',
-      headers: authHeaders(session)
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.error || `Failed to fetch account: ${response.status}`);
-    }
-
-    const result = await response.json();
-    return result.account;
-  } catch (err) {
-    console.error('Error fetching account:', err);
-    throw err;
-  }
-}
-
-/**
- * Create new account
- */
-export async function createAccount(type, profile) {
-  try {
-    const session = getSession();
-    if (!session) throw new Error('No active session');
-
-    const response = await fetch(`${API_URL}/api/accounts/create`, {
-      method: 'POST',
-      headers: authHeaders(session),
-      body: JSON.stringify({
-        type,
-        profile,
-        authToken: session.authToken
-      })
-    });
-
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
-      throw new Error(error.error || 'Failed to create account');
-    }
-
-    const result = await response.json();
-    return result.account;
-  } catch (err) {
-    console.error('Error creating account:', err);
-    throw err;
-  }
-}
-
-/**
- * Delete account
+ * Delete a user account
+ * @param {string} accountId - Account ID to delete
  */
 export async function deleteAccount(accountId) {
   try {
@@ -124,15 +68,12 @@ export async function deleteAccount(accountId) {
 
     const response = await fetch(`${API_URL}/api/accounts/${accountId}`, {
       method: 'DELETE',
-      headers: authHeaders(session),
-      body: JSON.stringify({
-        authToken: session.authToken
-      })
+      headers: authHeaders(session)
     });
 
     if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
-      throw new Error(error.error || 'Failed to delete account');
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.error || `Failed to delete account: ${response.status}`);
     }
 
     return true;
@@ -155,14 +96,49 @@ export async function checkAccountAvailability() {
       headers: authHeaders(session)
     });
 
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) {
+      throw new Error(`Failed to check availability: ${response.status}`);
+    }
 
     const data = await response.json();
-    if (!data.success) throw new Error('API returned success=false');
-
-    return data.availability;
+    return data.availability || {
+      individual: { canCreate: true },
+      business: { canCreate: false },
+      government: { canCreate: false }
+    };
   } catch (err) {
     console.error('Error checking availability:', err);
+    throw err;
+  }
+}
+
+/**
+ * Create a new account
+ * @param {Object} accountData - Account creation data
+ */
+export async function createAccount(accountData) {
+  try {
+    const session = getSession();
+    if (!session) throw new Error('No active session');
+
+    const response = await fetch(`${API_URL}/api/accounts`, {
+      method: 'POST',
+      headers: {
+        ...authHeaders(session),
+        'Authorization': `Bearer ${session.authToken}`
+      },
+      body: JSON.stringify(accountData)
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.error || `Failed to create account: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return { account: data.account || data };
+  } catch (err) {
+    console.error('Error creating account:', err);
     throw err;
   }
 }

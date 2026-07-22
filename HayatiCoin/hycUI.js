@@ -11,7 +11,7 @@ export function renderHYCBalance(balance) {
     const header = document.querySelector('.cabinet-header');
 
     if (!header) {
-      console.warn('[HYC UI] Cabinet header not found');
+      // console.warn('[HYC UI] Cabinet header not found');
       return;
     }
 
@@ -35,7 +35,7 @@ export function renderHYCBalance(balance) {
       <span class="hyc-amount">${formatted} vHYC</span>
     `;
 
-    console.log('[HYC] Balance rendered:', formatted);
+    // console.log('[HYC] Balance rendered:', formatted);
 
     try {
       window.dispatchEvent(new CustomEvent('hycBalanceUpdated', {
@@ -60,9 +60,9 @@ export async function refreshHYCBalance() {
 
     if (result && result.success) {
       renderHYCBalance(result.balance);
-      console.log('[HYC] Balance refreshed:', result.balance);
+      // console.log('[HYC] Balance refreshed:', result.balance);
     } else {
-      console.warn('[HYC] Failed to refresh balance');
+      // console.warn('[HYC] Failed to refresh balance');
     }
   } catch (err) {
     console.error('[HYC UI] Error refreshing balance:', err);

@@ -1157,8 +1157,7 @@
     // Log when i18n is ready
     window.addEventListener('i18nReady', (e) => {
       clearI18nPending();
-      console.log('[i18n] ready event fired:', e.detail);
-      console.log('  Time:', new Date().toLocaleTimeString());
+      // console.log('[i18n] ready event fired:', e.detail);
     });
 
     // Safety fallback: don't keep UI hidden if i18n event was missed
@@ -1167,7 +1166,7 @@
     // Clear detector after 5 minutes (to prevent memory issues)
     setTimeout(() => {
       clearInterval(freezeDetector);
-      console.log('[freeze] detector stopped (5min timeout)');
+      // console.log('[freeze] detector stopped (5min timeout)');
     }, 5 * 60 * 1000);
   </script>
 
