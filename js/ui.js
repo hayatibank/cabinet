@@ -202,7 +202,7 @@ export async function showCabinet(userData) {
   tickerState.displayName = candidateDisplayName || '';
   tickerState.email = userData.email || '';
 
-  console.log('[ui] cabinet opened for:', userData.email);
+  // console.log('[ui] cabinet opened for:', userData.email);
 
   try {
     renderHayatiIdInCabinet(userData);
@@ -214,7 +214,7 @@ export async function showCabinet(userData) {
     const hycData = await getHYCBalance();
     if (hycData && hycData.success) {
       renderHYCBalance(hycData.balance);
-      console.log('[ui] HYC balance displayed:', hycData.balance);
+      // console.log('[ui] HYC balance displayed:', hycData.balance);
       tickerState.hycBalance = Number(hycData.balance || 0).toFixed(3).replace(/\.?0+$/, '');
     }
   } catch (err) {
@@ -241,7 +241,7 @@ export function showError(elementId, message) {
     el.textContent = message;
     el.classList.remove('hidden');
   }
-  console.error(`[ui] ${elementId}:`, message);
+  // console.error(`[ui] ${elementId}:`, message);
 }
 
 export function showSuccess(elementId, message) {
@@ -250,7 +250,7 @@ export function showSuccess(elementId, message) {
     el.textContent = message;
     el.classList.remove('hidden');
   }
-  console.log(`[ui] ${elementId}:`, message);
+  // console.log(`[ui] ${elementId}:`, message);
 }
 
 if (typeof window !== 'undefined') {

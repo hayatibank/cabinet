@@ -97,7 +97,6 @@ function setupMobileTopbarAutoHide() {
   const setHidden = (nextHidden) => {
     if (hidden === nextHidden) return;
     const now = performance.now();
-    // Small cooldown prevents rapid flip-flop on momentum/elastic scroll.
     if (now - lastToggleAt < 220) return;
     hidden = nextHidden;
     lastToggleAt = now;
@@ -134,7 +133,6 @@ function setupMobileTopbarAutoHide() {
       downAccum = 0;
     }
 
-    // Hysteresis: need more scroll to hide, less to show back.
     if (!hidden && y > 96 && downAccum > 26) {
       setHidden(true);
       downAccum = 0;
@@ -179,9 +177,6 @@ async function restoreSessionFromServerCookie(auth) {
     const localSession = getSession();
     const bearerToken = String(localSession?.authToken || '');
 
-    // On web.app/firebaseapp staging we intentionally skip /api/me restore:
-    // server session cookie (__session) is first-party for *.hayatibank.ru only.
-    // This prevents noisy 401 in staging console.
     if (!isFirstPartyZone) return null;
 
     const headers = {};
@@ -221,62 +216,44 @@ async function restoreSessionFromServerCookie(auth) {
 
 // ==================== INITIALIZATION ====================
 window.addEventListener('DOMContentLoaded', async () => {
-  console.log('рџљЂ [app.js] DOMContentLoaded - Starting initialization...');
   
   try {
     setupMobileTopbarAutoHide();
 
     // ==================== STEP 1: I18N (CRITICAL FIRST) ====================
-    console.log('рџЊЌ [app.js] Step 1/7: Initializing i18n...');
     
     if (!window.i18n) {
       throw new Error('i18n manager not found');
     }
     
     await window.i18n.init();
-    console.log('вњ… [app.js] i18n ready:', window.i18n.getCurrentLanguage());
-    console.log(`рџ“љ [app.js] Loaded ${Object.keys(window.i18n.translations).length} translation keys`);
     
-    // вњ… CRITICAL FIX: Wait for DOM to be fully ready before first update
-    console.log('вЏі [app.js] Waiting for DOM to be fully ready...');
     await new Promise(resolve => setTimeout(resolve, 50));
     
-    // вњ… NOW update page translations
     window.i18n.updatePage();
     initBitrixWidgetToggle();
     window.addEventListener('resize', initBitrixWidgetToggle);
     window.addEventListener('languageChanged', updateBitrixToggleLabel);
-    console.log('вњ… [app.js] Initial translations applied to page');
     
     // ==================== STEP 2: TELEGRAM SETUP ====================
-    console.log('рџ“± [app.js] Step 2/7: Setting up Telegram...');
     
     const tg = window.Telegram?.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
       
-      // Cyberpunk theme
       tg.setHeaderColor('#0f172a');
       tg.setBackgroundColor('#0f172a');
       
-      console.log('вњ… [app.js] Telegram WebApp initialized');
-      console.log('рџ“± Platform:', tg.platform);
-      console.log('рџ‘¤ User:', tg.initDataUnsafe?.user);
-    } else {
-      console.log('в„№пёЏ Running in browser (not Telegram)');
     }
     
     // ==================== STEP 3: FIREBASE INIT ====================
-    console.log('рџ”Ґ [app.js] Step 3/7: Initializing Firebase...');
     
-    // вњ… Check if Firebase already initialized (prevent duplicate init)
     let app;
     try {
       app = initializeApp(FIREBASE_CONFIG);
     } catch (err) {
       if (err.code === 'app/duplicate-app') {
-        console.log('вљ пёЏ Firebase already initialized, using existing instance');
         const { getApp } = await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js');
         app = getApp();
       } else {
@@ -286,59 +263,39 @@ window.addEventListener('DOMContentLoaded', async () => {
     
     const auth = getAuth(app);
     
-    // вњ… Clear any stale auth state on startup
     try {
       await auth.signOut();
-      console.log('рџ§№ Cleared stale Firebase auth state');
     } catch (cleanupErr) {
-      console.log('в„№пёЏ No auth state to clear');
     }
     
     const db = initializeFirestore(app, {
       cacheSizeBytes: CACHE_SIZE_UNLIMITED
-      // вќЊ REMOVED: experimentalForceLongPolling - causes offline issues
     });
     
-    console.log('вњ… Firebase initialized');
-    console.log('рџ”Њ Firestore: WebSocket mode (default)');
     
     // ==================== STEP 4: TOKEN MANAGEMENT ====================
-    console.log('рџ”’ [app.js] Step 4/7: Setting up token management...');
     
     setupTokenInterceptor();
     setupPeriodicTokenCheck();
     setupBackgroundTokenRefresh();
-    setupSessionMonitor(); // вњ… NEW: Monitor session expiry
-    setupVisibilityMonitor(); // вњ… NEW: Check session on page visible
+    setupSessionMonitor();
+    setupVisibilityMonitor();
     setupPreferencesCloudSync(auth);
     
-    console.log('вњ… Token auto-refresh enabled');
-    console.log('вњ… Session monitoring enabled');
-    
     // ==================== STEP 5: UNIFIED AUTH MODE ====================
-    console.log('[app.js] Step 5/7: Unified auth mode active (auth.hayatibank.ru)');
     
     // ==================== STEP 6: SHOW LOADING SCREEN ====================
-    console.log('вЏі [app.js] Step 6/7: Showing loading screen...');
     
     showLoadingScreen(window.i18n.t('common.loading'));
     
     // ==================== STEP 7: SESSION CHECK ====================
-    console.log('рџ”Ќ [app.js] Step 7/7: Checking session...');
     
     const chatId = getCurrentChatId();
-    console.log('рџ“± ChatId:', chatId || 'none (browser)');
     
     const session = getSession(chatId);
     
     if (session) {
-      console.log('вњ… Session found:', {
-        email: session.email,
-        uid: session.uid,
-        expires: new Date(session.tokenExpiry).toLocaleString()
-      });
       
-      // Ensure token is fresh and continue in unified auth mode.
       const freshToken = await ensureFreshToken(chatId);
 
       if (!freshToken) {
@@ -363,7 +320,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         try {
           userData = await getUserData(session.uid);
         } catch (err) {
-          console.warn('вљ пёЏ [Session] Could not fetch user data, using minimal data:', err.message);
+          console.warn('[Session] Could not fetch user data, using minimal data:', err.message);
           userData = null;
         }
 
@@ -371,7 +328,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         refreshPreferencesCloudSync();
       }
     } else {
-      console.log('в„№пёЏ No session');
+      
       const restored = await restoreSessionFromServerCookie(auth);
       if (restored?.uid) {
         let userData;
@@ -383,65 +340,49 @@ window.addEventListener('DOMContentLoaded', async () => {
         }
         showCabinet(userData || restored);
         refreshPreferencesCloudSync();
-        console.log('Session restored from server cookie');
         return;
       }
       
-      // Unified auth flow only: redirect to auth service.
       showAuthScreen('login');
     }
     
-    console.log('вњ…вњ…вњ… App initialization complete!');
-    
-    // вњ… Clear cleanup flag on success
     sessionStorage.removeItem('firebase_cleanup_attempted');
     
   } catch (err) {
-    console.error('вќЊвќЊвќЊ CRITICAL ERROR during initialization:', err);
+    console.error('CRITICAL ERROR during initialization:', err);
     
-    // вњ… Handle Firebase auth errors gracefully
     if (err.code && err.code.startsWith('auth/')) {
-      console.log('рџ§№ Firebase auth error detected, clearing state...');
       
-      // Check if we already tried cleanup (prevent infinite loop)
       const cleanupAttempted = sessionStorage.getItem('firebase_cleanup_attempted');
       if (cleanupAttempted) {
-        console.error('вќЊ Cleanup already attempted, showing login instead');
+        console.error('Cleanup already attempted, showing login instead');
         sessionStorage.removeItem('firebase_cleanup_attempted');
         showAuthScreen('login');
         return;
       }
       
-      // Mark cleanup as attempted
       sessionStorage.setItem('firebase_cleanup_attempted', 'true');
       
-      // Clear IndexedDB and localStorage SILENTLY
       try {
         localStorage.clear();
         const databases = await indexedDB.databases();
         databases.forEach(db => {
           if (db.name?.includes('firebase')) {
             indexedDB.deleteDatabase(db.name);
-            console.log(`рџ—‘пёЏ Deleted Firebase DB: ${db.name}`);
           }
         });
       } catch (cleanErr) {
-        console.error('вљ пёЏ Cleanup failed:', cleanErr);
+        console.error('Cleanup failed:', cleanErr);
       }
       
-      // SILENT reload - no alert, just refresh
-      console.log('рџ”„ Reloading page...');
       window.location.reload();
       return;
     }
     
-    // Show error to user
     alert(`Initialization failed: ${err.message}\n\nPlease refresh the page.`);
     
-    // Show login as fallback
     showAuthScreen('login');
   }
 });
-
 
 

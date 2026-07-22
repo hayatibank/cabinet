@@ -29,7 +29,7 @@ function needsRefresh(chatId = null) {
   
   if (needs) {
     const minutesLeft = Math.floor(timeUntilExpiry / (60 * 1000));
-    console.log(`⚠️ Token refresh needed (${minutesLeft} min left)`);
+    // console.log(`⚠️ Token refresh needed (${minutesLeft} min left)`);
   }
   
   return needs;
@@ -39,7 +39,6 @@ function needsRefresh(chatId = null) {
  * Show refresh status to user
  */
 function showRefreshStatus(message) {
-  // Check if we're in loading screen
   const loadingScreen = document.getElementById('loadingScreen');
   const loadingText = loadingScreen?.querySelector('p');
   
@@ -48,7 +47,6 @@ function showRefreshStatus(message) {
     return;
   }
   
-  // Otherwise show temporary toast (simple implementation)
   const toast = document.createElement('div');
   toast.style.cssText = `
     position: fixed;
@@ -82,13 +80,13 @@ async function refreshToken(chatId = null) {
   const targetChatId = chatId || getCurrentChatId();
   
   if (!targetChatId) {
-    console.warn('⚠️ No chatId for token refresh');
+    // console.warn('⚠️ No chatId for token refresh');
     return null;
   }
   
   // Prevent multiple simultaneous refreshes for same chatId
   if (refreshState.get(targetChatId)?.isRefreshing) {
-    console.log(`⏳ Token refresh already in progress for chatId: ${targetChatId}, waiting...`);
+    // console.log(`⏳ Token refresh already in progress for chatId: ${targetChatId}, waiting...`);
     return refreshState.get(targetChatId).promise;
   }
   
@@ -104,7 +102,7 @@ async function refreshToken(chatId = null) {
         return null;
       }
       
-      console.log(`🔄 Refreshing auth token for chatId: ${targetChatId}...`);
+      // console.log(`🔄 Refreshing auth token for chatId: ${targetChatId}...`);
       showRefreshStatus('🔄 Обновление сессии...');
       
       // Force refresh ID token
@@ -125,8 +123,8 @@ async function refreshToken(chatId = null) {
         tokenExpiry: Date.now() + (60 * 60 * 1000) // 1 hour
       }, targetChatId);
       
-      console.log(`✅ Token refreshed for chatId: ${targetChatId}`);
-      console.log(`⏰ New expiry: ${new Date(Date.now() + 60 * 60 * 1000).toLocaleString()}`);
+      // console.log(`✅ Token refreshed for chatId: ${targetChatId}`);
+      // console.log(`⏰ New expiry: ${new Date(Date.now() + 60 * 60 * 1000).toLocaleString()}`);
       showRefreshStatus('✅ Сессия обновлена');
       
       refreshState.delete(targetChatId);
@@ -157,7 +155,7 @@ export async function ensureFreshToken(chatId = null) {
   const targetChatId = chatId || getCurrentChatId();
   
   if (needsRefresh(targetChatId)) {
-    console.log('⚠️ Token expiring soon, refreshing...');
+    // console.log('⚠️ Token expiring soon, refreshing...');
     return await refreshToken(targetChatId);
   }
   
@@ -177,15 +175,14 @@ export function setupTokenInterceptor() {
     if (url.includes('/api/')) {
       const chatId = getCurrentChatId();
       
-      console.log('🔒 Token interceptor: checking token freshness');
+      // console.log('🔒 Token interceptor: checking token freshness');
       
-      // Ensure token is fresh
       const freshToken = await ensureFreshToken(chatId);
       
       if (!freshToken) {
-        console.warn('⚠️ No fresh token available');
+        // console.warn('⚠️ No fresh token available');
       } else {
-        console.log('✅ Fresh token obtained for request');
+        // console.log('✅ Fresh token obtained for request');
       }
       
       if (freshToken) {
@@ -194,12 +191,11 @@ export function setupTokenInterceptor() {
         options.headers = nextHeaders;
       }
 
-      // Update authToken in request body if present
       if (options.body && typeof options.body === 'string') {
         try {
           const body = JSON.parse(options.body);
           if (body.authToken !== undefined && freshToken) {
-            console.log('🔄 Updating token in request body');
+            // console.log('🔄 Updating token in request body');
             body.authToken = freshToken;
             options.body = JSON.stringify(body);
           }
@@ -213,7 +209,7 @@ export function setupTokenInterceptor() {
     return originalFetch.apply(this, args);
   };
   
-  console.log('🔒 Token interceptor installed');
+  // console.log('🔒 Token interceptor installed');
 }
 
 /**
@@ -224,23 +220,23 @@ export function setupPeriodicTokenCheck() {
     const chatId = getCurrentChatId();
     
     if (!chatId) {
-      console.log('ℹ️ Periodic check: no chatId');
+      // console.log('ℹ️ Periodic check: no chatId');
       return;
     }
     
     if (needsRefresh(chatId)) {
-      console.log('⏰ Periodic check: token needs refresh');
+      // console.log('⏰ Periodic check: token needs refresh');
       await ensureFreshToken(chatId);
     } else {
       const session = getSession(chatId);
       if (session) {
         const minutesLeft = Math.floor((session.tokenExpiry - Date.now()) / (60 * 1000));
-        console.log(`✅ Periodic check: token fresh (${minutesLeft} min left)`);
+        // console.log(`✅ Periodic check: token fresh (${minutesLeft} min left)`);
       }
     }
   }, 10 * 60 * 1000); // Every 10 minutes
   
-  console.log('⏰ Periodic token check enabled (every 10 min)');
+  // console.log('⏰ Periodic token check enabled (every 10 min)');
 }
 
 /**
@@ -261,12 +257,12 @@ export function setupBackgroundTokenRefresh() {
     const THIRTY_MINUTES = 30 * 60 * 1000;
     
     if (timeLeft < THIRTY_MINUTES) {
-      console.log('🔄 Background refresh: proactively refreshing token');
+      // console.log('🔄 Background refresh: proactively refreshing token');
       await refreshToken(chatId);
     }
   }, 30 * 60 * 1000); // Every 30 minutes
   
-  console.log('🔄 Background token refresh enabled (every 30 min)');
+  // console.log('🔄 Background token refresh enabled (every 30 min)');
 }
 
-console.log('✅ Token manager v2.0.0 initialized');
+// console.log('✅ Token manager v2.0.0 initialized');

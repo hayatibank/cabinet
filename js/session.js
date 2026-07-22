@@ -36,18 +36,18 @@ export function saveSession(sessionData, chatId = null) {
     const targetChatId = chatId || getCurrentChatId();
     
     if (!targetChatId) {
-      console.warn('⚠️ No chatId for session save');
+      // console.warn('⚠️ No chatId for session save');
       // Fallback: save as global session
       localStorage.setItem('hayati_session', JSON.stringify(sessionData));
-      console.log('💾 Session saved (global fallback)');
+      // console.log('💾 Session saved (global fallback)');
       return true;
     }
     
     const sessionKey = getSessionKey(targetChatId);
     localStorage.setItem(sessionKey, JSON.stringify(sessionData));
     
-    console.log(`💾 Session saved for chatId: ${targetChatId}`);
-    console.log(`📅 Expires: ${new Date(sessionData.tokenExpiry).toLocaleString()}`);
+    // console.log(`💾 Session saved for chatId: ${targetChatId}`);
+    // console.log(`📅 Expires: ${new Date(sessionData.tokenExpiry).toLocaleString()}`);
     
     // Also save current chatId
     localStorage.setItem('hayati_current_chat', targetChatId);
@@ -69,13 +69,13 @@ export function getSession(chatId = null) {
     const targetChatId = chatId || getCurrentChatId() || localStorage.getItem('hayati_current_chat');
     
     if (!targetChatId) {
-      console.log('ℹ️ No chatId, checking global session');
+      // console.log('ℹ️ No chatId, checking global session');
       // Fallback: check global session
       const globalSession = localStorage.getItem('hayati_session');
       if (globalSession) {
         const session = JSON.parse(globalSession);
         if (Date.now() < session.tokenExpiry) {
-          console.log('✅ Valid global session found');
+          // console.log('✅ Valid global session found');
           return session;
         }
       }
@@ -86,7 +86,7 @@ export function getSession(chatId = null) {
     const sessionStr = localStorage.getItem(sessionKey);
     
     if (!sessionStr) {
-      console.log(`ℹ️ No session for chatId: ${targetChatId}`);
+      // console.log(`ℹ️ No session for chatId: ${targetChatId}`);
       return null;
     }
     
@@ -94,13 +94,13 @@ export function getSession(chatId = null) {
     
     // Check if expired
     if (Date.now() >= session.tokenExpiry) {
-      console.log(`⏰ Session expired for chatId: ${targetChatId}`);
+      // console.log(`⏰ Session expired for chatId: ${targetChatId}`);
       clearSession(targetChatId);
       return null;
     }
     
-    console.log(`✅ Valid session found for chatId: ${targetChatId}`);
-    console.log(`👤 User: ${session.email}`);
+    // console.log(`✅ Valid session found for chatId: ${targetChatId}`);
+    // console.log(`👤 User: ${session.email}`);
     
     return session;
   } catch (err) {
@@ -119,17 +119,17 @@ export function clearSession(chatId = null) {
     const targetChatId = chatId || getCurrentChatId() || localStorage.getItem('hayati_current_chat');
     
     if (!targetChatId) {
-      console.log('ℹ️ No chatId, clearing global session');
+      // console.log('ℹ️ No chatId, clearing global session');
       localStorage.removeItem('hayati_session');
       localStorage.removeItem('hayati_current_chat');
-      console.log('🗑️ Global session cleared');
+      // console.log('🗑️ Global session cleared');
       return true;
     }
     
     const sessionKey = getSessionKey(targetChatId);
     localStorage.removeItem(sessionKey);
     
-    console.log(`🗑️ Session cleared for chatId: ${targetChatId}`);
+    // console.log(`🗑️ Session cleared for chatId: ${targetChatId}`);
     
     // Clear current chat if it matches
     const currentChat = localStorage.getItem('hayati_current_chat');
@@ -174,7 +174,7 @@ export function listAllSessions() {
       }
     }
     
-    console.log(`📋 Found ${sessions.length} sessions:`, sessions);
+    // console.log(`📋 Found ${sessions.length} sessions:`, sessions);
     return sessions;
   } catch (err) {
     console.error('❌ Error listing sessions:', err);
@@ -192,13 +192,13 @@ export function switchSession(chatId) {
     const session = getSession(chatId);
     
     if (!session) {
-      console.warn(`⚠️ No valid session for chatId: ${chatId}`);
+      // console.warn(`⚠️ No valid session for chatId: ${chatId}`);
       return null;
     }
     
     // Set as current
     localStorage.setItem('hayati_current_chat', chatId);
-    console.log(`🔄 Switched to session: ${chatId} (${session.email})`);
+    // console.log(`🔄 Switched to session: ${chatId} (${session.email})`);
     
     return session;
   } catch (err) {
@@ -226,14 +226,14 @@ export function cleanupExpiredSessions() {
           if (Date.now() >= session.tokenExpiry) {
             localStorage.removeItem(key);
             cleaned++;
-            console.log(`🗑️ Cleaned expired session: ${key}`);
+            // console.log(`🗑️ Cleaned expired session: ${key}`);
           }
         }
       }
     }
     
     if (cleaned > 0) {
-      console.log(`✅ Cleaned ${cleaned} expired sessions`);
+      // console.log(`✅ Cleaned ${cleaned} expired sessions`);
     }
     
     return cleaned;
@@ -246,4 +246,4 @@ export function cleanupExpiredSessions() {
 // Auto-cleanup on load
 cleanupExpiredSessions();
 
-console.log('✅ Multi-session manager initialized');
+// console.log('✅ Multi-session manager initialized');

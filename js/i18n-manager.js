@@ -45,10 +45,10 @@ class I18nManager {
   }
 
   async init() {
-    console.log('[i18n] Initializing...');
+    // console.log('[i18n] Initializing...');
 
     this.currentLang = this.detectLanguage();
-    console.log(`[i18n] Detected language: ${this.currentLang}`);
+    // console.log(`[i18n] Detected language: ${this.currentLang}`);
 
     try {
       await this.loadLanguage('ru');
@@ -59,7 +59,7 @@ class I18nManager {
       }
 
       this.initialized = true;
-      console.log(`[i18n] Ready (${Object.keys(this.translations).length} keys)`);
+      // console.log(`[i18n] Ready (${Object.keys(this.translations).length} keys)`);
 
       window.dispatchEvent(new CustomEvent('i18nReady', {
         detail: { lang: this.currentLang }
@@ -75,17 +75,17 @@ class I18nManager {
       const shared = this.readSharedPrefs();
       const sharedLanguage = String(shared.language || '').toLowerCase();
       if (sharedLanguage && this.supportedLanguages.includes(sharedLanguage)) {
-        console.log('[i18n] Language from shared prefs:', sharedLanguage);
+        // console.log('[i18n] Language from shared prefs:', sharedLanguage);
         return sharedLanguage;
       }
 
       const saved = localStorage.getItem('hayati_lang');
       if (saved && this.supportedLanguages.includes(saved)) {
-        console.log('[i18n] Language from localStorage:', saved);
+        // console.log('[i18n] Language from localStorage:', saved);
         return saved;
       }
     } catch (e) {
-      console.warn('[i18n] localStorage not available');
+      // console.warn('[i18n] localStorage not available');
     }
 
     if (typeof window !== 'undefined' && window.Telegram?.WebApp) {
@@ -93,7 +93,7 @@ class I18nManager {
       if (tgUser?.language_code) {
         const lang = tgUser.language_code.toLowerCase().split('-')[0];
         if (this.supportedLanguages.includes(lang)) {
-          console.log('[i18n] Language from Telegram:', lang);
+          // console.log('[i18n] Language from Telegram:', lang);
           return lang;
         }
       }
@@ -102,18 +102,18 @@ class I18nManager {
     if (typeof navigator !== 'undefined' && navigator.language) {
       const lang = navigator.language.toLowerCase().split('-')[0];
       if (this.supportedLanguages.includes(lang)) {
-        console.log('[i18n] Language from browser:', lang);
+        // console.log('[i18n] Language from browser:', lang);
         return lang;
       }
     }
 
-    console.log('[i18n] Using default language: ru');
+    // console.log('[i18n] Using default language: ru');
     return 'ru';
   }
 
   async loadLanguage(lang) {
     try {
-      console.log(`[i18n] Loading ${lang}.json...`);
+      // console.log(`[i18n] Loading ${lang}.json...`);
 
       const response = await fetch(`./i18n/${lang}.json`);
 
@@ -131,7 +131,7 @@ class I18nManager {
         this.translations = data;
       }
 
-      console.log(`[i18n] Loaded ${lang}.json (${Object.keys(data).length} keys)`);
+      // console.log(`[i18n] Loaded ${lang}.json (${Object.keys(data).length} keys)`);
     } catch (err) {
       console.error(`[i18n] Failed to load ${lang}.json:`, err);
 
@@ -167,7 +167,7 @@ class I18nManager {
       return true;
     }
 
-    console.log(`[i18n] Switching to ${lang}...`);
+    // console.log(`[i18n] Switching to ${lang}...`);
 
     const prevLang = this.currentLang;
 
@@ -179,7 +179,7 @@ class I18nManager {
         localStorage.setItem('hayati_lang', lang);
         this.writeSharedPrefs({ language: lang });
       } catch (e) {
-        console.warn('[i18n] Could not save language preference');
+        // console.warn('[i18n] Could not save language preference');
       }
 
       window.dispatchEvent(new CustomEvent('languageChanged', {

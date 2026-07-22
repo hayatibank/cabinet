@@ -50,7 +50,7 @@ export function getTimeUntilExpiry() {
  * Checks every minute and redirects to login if expired
  */
 export function setupSessionMonitor() {
-  console.log('⏰ [SessionMonitor] Starting session monitoring...');
+  // console.log('⏰ [SessionMonitor] Starting session monitoring...');
   
   // Check immediately
   checkSession();
@@ -84,8 +84,8 @@ function checkSession() {
     showAuthScreen('login');
   } else if (timeLeft < (10 * 60 * 1000)) {
     // Less than 10 minutes left
-    const minutesLeft = Math.floor(timeLeft / 60000);
-    console.log(`⏰ [SessionMonitor] Session expires in ${minutesLeft} minutes`);
+    // const minutesLeft = Math.floor(timeLeft / 60000);
+    // console.log(`⏰ [SessionMonitor] Session expires in ${minutesLeft} minutes`);
   }
 }
 
@@ -95,7 +95,7 @@ function checkSession() {
 export function setupVisibilityMonitor() {
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
-      console.log('👀 [SessionMonitor] Page visible again, checking session...');
+      // console.log('👀 [SessionMonitor] Page visible again, checking session...');
       checkSession();
     }
   });

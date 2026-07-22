@@ -21,39 +21,33 @@ class LanguageSwitcher {
    * Create and inject switcher into DOM
    */
   create() {
-    // Check if already exists
     if (document.getElementById('languageSwitcher')) {
-      console.log('⚠️ [LanguageSwitcher] Already exists');
+      // console.log('⚠️ [LanguageSwitcher] Already exists');
       return;
     }
     
-    // Wait for i18n to be ready
     if (!window.i18n || !window.i18n.initialized) {
-      console.log('⏳ [LanguageSwitcher] Waiting for i18n...');
+      // console.log('⏳ [LanguageSwitcher] Waiting for i18n...');
       window.addEventListener('i18nReady', () => this.create());
       return;
     }
     
     this.currentLang = window.i18n.getCurrentLanguage();
     
-    // Create container
     this.container = document.createElement('div');
     this.container.id = 'languageSwitcher';
     this.container.className = 'language-switcher';
     
-    // Render buttons
     this.render();
     
-    // Inject into DOM
     document.body.appendChild(this.container);
     
-    // Listen for language changes
     window.addEventListener('languageChanged', (e) => {
       this.currentLang = e.detail.lang;
       this.render();
     });
     
-    console.log('✅ [LanguageSwitcher] Created');
+    // console.log('✅ [LanguageSwitcher] Created');
   }
   
   /**
@@ -84,16 +78,14 @@ class LanguageSwitcher {
   async switchLanguage(lang) {
     if (lang === this.currentLang) return;
     
-    console.log(`🔄 [LanguageSwitcher] Switching to ${lang}...`);
+    // console.log(`🔄 [LanguageSwitcher] Switching to ${lang}...`);
     
-    // Visual feedback
     this.container.style.opacity = '0.5';
     this.container.style.pointerEvents = 'none';
     
     try {
       await window.i18n.setLanguage(lang);
       
-      // Success animation
       this.container.style.transform = 'scale(0.95)';
       setTimeout(() => {
         this.container.style.transform = 'scale(1)';
@@ -114,22 +106,19 @@ class LanguageSwitcher {
     if (this.container) {
       this.container.remove();
       this.container = null;
-      console.log('🗑️ [LanguageSwitcher] Removed');
+      // console.log('🗑️ [LanguageSwitcher] Removed');
     }
   }
 }
 
-// Create global instance
 if (typeof window !== 'undefined') {
   window.languageSwitcher = new LanguageSwitcher();
   
-  // Auto-create when DOM is ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       window.languageSwitcher.create();
     });
   } else {
-    // DOM already loaded
     window.languageSwitcher.create();
   }
 }
