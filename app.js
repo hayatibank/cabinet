@@ -27,25 +27,25 @@
 // - ADDED: Wait for DOM to be fully ready before first translation update
 
 // ==================== STEP 1: LOAD I18N FIRST ====================
-import './js/i18n-manager.js?v=20260701e';
-import './js/components/languageSwitcher.js?v=20260701e';
-import './js/components/investTopbarControls.js?v=20260701e';
+import './js/i18n-manager.js?v=20260701f';
+import './js/components/languageSwitcher.js?v=20260701f';
+import './js/components/investTopbarControls.js?v=20260701f';
 
 // ==================== STEP 2: FIREBASE IMPORTS ====================
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js';
 import { getAuth, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
 import { initializeFirestore, CACHE_SIZE_UNLIMITED } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js';
 
-import { FIREBASE_CONFIG } from './js/config.js?v=20260701e';
-import { getSession, saveSession, getCurrentChatId, listAllSessions } from './js/session.js?v=20260701e';
-import { showLoadingScreen, showAuthScreen, showCabinet } from './js/ui.js?v=20260701e';
-import { setupTokenInterceptor, setupPeriodicTokenCheck, setupBackgroundTokenRefresh, ensureFreshToken } from './js/tokenManager.js?v=20260701e';
-import { getUserData } from './js/userService.js?v=20260701e';
-import { setupSessionMonitor, setupVisibilityMonitor } from './js/sessionMonitor.js?v=20260701e';
-import { setupPreferencesCloudSync, refreshPreferencesCloudSync } from './js/settings/preferencesCloudSync.js?v=20260701e';
-import './js/accountActions.js?v=20260701e';
-import './cabinet/accountsUI.js?v=20260701e';
-import { claimHYC } from './HayatiCoin/hycService.js?v=20260701e';
+import { FIREBASE_CONFIG } from './js/config.js?v=20260701f';
+import { getSession, saveSession, getCurrentChatId, listAllSessions } from './js/session.js?v=20260701f';
+import { showLoadingScreen, showAuthScreen, showCabinet } from './js/ui.js?v=20260701f';
+import { setupTokenInterceptor, setupPeriodicTokenCheck, setupBackgroundTokenRefresh, ensureFreshToken } from './js/tokenManager.js?v=20260701f';
+import { getUserData } from './js/userService.js?v=20260701f';
+import { setupSessionMonitor, setupVisibilityMonitor } from './js/sessionMonitor.js?v=20260701f';
+import { setupPreferencesCloudSync, refreshPreferencesCloudSync } from './js/settings/preferencesCloudSync.js?v=20260701f';
+import './js/accountActions.js?v=20260701f';
+import './cabinet/accountsUI.js?v=20260701f';
+import { claimHYC } from './HayatiCoin/hycService.js?v=20260701f';
 const ME_API_URL = 'https://api.hayatibank.ru/api/me';
 const B24_WIDGET_STATE_KEY = 'cabinetB24WidgetHidden';
 const B24_TOGGLE_DELAY_MS = 115000;

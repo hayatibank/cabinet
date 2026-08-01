@@ -9,8 +9,8 @@
 // CHANGELOG v1.1.2:
 // - Fixed duplicate showEditModal import
 
-import { getFinancialReport, calculateAnalysis } from './reportService.js?v=20260701e';
-import { initReportManager } from './reportManager.js?v=20260701e';
+import { getFinancialReport, calculateAnalysis } from './reportService.js?v=20260701f';
+import { initReportManager } from './reportManager.js?v=20260701f';
 import { 
   formatIncomeSection, 
   formatExpensesSection,
@@ -18,7 +18,7 @@ import {
   formatLiabilitiesSection,
   formatAnalysisSection 
 } from './reportFormatters.js';
-import { renderOfferingZone } from '../offeringZone/offeringZone.js?v=20260701e';
+import { renderOfferingZone } from '../offeringZone/offeringZone.js?v=20260701f';
 
 let mobileExpandResizeBound = false;
 let mobileExpandKeydownBound = false;
@@ -76,7 +76,7 @@ export async function renderFinancialReport(accountId, year = new Date().getFull
     initReportManager(accountId, year);
     
     // Import and expose showEditModal dynamically
-    const { showEditModal } = await import('./reportManager.js?v=20260701e');
+    const { showEditModal } = await import('./reportManager.js?v=20260701f');
     window.reportManager = { showEditModal };
     
     // Render report

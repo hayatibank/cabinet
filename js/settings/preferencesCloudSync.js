@@ -2,13 +2,12 @@ import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebase
 import { getAuth, signInWithCustomToken, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
 import { getFirestore, doc, onSnapshot } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js';
 import { FIREBASE_CONFIG, PREFERENCES_API_URL } from '../config.js';
-import { getSession } from '../session.js';
 
 const PREFS_STORAGE_KEY = 'hayati_prefs_v1';
 const PREFS_CHANGED_EVENT = 'hayatiPrefsChanged';
 const ME_API_URL = 'https://api.hayatibank.ru/api/me';
 const CLOUD_FALLBACK_PULL_INTERVAL_MS = 15000;
-const ENABLE_REALTIME_STREAM = false;
+const ENABLE_REALTIME_STREAM = true;
 
 const DEFAULT_PREFS = {
   language: 'ru',
@@ -72,12 +71,12 @@ function writeLocalPrefs(prefs, source = 'cloud') {
   return next;
 }
 
-function getSessionAuth() {
-  const session = getSession();
-  if (!session?.uid) return null;
+async function resolveSessionViaCookie() {
+  const me = await apiGetMeEnvelope();
+  if (!me?.uid) return null;
   return {
-    uid: String(session.uid),
-    authToken: String(session.authToken || '')
+    uid: String(me.uid),
+    customToken: String(me.customToken || '')
   };
 }
 
@@ -94,7 +93,7 @@ function buildHeaders(authToken, includeJson = false) {
   return headers;
 }
 
-async function apiGetPreferences(uid, authToken) {
+async function apiGetPreferences(authToken) {
   let lastError = null;
 
   for (const endpoint of PREFS_API_CANDIDATES) {
@@ -124,7 +123,7 @@ async function apiGetPreferences(uid, authToken) {
   return null;
 }
 
-async function apiPutPreferences(uid, authToken, prefs) {
+async function apiPutPreferences(prefs, authToken) {
   let lastError = null;
 
   for (const endpoint of PREFS_API_CANDIDATES) {
@@ -133,12 +132,8 @@ async function apiPutPreferences(uid, authToken, prefs) {
         method: 'PUT',
         credentials: 'include',
         headers: buildHeaders(authToken, true),
-        body: JSON.stringify({
-          uid,
-          ...normalizePrefs(prefs)
-        })
+        body: JSON.stringify(normalizePrefs(prefs))
       });
-
       if (!response.ok) {
         lastError = new Error(`PUT ${endpoint} -> ${response.status}`);
         continue;
@@ -154,13 +149,11 @@ async function apiPutPreferences(uid, authToken, prefs) {
   return false;
 }
 
-async function apiGetMeEnvelope(authToken) {
-  if (!authToken) return null;
+async function apiGetMeEnvelope() {
   try {
     const response = await fetch(ME_API_URL, {
       method: 'GET',
-      credentials: 'include',
-      headers: buildHeaders(authToken, false)
+      credentials: 'include'
     });
     if (!response.ok) return null;
     const payload = await response.json().catch(() => null);
@@ -256,8 +249,8 @@ async function startRealtimeListener(authInstance) {
   if (!ENABLE_REALTIME_STREAM) return false;
   if (Date.now() < streamRetryBlockedUntilMs) return false;
 
-  const auth = getSessionAuth();
-  if (!auth?.uid) {
+  const session = await resolveSessionViaCookie();
+  if (!session?.uid) {
     stopRealtimeListener();
     return false;
   }
@@ -265,24 +258,20 @@ async function startRealtimeListener(authInstance) {
   const clients = ensureFirebaseClients(authInstance);
   const activeAuth = clients.auth;
 
-  let targetUid = auth.uid;
+  let targetUid = session.uid;
   if (activeAuth?.currentUser?.uid) {
     targetUid = String(activeAuth.currentUser.uid);
   }
 
-  if (!activeAuth?.currentUser || targetUid !== auth.uid) {
-    const me = await apiGetMeEnvelope(auth.authToken);
-    if (me?.uid) {
-      targetUid = me.uid;
-      if (me.customToken) {
-        try {
-          await signInWithCustomToken(activeAuth, me.customToken);
-        } catch (_error) {
-          streamRetryBlockedUntilMs = Date.now() + (5 * 60 * 1000);
-          stopRealtimeListener();
-          ensureFallbackPullLoop();
-          return false;
-        }
+  if (!activeAuth?.currentUser || targetUid !== session.uid) {
+    if (session.customToken) {
+      try {
+        await signInWithCustomToken(activeAuth, session.customToken);
+      } catch (_error) {
+        streamRetryBlockedUntilMs = Date.now() + (5 * 60 * 1000);
+        stopRealtimeListener();
+        ensureFallbackPullLoop();
+        return false;
       }
     }
   }
@@ -329,11 +318,8 @@ function scheduleCloudPush(prefs) {
   if (pushTimer) clearTimeout(pushTimer);
 
   pushTimer = setTimeout(async () => {
-    const auth = getSessionAuth();
-    if (!auth) return;
-
     try {
-      await apiPutPreferences(auth.uid, auth.authToken, prefs);
+      await apiPutPreferences(prefs);
     } catch (error) {
       console.warn('[prefsSync] Cloud push skipped:', error?.message || error);
     }
@@ -341,11 +327,11 @@ function scheduleCloudPush(prefs) {
 }
 
 async function pullCloudPrefs() {
-  const auth = getSessionAuth();
-  if (!auth) return;
+  const session = await resolveSessionViaCookie();
+  if (!session?.uid) return;
 
   try {
-    const cloudPrefs = await apiGetPreferences(auth.uid, auth.authToken);
+    const cloudPrefs = await apiGetPreferences();
     if (!cloudPrefs) return;
     processRemotePrefs(cloudPrefs, 'cloud-sync');
   } catch (error) {
@@ -358,11 +344,6 @@ export function setupPreferencesCloudSync(authInstance) {
   initialized = true;
 
   boundAuthInstance = authInstance || null;
-
-  const bootstrap = readLocalPrefs();
-  if (!bootstrap.updatedAtMs) {
-    writeLocalPrefs({ ...bootstrap, updatedAtMs: Date.now() }, 'bootstrap');
-  }
 
   window.addEventListener(PREFS_CHANGED_EVENT, (event) => {
     if (isApplyingRemote) return;
