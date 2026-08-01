@@ -6,7 +6,7 @@
 // CHANGELOG v1.4.0:
 // - FIXED: All analysis formulas updated to match exact requirements
 
-import { getSession } from '../js/session.js?v=20260701f';
+import { getSession } from '../js/session.js?v=20260801a';
 import {
   buildSectionStructures,
   ensureSnapshotCollections,
@@ -17,7 +17,7 @@ import {
   getItemLabelKey,
   getGroupLabelKey,
   SNAPSHOT_COLLECTIONS
-} from './inputItemsReference.js?v=20260701f';
+} from './inputItemsReference.js?v=20260801a';
 
 function localizeStructureItem(item) {
   const t = window.i18n?.t?.bind(window.i18n);

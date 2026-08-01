@@ -1,5 +1,67 @@
-const PREFS_STORAGE_KEY = 'hayati_prefs_v1';
+﻿const PREFS_STORAGE_KEY = 'hayati_prefs_v1';
 const PREFS_CHANGED_EVENT = 'hayatiPrefsChanged';
+const PREF_OPTIONS_API = 'https://api.hayatibank.ru/api/preferences-options';
+
+let _cachedOptions = null;
+let _optionsFetchPromise = null;
+
+async function fetchPreferencesOptions() {
+  if (_cachedOptions) return _cachedOptions;
+  if (_optionsFetchPromise) return _optionsFetchPromise;
+  _optionsFetchPromise = fetch(PREF_OPTIONS_API, { credentials: 'include' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(data => {
+      if (data?.ok && data.options) {
+        _cachedOptions = data.options;
+        return _cachedOptions;
+      }
+      return null;
+    })
+    .catch(() => null)
+    .finally(() => { _optionsFetchPromise = null; });
+  return _optionsFetchPromise;
+}
+
+function getPreferencesOptions() {
+  return _cachedOptions || null;
+}
+
+function populateSelectOptions() {
+  const opts = getPreferencesOptions();
+  if (!opts) return;
+  const prefs = loadPrefs();
+  const lang = prefs.language || 'ru';
+
+  function fillSelect(el, category, transform = v => v) {
+    if (!el) return;
+    const items = (opts[category] || []).filter(o => o.enabled);
+    el.innerHTML = items.map(o => {
+      const label = o.label?.[lang] || o.label?.en || o.value;
+      return `<option value="${transform(o.value)}">${label}</option>`;
+    }).join('');
+  }
+
+  fillSelect(document.getElementById('topbarCurrencySwitch'), 'currencies', v => v.toUpperCase());
+  fillSelect(document.getElementById('topbarMetricSwitch'), 'metricSystems');
+  fillSelect(document.getElementById('topbarTimezoneSwitch'), 'timezones');
+  fillSelect(document.getElementById('currencySelect'), 'currencies', v => v.toLowerCase());
+  fillSelect(document.getElementById('metricSystemSelect'), 'metricSystems');
+  fillSelect(document.getElementById('timezoneSelect'), 'timezones');
+
+  const currency = document.getElementById('topbarCurrencySwitch');
+  const metric = document.getElementById('topbarMetricSwitch');
+  const timezone = document.getElementById('topbarTimezoneSwitch');
+  const settingsCurrency = document.getElementById('currencySelect');
+  const settingsMetric = document.getElementById('metricSystemSelect');
+  const settingsTimezone = document.getElementById('timezoneSelect');
+
+  if (currency) currency.value = prefs.currency;
+  if (metric) metric.value = prefs.metricSystem;
+  if (timezone) timezone.value = prefs.timezone;
+  if (settingsCurrency) settingsCurrency.value = prefs.currency.toLowerCase();
+  if (settingsMetric) settingsMetric.value = prefs.metricSystem;
+  if (settingsTimezone) settingsTimezone.value = prefs.timezone;
+}
 
 function loadPrefs() {
   try {
@@ -197,6 +259,7 @@ function attachListeners() {
     const lang = event?.detail?.lang || loadPrefs().language;
     savePrefs({ language: lang });
     setActiveLanguage(lang);
+    populateSelectOptions();
     const langMobile = document.getElementById('langMobileSelect');
     if (langMobile) langMobile.value = lang;
     syncAuthActionState();
@@ -234,6 +297,8 @@ function initTopbarControls() {
   attachListeners();
   initResponsiveTopbar();
   initHeaderRailWheelScroll();
+  populateSelectOptions();
+  fetchPreferencesOptions().then(() => populateSelectOptions());
 }
 
 if (document.readyState === 'loading') {
