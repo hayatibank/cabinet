@@ -6,7 +6,7 @@
 
 import { getAccountById } from '../cabinet/accounts.js';
 import { showBusinessManagement } from '../businessTriangle/businessTriangle.js';
-import { renderFinancialReport } from '../finStatement/financialReport.js?v=20260801b';
+import { renderFinancialReport } from '../finStatement/financialReport.js?v=20260801c';
 
 import { renderLevel1 } from '../investments/level1.js';
 import { claimHYC } from '../HayatiCoin/hycService.js';

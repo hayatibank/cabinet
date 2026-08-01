@@ -292,7 +292,6 @@ async function startRealtimeListener(authInstance) {
   }
 
   if (realtimeUid === targetUid && typeof realtimeUnsub === 'function') {
-    realtimeActive = true;
     return true;
   }
 

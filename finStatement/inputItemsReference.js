@@ -1,4 +1,4 @@
-﻿import { API_URL } from '../js/config.js?v=20260801b';
+﻿import { API_URL } from '../js/config.js?v=20260801c';
 
 const REFERENCE_COLLECTION_PATH = 'referenceBooksCabinet/financialStatementInputItemsIndividualDefault/items';
 
