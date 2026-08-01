@@ -1,8 +1,8 @@
 ﻿/* /webapp/js/cabinet/reports/reportManager.js v1.3.1 */
 // CRUD management for financial report snapshot items
 
-import { getSession } from '../js/session.js?v=20260801a';
-import { renderFinancialReport } from './financialReport.js?v=20260801a';
+import { getSession } from '../js/session.js?v=20260801b';
+import { renderFinancialReport } from './financialReport.js?v=20260801b';
 import {
   buildSnapshotDocument,
   ensureSnapshotCollections,
@@ -15,7 +15,7 @@ import {
   getItemGroupCode,
   reportCodeToDocId,
   setFirestoreDocument
-} from './inputItemsReference.js?v=20260801a';
+} from './inputItemsReference.js?v=20260801b';
 
 const AMOUNT_STEP = 500;
 

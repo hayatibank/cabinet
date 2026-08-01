@@ -8,7 +8,7 @@
 // - REMOVED: import { t } (Android freeze fix)
 
 import { createAccount } from './accounts.js';
-import { renderAccountsList } from './accountsUI.js?v=20260801a';
+import { renderAccountsList } from './accountsUI.js?v=20260801b';
 import { refreshHYCBalance } from '../HayatiCoin/hycUI.js';
 import { formatHYC } from '../HayatiCoin/hycService.js';
 
