@@ -101,9 +101,11 @@ async function apiGetPreferences(authToken) {
       const response = await fetch(endpoint, {
         method: 'GET',
         credentials: 'include',
+        cache: 'no-store',
         headers: buildHeaders(authToken, false)
       });
 
+      if (response.status === 304) return null;
       if (!response.ok) {
         lastError = new Error(`GET ${endpoint} -> ${response.status}`);
         continue;
@@ -131,6 +133,7 @@ async function apiPutPreferences(prefs, authToken) {
       const response = await fetch(endpoint, {
         method: 'PUT',
         credentials: 'include',
+        cache: 'no-store',
         headers: buildHeaders(authToken, true),
         body: JSON.stringify(normalizePrefs(prefs))
       });
@@ -309,8 +312,6 @@ async function startRealtimeListener(authInstance) {
     ensureFallbackPullLoop();
   });
 
-  realtimeActive = true;
-  stopFallbackPullLoop();
   return true;
 }
 
