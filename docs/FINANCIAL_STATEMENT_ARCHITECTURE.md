@@ -184,12 +184,13 @@ referenceBooksCabinet/financialStatementInputItemsIndividualDefault/items/{docId
 
 ### `main`
 
-- `T.1` Housing installments
-- `T.2` Transport installments
-- `T.3` Other installments
-- `T.4` Personal loans
-- `T.5` Other debts
-- `T.6` Other liabilities
+- `T.1` Investment installments
+- `T.2` Housing installments
+- `T.3` Transport installments
+- `T.4` Other installments
+- `T.5` Personal loans
+- `T.6` Other debts
+- `T.7` Other liabilities
 
 ## 4. Cabinet Firestore layout
 

@@ -197,12 +197,13 @@ This is not just money tracking. It is a financial management system for an indi
 | Assets | R | Активы итого по банкиру | Total Assets (banker) | `N + P` |
 | Assets | S | Активы итого факт | Total Assets (factual) | `N only` |
 | Liabilities | T | Пассивы | Liabilities | Debt/liability block |
-| Liabilities | T.1 | Жилищные рассрочки | Housing installments | Housing debt |
-| Liabilities | T.2 | Транспортные рассрочки | Transport installments | Transport debt |
-| Liabilities | T.3 | Прочие рассрочки | Other installments | Other installment debt |
-| Liabilities | T.4 | Персональные займы | Personal loans | Personal loans |
-| Liabilities | T.5 | Прочие задолженности | Other debts | Other debts |
-| Liabilities | T.6 | Прочие пассивы | Other liabilities | Other liabilities |
+| Liabilities | T.1 | Инвестиционные рассрочки | Investment installments | Investment installment debt |
+| Liabilities | T.2 | Жилищные рассрочки | Housing installments | Housing debt |
+| Liabilities | T.3 | Транспортные рассрочки | Transport installments | Transport debt |
+| Liabilities | T.4 | Прочие рассрочки | Other installments | Other installment debt |
+| Liabilities | T.5 | Персональные займы | Personal loans | Personal loans |
+| Liabilities | T.6 | Прочие задолженности | Other debts | Other debts |
+| Liabilities | T.7 | Прочие пассивы | Other liabilities | Other liabilities |
 | Liabilities | U | Пассивы итого | Total Liabilities | Total liabilities |
 | Result | M | Чистый денежный поток | Net Cash Flow | `G - L` |
 | Result | V | Состояние по банкиру | Net Worth (banker) | `R - U` |

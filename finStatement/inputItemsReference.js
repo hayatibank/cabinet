@@ -1,4 +1,4 @@
-﻿import { API_URL } from '../js/config.js?v=20260801c';
+import { API_URL } from '../js/config.js?v=20260801d';
 
 const REFERENCE_COLLECTION_PATH = 'referenceBooksCabinet/financialStatementInputItemsIndividualDefault/items';
 
@@ -79,12 +79,13 @@ const INPUT_ITEMS_SEED = [
   { reportSection: 'assets', reportSubsection: 'luxury', reportCode: 'P.2', order: 220, label: { en: 'Car(s)', ru: 'Автомобиль(и)', ar: 'Car(s)' } },
   { reportSection: 'assets', reportSubsection: 'luxury', reportCode: 'P.3', order: 230, label: { en: 'Other luxury', ru: 'Прочая роскошь', ar: 'Other luxury' } },
 
-  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.1', order: 110, label: { en: 'Housing installments', ru: 'Жилищные рассрочки', ar: 'Housing installments' } },
-  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.2', order: 120, label: { en: 'Transport installments', ru: 'Транспортные рассрочки', ar: 'Transport installments' } },
-  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.3', order: 130, label: { en: 'Other installments', ru: 'Прочие рассрочки', ar: 'Other installments' } },
-  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.4', order: 140, label: { en: 'Personal loans', ru: 'Персональные займы', ar: 'Personal loans' } },
-  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.5', order: 150, label: { en: 'Other debts', ru: 'Прочие задолженности', ar: 'Other debts' } },
-  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.6', order: 160, label: { en: 'Other liabilities', ru: 'Прочие пассивы', ar: 'Other liabilities' } }
+  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.1', order: 100, label: { en: 'Investment installments', ru: 'Инвестиционные рассрочки', ar: 'Investment installments' } },
+  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.2', order: 110, label: { en: 'Housing installments', ru: 'Жилищные рассрочки', ar: 'Housing installments' } },
+  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.3', order: 120, label: { en: 'Transport installments', ru: 'Транспортные рассрочки', ar: 'Transport installments' } },
+  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.4', order: 130, label: { en: 'Other installments', ru: 'Прочие рассрочки', ar: 'Other installments' } },
+  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.5', order: 140, label: { en: 'Personal loans', ru: 'Персональные займы', ar: 'Personal loans' } },
+  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.6', order: 150, label: { en: 'Other debts', ru: 'Прочие задолженности', ar: 'Other debts' } },
+  { reportSection: 'liabilities', reportSubsection: 'main', reportCode: 'T.7', order: 160, label: { en: 'Other liabilities', ru: 'Прочие пассивы', ar: 'Other liabilities' } }
 ].map((item) => ({
   ...item,
   status: 'active'

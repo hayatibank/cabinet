@@ -1,4 +1,4 @@
-﻿/* /webapp/js/cabinet/reports/financialReport.js v1.3.0 */
+/* /webapp/js/cabinet/reports/financialReport.js v1.3.0 */
 // CHANGELOG v1.3.0:
 // - CRITICAL: Made Offering Zone fully async and isolated (prevents Android freeze)
 // - Added timeouts: 3s for exchange rates, 5s for offering zone
@@ -9,16 +9,16 @@
 // CHANGELOG v1.1.2:
 // - Fixed duplicate showEditModal import
 
-import { getFinancialReport, calculateAnalysis } from './reportService.js?v=20260801c';
-import { initReportManager } from './reportManager.js?v=20260801c';
+import { getFinancialReport, calculateAnalysis } from './reportService.js?v=20260801d';
+import { initReportManager } from './reportManager.js?v=20260801d';
 import { 
   formatIncomeSection, 
   formatExpensesSection,
   formatAssetsSection,
   formatLiabilitiesSection,
   formatAnalysisSection 
-} from './reportFormatters.js';
-import { renderOfferingZone } from '../offeringZone/offeringZone.js?v=20260801c';
+} from './reportFormatters.js?v=20260801d';
+import { renderOfferingZone } from '../offeringZone/offeringZone.js?v=20260801d';
 
 let mobileExpandResizeBound = false;
 let mobileExpandKeydownBound = false;
@@ -76,7 +76,7 @@ export async function renderFinancialReport(accountId, year = new Date().getFull
     initReportManager(accountId, year);
     
     // Import and expose showEditModal dynamically
-    const { showEditModal } = await import('./reportManager.js?v=20260801c');
+    const { showEditModal } = await import('./reportManager.js?v=20260801d');
     window.reportManager = { showEditModal };
     
     // Render report

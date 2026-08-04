@@ -1,4 +1,4 @@
-﻿/* /webapp/cabinet/createAccount.js v2.0.0 */
+/* /webapp/cabinet/createAccount.js v2.0.0 */
 // CHANGELOG v2.0.0:
 // - ADDED: Check account availability before rendering form
 // - ADDED: Dynamic disabled state based on .env feature flags
@@ -8,7 +8,7 @@
 // - REMOVED: import { t } (Android freeze fix)
 
 import { createAccount } from './accounts.js';
-import { renderAccountsList } from './accountsUI.js?v=20260801c';
+import { renderAccountsList } from './accountsUI.js?v=20260801d';
 import { refreshHYCBalance } from '../HayatiCoin/hycUI.js';
 import { formatHYC } from '../HayatiCoin/hycService.js';
 
