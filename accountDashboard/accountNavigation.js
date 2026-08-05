@@ -1,4 +1,4 @@
-/* /webapp/accountDashboard/accountNavigation.js v1.9.0 */
+﻿/* /webapp/accountDashboard/accountNavigation.js v1.9.0 */
 // CHANGELOG v1.9.0:
 // - Rewritten with clean i18n fallbacks (no mojibake)
 // - Fixed container usage before declaration on account-not-found path
@@ -6,7 +6,7 @@
 
 import { getAccountById } from '../cabinet/accounts.js';
 import { showBusinessManagement } from '../businessTriangle/businessTriangle.js';
-import { renderFinancialReport } from '../finStatement/financialReport.js?v=20260801d';
+import { renderFinancialReport } from '../finStatement/financialReport.js?v=20260801e';
 
 import { renderLevel1 } from '../investments/level1.js';
 import { claimHYC } from '../HayatiCoin/hycService.js';

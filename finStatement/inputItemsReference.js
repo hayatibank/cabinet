@@ -1,4 +1,4 @@
-import { API_URL } from '../js/config.js?v=20260801d';
+﻿import { API_URL } from '../js/config.js?v=20260801e';
 
 const REFERENCE_COLLECTION_PATH = 'referenceBooksCabinet/financialStatementInputItemsIndividualDefault/items';
 
@@ -71,9 +71,9 @@ const INPUT_ITEMS_SEED = [
   { reportSection: 'assets', reportSubsection: 'factual', reportCode: 'N.2', order: 120, label: { en: 'Cash', ru: 'Наличные д/с', ar: 'Cash' } },
   { reportSection: 'assets', reportSubsection: 'factual', reportCode: 'N.3', order: 130, label: { en: 'Digital assets', ru: 'ЦФА', ar: 'Digital assets' } },
   { reportSection: 'assets', reportSubsection: 'factual', reportCode: 'N.4', order: 140, label: { en: 'Accounts receivable', ru: 'Дебиторская задолженность', ar: 'Accounts receivable' } },
-  { reportSection: 'assets', reportSubsection: 'factual', reportCode: 'N.5', order: 150, label: { en: 'Portfolio', ru: 'Портфель', ar: 'Portfolio' } },
-  { reportSection: 'assets', reportSubsection: 'factual', reportCode: 'N.6', order: 160, label: { en: 'Business (valuation, NET)', ru: 'Бизнес (оценка, NET)', ar: 'Business (valuation, NET)' } },
-  { reportSection: 'assets', reportSubsection: 'factual', reportCode: 'N.7', order: 170, label: { en: 'Real estate (minus installments)', ru: 'Недвижимость (минус рассрочка)', ar: 'Real estate (minus installments)' } },
+  { reportSection: 'assets', reportSubsection: 'factual', reportCode: 'N.5', order: 150, label: { en: 'Business (valuation, NET)', ru: 'Бизнес (оценка, NET)', ar: 'Business (valuation, NET)' } },
+  { reportSection: 'assets', reportSubsection: 'factual', reportCode: 'N.6', order: 160, label: { en: 'Real estate (minus installments)', ru: 'Недвижимость (минус рассрочка)', ar: 'Real estate (minus installments)' } },
+  { reportSection: 'assets', reportSubsection: 'factual', reportCode: 'N.7', order: 170, label: { en: 'Portfolio', ru: 'Портфель', ar: 'Portfolio' } },
   { reportSection: 'assets', reportSubsection: 'factual', reportCode: 'N.8', order: 180, label: { en: 'Other assets', ru: 'Прочие активы', ar: 'Other assets' } },
   { reportSection: 'assets', reportSubsection: 'luxury', reportCode: 'P.1', order: 210, label: { en: 'Home(s)', ru: 'Дом(а)', ar: 'Home(s)' } },
   { reportSection: 'assets', reportSubsection: 'luxury', reportCode: 'P.2', order: 220, label: { en: 'Car(s)', ru: 'Автомобиль(и)', ar: 'Car(s)' } },

@@ -1,4 +1,4 @@
-/* /webapp/finStatement/reportService.js v1.5.0 */
+﻿/* /webapp/finStatement/reportService.js v1.5.0 */
 // CHANGELOG v1.5.0:
 // - MOVED: Financial statement items to Firestore-backed reference book
 // - CHANGED: Snapshot collections are now the default cabinet source
@@ -6,7 +6,7 @@
 // CHANGELOG v1.4.0:
 // - FIXED: All analysis formulas updated to match exact requirements
 
-import { getSession } from '../js/session.js?v=20260801d';
+import { getSession } from '../js/session.js?v=20260801e';
 import {
   buildSectionStructures,
   ensureSnapshotCollections,
@@ -17,7 +17,7 @@ import {
   getItemLabelKey,
   getGroupLabelKey,
   SNAPSHOT_COLLECTIONS
-} from './inputItemsReference.js?v=20260801d';
+} from './inputItemsReference.js?v=20260801e';
 
 function localizeStructureItem(item) {
   const t = window.i18n?.t?.bind(window.i18n);
