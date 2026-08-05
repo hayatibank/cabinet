@@ -5,7 +5,10 @@
       "public": ".",
       "ignore": [
         "firebase.json",
+        "deploy.log",
+        "deploy-debug.log",
         "**/.*",
+        "**/.git/**",
         "**/node_modules/**",
         "**/*.md",
         "README.md"
