@@ -2,7 +2,7 @@
 // CRUD management for financial report snapshot items
 
 import { getSession } from '../js/session.js?v=20260801e';
-import { renderFinancialReport } from './financialReport.js?v=20260801e';
+import { renderFinancialReport } from './financialReport.js?v=20260801f';
 import {
   buildSnapshotDocument,
   ensureSnapshotCollections,
@@ -15,7 +15,7 @@ import {
   getItemGroupCode,
   reportCodeToDocId,
   setFirestoreDocument
-} from './inputItemsReference.js?v=20260801e';
+} from './inputItemsReference.js?v=20260801f';
 
 const AMOUNT_STEP = 500;
 
