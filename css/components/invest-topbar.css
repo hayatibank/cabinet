@@ -602,88 +602,112 @@ body {
   font-size: 13px;
 }
 
-@media (min-width: 901px) and (max-width: 1320px) {
-  .topbar {
-    gap: 10px;
-    padding: 14px 16px;
-  }
+body.header-rails-active .topbar {
+  gap: 10px;
+  padding: 14px 16px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
 
-  .brand-wrap {
-    width: 100%;
-    min-width: 0;
-    gap: 10px;
-    flex-direction: row;
-    justify-content: flex-start;
-  }
+body.header-rails-active .brand-wrap,
+body.header-rails-active .header-meta {
+  width: 100%;
+  min-width: 0;
+}
 
-  .logo-seal {
-    flex: 0 0 auto;
-  }
+body.header-rails-active .brand-wrap {
+  gap: 10px;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+}
 
-  .header-meta {
-    display: block;
-    width: 100%;
-  }
+body.header-rails-active .logo-seal {
+  flex: 0 0 auto;
+}
 
-  .header-rail-left,
-  .header-rail-right {
-    position: relative;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    border-radius: 16px;
-    border: 1px solid rgba(0, 240, 255, 0.2);
-    background: linear-gradient(135deg, rgba(3, 10, 26, 0.74), rgba(4, 15, 36, 0.58));
-    box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.06);
-    padding: 3px;
-    mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 1) 12px, rgba(0, 0, 0, 1) calc(100% - 12px), transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 1) 12px, rgba(0, 0, 0, 1) calc(100% - 12px), transparent 100%);
-  }
+body.header-rails-active .header-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+}
 
-  .header-rail-left::-webkit-scrollbar,
-  .header-rail-right::-webkit-scrollbar {
-    display: none;
-  }
+body.header-rails-active .header-rail-left,
+body.header-rails-active .header-rail-right {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 240, 255, 0.1);
+  background: linear-gradient(135deg, rgba(3, 10, 26, 0.42), rgba(4, 15, 36, 0.24));
+  box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.03);
+  padding: 3px;
+  mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 1) 12px, rgba(0, 0, 0, 1) calc(100% - 12px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 1) 12px, rgba(0, 0, 0, 1) calc(100% - 12px), transparent 100%);
+}
 
-  .header-rail-left {
-    flex: 1 1 auto;
-    max-width: 100%;
-  }
+body.header-rails-active .header-rail-left::-webkit-scrollbar,
+body.header-rails-active .header-rail-right::-webkit-scrollbar {
+  display: none;
+}
 
-  .header-rail-right {
-    margin-left: auto;
-    width: 100%;
-    max-width: 100%;
-  }
+body.header-rails-active .header-rail-left {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
 
-  .header-rail-track-left,
-  .header-rail-track-right {
-    display: inline-flex;
-    flex-wrap: nowrap;
-    min-width: max-content;
-    gap: 8px;
-    padding: 1px 2px;
-  }
+body.header-rails-active .header-rail-right {
+  margin-left: auto;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+}
 
-  .header-rail-left .identity-chip,
-  .header-rail-right .identity-chip,
-  .header-rail-right .data-badge,
-  .header-rail-right .auth-btn {
-    flex: 0 0 auto;
-  }
+body.header-rails-active .header-rail-track-left,
+body.header-rails-active .header-rail-track-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-width: max-content;
+  gap: 8px;
+  padding: 1px 2px;
+}
 
-  .header-rail-left .identity-chip {
-    max-width: 210px;
-  }
+body.header-rails-active .header-rail-track-right {
+  gap: 6px;
+  margin-left: auto;
+  justify-content: flex-start;
+}
 
-  .header-rail-right .pref-switchers {
-    flex-wrap: nowrap;
-  }
+body.header-rails-active .header-rail-track-left {
+  justify-content: flex-start;
+}
 
-  .header-rail-right .pref-switch {
-    flex: 0 0 auto;
-  }
+body.header-rails-active .header-rail-left .identity-chip,
+body.header-rails-active .header-rail-right .identity-chip,
+body.header-rails-active .header-rail-right .data-badge,
+body.header-rails-active .header-rail-right .auth-btn {
+  flex: 0 0 auto;
+}
+
+body.header-rails-active .header-rail-left .identity-chip {
+  max-width: 210px;
+}
+
+body.header-rails-active .header-rail-right .pref-switchers {
+  flex-wrap: nowrap;
+}
+
+body.header-rails-active .header-rail-right .pref-switch {
+  flex: 0 0 auto;
+}
+
+body.header-rails-active .header-rail-right .auth-btn,
+body.header-rails-active .header-rail-right .data-badge {
+  padding: 7px 9px;
 }
 
 @media (max-width: 900px) {

@@ -37,7 +37,7 @@
 @import "./components/languageSwitcher.css";  /* ✅ NEW: Language switcher */
 @import "./components/hayati-id.css";
 @import "./components/home-button.css";
-@import "./components/invest-topbar.css";
+@import "./components/invest-topbar.css?v=20260807a";
 @import "./components/bitrix-widget.css";
 
 /* ==================== SCREENS ==================== */

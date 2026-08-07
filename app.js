@@ -166,6 +166,70 @@ function setupMobileTopbarAutoHide() {
   }
 }
 
+const topbar = document.querySelector('.topbar');
+const headerRailLeft = document.querySelector('.header-rail-left');
+const headerRailRight = document.querySelector('.header-rail-right');
+const headerRailTrackLeft = document.querySelector('.header-rail-track-left');
+const headerRailTrackRight = document.querySelector('.header-rail-track-right');
+let headerRailObserver = null;
+let headerRailMeasureFrame = 0;
+
+function requestHeaderRailModeUpdate() {
+  if (headerRailMeasureFrame) cancelAnimationFrame(headerRailMeasureFrame);
+  headerRailMeasureFrame = requestAnimationFrame(() => {
+    headerRailMeasureFrame = 0;
+    updateHeaderRailMode();
+  });
+}
+
+function hasWrappedChildren(track) {
+  if (!(track instanceof HTMLElement)) return false;
+  const children = Array.from(track.children).filter((node) => node instanceof HTMLElement);
+  if (children.length < 2) return false;
+  const baseTop = children[0].offsetTop;
+  return children.some((child) => Math.abs(child.offsetTop - baseTop) > 4);
+}
+
+function updateHeaderRailMode() {
+  if (!document.body || !(topbar instanceof HTMLElement)) return;
+  const isMobile = window.innerWidth <= 900;
+  if (isMobile) {
+    document.body.classList.remove('header-rails-active');
+    return;
+  }
+
+  const leftOverflow =
+    headerRailLeft instanceof HTMLElement &&
+    headerRailTrackLeft instanceof HTMLElement &&
+    headerRailTrackLeft.scrollWidth - headerRailLeft.clientWidth > 4;
+  const rightOverflow =
+    headerRailRight instanceof HTMLElement &&
+    headerRailTrackRight instanceof HTMLElement &&
+    headerRailTrackRight.scrollWidth - headerRailRight.clientWidth > 4;
+  const leftWrapped = hasWrappedChildren(headerRailTrackLeft);
+  const rightWrapped = hasWrappedChildren(headerRailTrackRight);
+  const crampedTopbar = topbar.scrollHeight - topbar.clientHeight > 4 || topbar.getBoundingClientRect().height > 98;
+
+  const shouldEnable = Boolean(leftOverflow || rightOverflow || leftWrapped || rightWrapped || crampedTopbar);
+  document.body.classList.toggle('header-rails-active', shouldEnable);
+}
+
+function initAdaptiveHeaderRails() {
+  requestHeaderRailModeUpdate();
+  window.addEventListener('resize', requestHeaderRailModeUpdate, { passive: true });
+  window.addEventListener('load', requestHeaderRailModeUpdate, { passive: true });
+
+  if (typeof ResizeObserver === 'function' && topbar instanceof HTMLElement) {
+    headerRailObserver?.disconnect();
+    headerRailObserver = new ResizeObserver(() => {
+      requestHeaderRailModeUpdate();
+    });
+    headerRailObserver.observe(topbar);
+    if (headerRailLeft instanceof HTMLElement) headerRailObserver.observe(headerRailLeft);
+    if (headerRailRight instanceof HTMLElement) headerRailObserver.observe(headerRailRight);
+  }
+}
+
 async function restoreSessionFromServerCookie(auth) {
   try {
     const hostname = String(window.location.hostname || '').toLowerCase();
@@ -219,6 +283,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   
   try {
     setupMobileTopbarAutoHide();
+    initAdaptiveHeaderRails();
 
     // ==================== STEP 1: I18N (CRITICAL FIRST) ====================
     
