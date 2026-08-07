@@ -655,21 +655,20 @@ body.header-rails-active .header-rail-right::-webkit-scrollbar {
 }
 
 body.header-rails-active .header-rail-left {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  width: fit-content;
   max-width: 100%;
 }
 
 body.header-rails-active .header-rail-right {
   margin-left: auto;
-  width: 100%;
+  width: fit-content;
   max-width: 100%;
-  display: flex;
 }
 
 body.header-rails-active .header-rail-track-left,
 body.header-rails-active .header-rail-track-right {
   display: inline-flex;
-  align-items: center;
   flex-wrap: nowrap;
   min-width: max-content;
   gap: 8px;
@@ -677,9 +676,7 @@ body.header-rails-active .header-rail-track-right {
 }
 
 body.header-rails-active .header-rail-track-right {
-  gap: 6px;
-  margin-left: auto;
-  justify-content: flex-start;
+  justify-content: flex-end;
 }
 
 body.header-rails-active .header-rail-track-left {
@@ -703,11 +700,6 @@ body.header-rails-active .header-rail-right .pref-switchers {
 
 body.header-rails-active .header-rail-right .pref-switch {
   flex: 0 0 auto;
-}
-
-body.header-rails-active .header-rail-right .auth-btn,
-body.header-rails-active .header-rail-right .data-badge {
-  padding: 7px 9px;
 }
 
 @media (max-width: 900px) {
