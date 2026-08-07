@@ -1,4 +1,4 @@
-/* /webapp/css/main.css v1.9.0 */
+﻿/* /webapp/css/main.css v1.9.0 */
 /* CHANGELOG v1.9.0:
  * - ADDED: ../js/utils/languageSwitcher.css (language switcher component)
  * CHANGELOG v1.8.0:
@@ -34,7 +34,7 @@
 @import "./components/cards.css";
 @import "./components/dropdown.css";
 @import "./components/modal.css";
-@import "./components/languageSwitcher.css";  /* ? NEW: Language switcher */
+@import "./components/languageSwitcher.css";  /* ✅ NEW: Language switcher */
 @import "./components/hayati-id.css";
 @import "./components/home-button.css";
 @import "./components/invest-topbar.css?v=20260807b";
@@ -63,7 +63,7 @@ body.i18n-pending [data-i18n]:not(input):not(textarea) {
 
 /* ==================== MIGRATION NOTES ==================== */
 /*
- * ?? 3D Buttons v3.0 Available!
+ * 🚀 3D Buttons v3.0 Available!
  * 
  * To use new buttons:
  * 1. Replace `.btn` with `.btn-3d`
