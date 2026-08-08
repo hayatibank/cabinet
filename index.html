@@ -370,6 +370,18 @@
             </div>
           </div>
           
+          <!-- Financial Report Currency Section -->
+          <div class="setting-item">
+            <h4 data-i18n="settings.finst.title">💰 Financial Report Currency</h4>
+            <p class="setting-description" data-i18n="settings.finst.description">Currency your financial statement amounts are recorded in</p>
+            <div class="setting-group">
+              <select id="finstCurrencySelect" class="setting-select"></select>
+            </div>
+            <button type="button" class="btn btn-secondary btn-small" id="finstCurrencyChangeBtn">
+              <span data-i18n="settings.finst.change">Change Currency</span>
+            </button>
+          </div>
+          
           <!-- Notifications Section -->
           <div class="setting-item">
             <h4 data-i18n="settings.notifications.title">🔔 Notifications</h4>
@@ -516,6 +528,7 @@
   <!-- Profile Menu & Password Toggle Functions -->
   <script type="module" src="js/settings/profileSettings.js?v=20260801e"></script>
   <script type="module" src="js/settings/profileEditor.js?v=20260801e"></script>
+  <script type="module" src="js/finstReportCurrency.js?v=20260809a"></script>
   
   <!-- Additional CSS for settings -->
   <style>
@@ -1171,7 +1184,7 @@
   </script>
 
   <!-- Firebase & App -->
-  <script type="module" src="app.js?v=20260807b"></script>
+  <script type="module" src="app.js?v=20260809a"></script>
 
 </body>
 </html>

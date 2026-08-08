@@ -1,0 +1,305 @@
+// js/finstReportCurrency.js — cabinet financial-report currency (users/{uid}/preferences/finst)
+// Reads/writes via /api/preferences (cabinet codebase). Two entry points:
+//   1. Settings block: initFinstCurrencySettings() populates #finstCurrencySelect + warning modal on change
+//   2. Forced prompt at individual-account entry: ensureReportCurrencyForAccount(account)
+// Reuses the cabinet .modal shell (css/components/modal.css) for both modals.
+
+import { getCurrencyList } from './utils/currency-list.js';
+import { PREFERENCES_API_URL } from './config.js';
+import { getSession } from './session.js';
+
+const PREFS_STORAGE_KEY = 'hayati_prefs_v1';
+
+let finstCurrencyState = null;
+let prompting = false;
+
+function t(key) {
+  return window.i18n?.t?.(key) || key;
+}
+
+function currentLang() {
+  return window.i18n?.currentLang || 'ru';
+}
+
+function readGlobalCurrency() {
+  try {
+    const raw = localStorage.getItem(PREFS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    const ccy = String(parsed.currency || 'usd').toUpperCase();
+    return ccy;
+  } catch (_e) {
+    return 'USD';
+  }
+}
+
+function buildHeaders(authToken, includeJson = false) {
+  const headers = {
+    'ngrok-skip-browser-warning': 'true'
+  };
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+  if (includeJson) {
+    headers['Content-Type'] = 'application/json';
+  }
+  return headers;
+}
+
+export async function fetchFinstPreferences() {
+  try {
+    const session = getSession();
+    const response = await fetch(PREFERENCES_API_URL, {
+      method: 'GET',
+      credentials: 'include',
+      cache: 'no-store',
+      headers: buildHeaders(session?.authToken)
+    });
+    if (!response.ok) return null;
+    const payload = await response.json().catch(() => null);
+    if (!payload || payload.ok === false) return null;
+    return payload.finst || null;
+  } catch (_error) {
+    return null;
+  }
+}
+
+export async function saveFinstPreferences(finst) {
+  try {
+    const session = getSession();
+    const response = await fetch(PREFERENCES_API_URL, {
+      method: 'PUT',
+      credentials: 'include',
+      cache: 'no-store',
+      headers: buildHeaders(session?.authToken, true),
+      body: JSON.stringify({ finst })
+    });
+    return response.ok;
+  } catch (_error) {
+    return false;
+  }
+}
+
+function guessCurrencyFromLocale() {
+  try {
+    const region = (navigator.language || 'en-US').split('-')[1] || '';
+    const map = {
+      US: 'USD', GB: 'GBP', EU: 'EUR', DE: 'EUR', FR: 'EUR', ES: 'EUR', IT: 'EUR',
+      AE: 'AED', SA: 'SAR', QA: 'QAR', CN: 'CNY', TR: 'TRY', RU: 'RUB', UA: 'UAH',
+      IN: 'INR', JP: 'JPY', CH: 'CHF', KZ: 'KZT', TH: 'THB', SG: 'SGD', MY: 'MYR',
+      ID: 'IDR', PH: 'PHP', KR: 'KRW', BR: 'BRL', MX: 'MXN', CA: 'CAD', AU: 'AUD'
+    };
+    return map[region.toUpperCase()] || '';
+  } catch (_e) {
+    return '';
+  }
+}
+
+function lockBodyScroll(lock) {
+  document.body.style.overflow = lock ? 'hidden' : '';
+}
+
+// Forced prompt (no cancel path — one-time, low-friction choice). Reuses cabinet .modal shell.
+export function showReportCurrencyPrompt({ lang, currentCurrency, codes }) {
+  return new Promise((resolve) => {
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal';
+    backdrop.id = 'finstCurrencyPrompt';
+    backdrop.innerHTML = `
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>${t('finst.currency.promptTitle')}</h3>
+        </div>
+        <div class="modal-body">
+          <div class="setting-group">
+            <select id="finstCurrencySelectPrompt" class="setting-select">
+              <option value="" disabled selected hidden></option>
+              ${(codes || []).map((c) => `<option value="${c}">${c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="btn-center">
+            <button type="button" class="btn btn-primary" id="finstCurrencySavePrompt">${t('finst.currency.save')}</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+    lockBodyScroll(true);
+
+    const select = backdrop.querySelector('#finstCurrencySelectPrompt');
+    const preselect = (currentCurrency && codes.includes(currentCurrency))
+      ? currentCurrency
+      : guessCurrencyFromLocale();
+    if (preselect && codes.includes(preselect)) {
+      select.value = preselect;
+    } else if (codes && codes.length) {
+      select.value = codes[0];
+    }
+
+    const close = () => {
+      document.removeEventListener('keydown', onKey);
+      backdrop.remove();
+      lockBodyScroll(false);
+    };
+    const onSave = () => {
+      const value = select.value;
+      if (!value) return;
+      close();
+      resolve(value);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') e.stopPropagation();
+      if (e.key === 'Enter' && document.activeElement === select) onSave();
+    };
+    backdrop.querySelector('#finstCurrencySavePrompt').addEventListener('click', onSave);
+    document.addEventListener('keydown', onKey);
+    select.focus();
+  });
+}
+
+// Warning modal shown on EVERY currency change — no silent updates. Text mirrors the spec.
+export function showChangeCurrencyWarning({ from, to }) {
+  return new Promise((resolve) => {
+    const body = t('settings.finst.changeBody')
+      .replace('{from}', from || '—')
+      .replace('{to}', to || '');
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal';
+    backdrop.id = 'finstChangeCurrencyModal';
+    backdrop.innerHTML = `
+      <div class="modal-overlay" data-finst-warn-overlay></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>${t('settings.finst.changeTitle')}</h3>
+          <button type="button" class="btn-close" data-finst-warn-close>×</button>
+        </div>
+        <div class="modal-body">
+          <p class="setting-description">${body}</p>
+          <div class="btn-group btn-group-stretch">
+            <button type="button" class="btn btn-secondary" data-finst-warn-cancel>${t('settings.finst.cancel')}</button>
+            <button type="button" class="btn btn-primary" data-finst-warn-confirm>${t('settings.finst.confirmChange')}</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+    lockBodyScroll(true);
+
+    const close = (result) => {
+      document.removeEventListener('keydown', onKey);
+      backdrop.remove();
+      lockBodyScroll(false);
+      resolve(result);
+    };
+    backdrop.querySelector('[data-finst-warn-confirm]').addEventListener('click', () => close(true));
+    backdrop.querySelector('[data-finst-warn-cancel]').addEventListener('click', () => close(false));
+    backdrop.querySelector('[data-finst-warn-close]').addEventListener('click', () => close(false));
+    backdrop.querySelector('[data-finst-warn-overlay]').addEventListener('click', () => close(false));
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        close(false);
+      }
+    };
+    document.addEventListener('keydown', onKey);
+  });
+}
+
+// Forced prompt at individual-account entry. No-op for non-individual accounts.
+export async function ensureReportCurrencyForAccount(account) {
+  if (!account || account.type !== 'individual') return;
+  if (prompting) return;
+  if (finstCurrencyState) return;
+
+  prompting = true;
+  try {
+    const finst = await fetchFinstPreferences();
+    if (finst && finst.localCurrency) {
+      finstCurrencyState = finst;
+      return;
+    }
+
+    const codes = await getCurrencyList();
+    const selected = await showReportCurrencyPrompt({
+      lang: currentLang(),
+      currentCurrency: readGlobalCurrency(),
+      codes
+    });
+    if (selected) {
+      const saved = await saveFinstPreferences({
+        useLocalCurrency: true,
+        localCurrency: selected,
+        updatedAtMs: Date.now()
+      });
+      if (saved) {
+        finstCurrencyState = { useLocalCurrency: true, localCurrency: selected };
+      }
+    }
+  } finally {
+    prompting = false;
+  }
+}
+
+// Settings block: populate select on load, bind Change button → warning modal → PUT → refresh.
+export async function initFinstCurrencySettings() {
+  const select = document.getElementById('finstCurrencySelect');
+  const changeBtn = document.getElementById('finstCurrencyChangeBtn');
+  if (!select || !changeBtn) return;
+
+  await populateFinstCurrencySelect(select);
+
+  changeBtn.addEventListener('click', async () => {
+    const from = select.dataset.current || '';
+    const to = select.value;
+    if (!to || to === from) return;
+
+    const confirmed = await showChangeCurrencyWarning({ from, to });
+    if (!confirmed) return;
+
+    const saved = await saveFinstPreferences({
+      useLocalCurrency: true,
+      localCurrency: to,
+      updatedAtMs: Date.now()
+    });
+    if (saved) {
+      select.dataset.current = to;
+      finstCurrencyState = { useLocalCurrency: true, localCurrency: to };
+    } else {
+      select.value = from || '';
+    }
+  });
+}
+
+async function populateFinstCurrencySelect(select) {
+  const codes = await getCurrencyList();
+  select.innerHTML = '';
+
+  const notSet = document.createElement('option');
+  notSet.value = '';
+  notSet.textContent = t('settings.finst.notSet');
+  select.appendChild(notSet);
+
+  for (const code of codes) {
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = code;
+    select.appendChild(opt);
+  }
+
+  const finst = await fetchFinstPreferences();
+  const current = finst?.localCurrency || '';
+  if (current && codes.includes(current)) {
+    select.value = current;
+  } else {
+    select.value = '';
+  }
+  select.dataset.current = select.value;
+}
+
+// Auto-init the settings block when the module is loaded as a page script.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => { initFinstCurrencySettings(); });
+} else {
+  initFinstCurrencySettings();
+}

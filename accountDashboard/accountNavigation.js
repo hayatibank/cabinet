@@ -7,6 +7,7 @@
 import { getAccountById } from '../cabinet/accounts.js';
 import { showBusinessManagement } from '../businessTriangle/businessTriangle.js';
 import { renderFinancialReport } from '../finStatement/financialReport.js?v=20260801f';
+import { ensureReportCurrencyForAccount } from '../js/finstReportCurrency.js?v=20260809a';
 
 import { renderLevel1 } from '../investments/level1.js';
 import { claimHYC } from '../HayatiCoin/hycService.js';
@@ -278,6 +279,9 @@ export async function showAccountDashboard(accountId, options = {}) {
       `;
       return;
     }
+
+    // Prompt for financial report currency on individual-account entry (per-user setting).
+    await ensureReportCurrencyForAccount(account);
 
     renderTopDashboardContext(account);
 
