@@ -876,6 +876,38 @@
     font-size: 16px;
   }
 
+  /* Analysis rows have 3 cells (metric/formula/value); the generic 2-column
+     row template collapses the 1fr track to 0px once the auto (formula) column
+     consumes the width, wrapping text into vertical one-glyph columns. */
+  .report-mobile-overlay .report-section.mobile-expanded.analysis-section .report-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    align-items: start;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .report-mobile-overlay .report-section.mobile-expanded.analysis-section .report-cell,
+  .report-mobile-overlay .report-section.mobile-expanded.analysis-section .metric-cell,
+  .report-mobile-overlay .report-section.mobile-expanded.analysis-section .formula-cell,
+  .report-mobile-overlay .report-section.mobile-expanded.analysis-section .value-cell {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    text-align: center;
+  }
+
+  .report-mobile-overlay .report-section.mobile-expanded.analysis-section .value-cell {
+    justify-self: center;
+  }
+
+  .report-mobile-overlay .report-section.mobile-expanded.analysis-section .formula {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
   .report-mobile-overlay .report-section.mobile-expanded .section-mobile-hint {
     display: none !important;
   }

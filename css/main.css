@@ -46,7 +46,7 @@
 /* ==================== MODULES (isolated) ==================== */
 @import "../cabinet/cabinet.css";
 @import "../accountDashboard/dashboard.css";
-@import "../finStatement/financial-report.css";
+@import "../finStatement/financial-report.css?v=20260807c";
 @import "../offeringZone/offering-zone.css";
 @import "../investments/investments.css";
 @import "../businessTriangle/triangle.css";
