@@ -2,7 +2,8 @@
 // CRUD management for financial report snapshot items
 
 import { getSession } from '../js/session.js?v=20260801e';
-import { renderFinancialReport } from './financialReport.js?v=20260801f';
+import { renderFinancialReport } from './financialReport.js?v=20260809d';
+import { getCurrencySymbol } from './reportFormatters.js?v=20260809d';
 import {
   buildSnapshotDocument,
   ensureSnapshotCollections,
@@ -68,6 +69,7 @@ export async function showEditModal(section, categoryCode) {
 
 function createEditModal(template, currentAmount, section, categoryCode, currentData = null) {
   const t = window.i18n.t.bind(window.i18n);
+  const ccy = getCurrencySymbol();
   const hasBreakdown = currentData?.breakdown && Array.isArray(currentData.breakdown);
   const modal = document.createElement('div');
   modal.className = 'modal report-edit-modal';
@@ -98,8 +100,8 @@ function createEditModal(template, currentAmount, section, categoryCode, current
               <div class="category-code">${template.code} — ${template.group}</div>
             </div>
             <div class="input-group">
-              <label>${t('report.modal.amount')} (₽)</label>
-              <div class="amount-readonly">${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(currentAmount)} ₽</div>
+              <label>${t('report.modal.amount')}${ccy ? ` (${ccy})` : ''}</label>
+              <div class="amount-readonly">${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(currentAmount)}${ccy ? ` ${ccy}` : ''}</div>
             </div>
             <div class="finst-breakdown-notice">
               <span class="finst-breakdown-icon">&#128203;</span>
@@ -131,7 +133,7 @@ function createEditModal(template, currentAmount, section, categoryCode, current
             </div>
 
             <div class="input-group">
-              <label for="editAmount">${t('report.modal.amount')} (₽)</label>
+              <label for="editAmount">${t('report.modal.amount')}${ccy ? ` (${ccy})` : ''}</label>
               <div class="amount-editor">
                 <button type="button" class="btn btn-secondary amount-step-btn" onclick="window.bumpReportAmount(-${AMOUNT_STEP})">-${AMOUNT_STEP}</button>
                 <input

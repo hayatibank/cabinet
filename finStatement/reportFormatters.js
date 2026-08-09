@@ -1,16 +1,45 @@
-/* /webapp/finStatement/reportFormatters.js v1.5.0 */
+/* /webapp/finStatement/reportFormatters.js v1.5.1 */
+// CHANGELOG v1.5.1:
+// - CHANGED: formatCurrency now resolves a symbol from the report currency code
+//   (setReportCurrency). Alphabetic codes (AED, SAR...) render digits only.
 // CHANGELOG v1.5.0:
 // - CHANGED: Report rows keep label/value side-by-side on mobile
 // - ADDED: Label wrappers for marquee overflow behavior
 // - KEPT: Existing financial report math and section structure
 
-export function formatCurrency(amount, currency = '₽') {
+let reportCurrencyCode = 'RUB';
+const currencySymbolCache = {};
+
+export function setReportCurrency(code) {
+  reportCurrencyCode = String(code || 'RUB').toUpperCase();
+}
+
+export function getCurrencySymbol() {
+  return currencySymbol(reportCurrencyCode);
+}
+
+function currencySymbol(code) {
+  if (!code) return '';
+  if (currencySymbolCache[code] !== undefined) return currencySymbolCache[code];
+  let symbol = '';
+  try {
+    const parts = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: code }).formatToParts(0);
+    const cur = parts.find((p) => p.type === 'currency');
+    const value = cur?.value || '';
+    symbol = /^[A-Za-z]{3}$/.test(value) ? '' : value;
+  } catch (_e) { /* unsupported currency code — digits only */ }
+  currencySymbolCache[code] = symbol;
+  return symbol;
+}
+
+export function formatCurrency(amount, currency = reportCurrencyCode) {
   const formatted = new Intl.NumberFormat('ru-RU', {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0
   }).format(amount || 0);
 
-  return `${formatted} ${currency}`;
+  const symbol = currencySymbol(currency);
+  return symbol ? `${formatted} ${symbol}` : formatted;
 }
 
 export function formatPercent(value) {

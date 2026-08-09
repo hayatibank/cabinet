@@ -10,14 +10,16 @@
 // - Fixed duplicate showEditModal import
 
 import { getFinancialReport, calculateAnalysis } from './reportService.js?v=20260801f';
-import { initReportManager } from './reportManager.js?v=20260801f';
+import { initReportManager } from './reportManager.js?v=20260809d';
 import { 
   formatIncomeSection, 
   formatExpensesSection,
   formatAssetsSection,
   formatLiabilitiesSection,
-  formatAnalysisSection 
-} from './reportFormatters.js?v=20260801e';
+  formatAnalysisSection,
+  setReportCurrency 
+} from './reportFormatters.js?v=20260809d';
+import { getFinstCurrency } from '../js/finstReportCurrency.js?v=20260809d';
 import { renderOfferingZone } from '../offeringZone/offeringZone.js?v=20260801e';
 
 let mobileExpandResizeBound = false;
@@ -53,6 +55,8 @@ export async function renderFinancialReport(accountId, year = new Date().getFull
     closeMobileExpandedSection();
     // console.log(`📊 Rendering financial report: ${accountId}, ${year}`);
     const t = window.i18n?.t ? window.i18n.t.bind(window.i18n) : (_key, fallback) => fallback || _key;
+
+    setReportCurrency(getFinstCurrency() || 'RUB');
     
     // Show loading
     const container = document.getElementById('dashboardContent');
@@ -76,7 +80,7 @@ export async function renderFinancialReport(accountId, year = new Date().getFull
     initReportManager(accountId, year);
     
     // Import and expose showEditModal dynamically
-    const { showEditModal } = await import('./reportManager.js?v=20260801f');
+    const { showEditModal } = await import('./reportManager.js?v=20260809d');
     window.reportManager = { showEditModal };
     
     // Render report

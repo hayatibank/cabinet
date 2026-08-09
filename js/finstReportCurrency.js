@@ -23,6 +23,10 @@ const FALLBACK_CURRENCIES = [
 let finstCurrencyState = null;
 let prompting = false;
 
+export function getFinstCurrency() {
+  return finstCurrencyState?.localCurrency || '';
+}
+
 function t(key) {
   return window.i18n?.t?.(key) || key;
 }
@@ -75,7 +79,7 @@ export async function fetchFinstPreferences() {
 
 // Fiat-only currency reference, 1:1 with money.hayatibank.ru local-currency picker.
 // Source: GET /api/money/currencies -> { items: [{ code, type, name: { ru, en } }] }.
-// Filtered to type !== "crypto", option label "CODE — name.ru || name.en || CODE".
+// Filtered to type !== "crypto", option label "CODE — name[lang] || name.en || CODE".
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -86,8 +90,9 @@ function escapeHtml(value) {
 }
 
 async function fetchFiatCurrencies() {
+  const cacheKey = `${CURRENCIES_CACHE_KEY}_${currentLang()}`;
   try {
-    const cached = JSON.parse(sessionStorage.getItem(CURRENCIES_CACHE_KEY) || 'null');
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
     if (cached && Array.isArray(cached.items) && (Date.now() - cached.fetchedAtMs) < CURRENCIES_TTL_MS) {
       return cached.items;
     }
@@ -108,12 +113,12 @@ async function fetchFiatCurrencies() {
       .filter((c) => c && c.code && c.type !== 'crypto')
       .map((c) => ({
         code: String(c.code).toUpperCase(),
-        label: `${String(c.code).toUpperCase()} — ${c.name?.ru || c.name?.en || c.code}`
+        label: `${String(c.code).toUpperCase()} — ${c.name?.[currentLang()] || c.name?.en || c.code}`
       }))
       .sort((a, b) => a.code.localeCompare(b.code));
     if (!items.length) return FALLBACK_CURRENCIES.slice();
     try {
-      sessionStorage.setItem(CURRENCIES_CACHE_KEY, JSON.stringify({ items, fetchedAtMs: Date.now() }));
+      sessionStorage.setItem(cacheKey, JSON.stringify({ items, fetchedAtMs: Date.now() }));
     } catch (_e) { /* sessionStorage full or unavailable - non-fatal, just skip caching */ }
     return items;
   } catch (_e) {
@@ -164,7 +169,7 @@ export function showReportCurrencyPrompt({ lang, currentCurrency, currencies }) 
     backdrop.id = 'finstCurrencyPrompt';
     backdrop.innerHTML = `
       <div class="modal-overlay"></div>
-      <div class="modal-content">
+      <div class="modal-content finst-prompt">
         <div class="modal-header">
           <h3>${t('finst.currency.promptTitle')}</h3>
         </div>
