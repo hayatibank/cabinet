@@ -12,12 +12,12 @@ const CURRENCIES_API_URL = 'https://api.hayatibank.ru/api/money/currencies';
 const CURRENCIES_CACHE_KEY = 'hb_fiat_currencies_v1';
 const CURRENCIES_TTL_MS = 60 * 60 * 1000; // 1h
 const FALLBACK_CURRENCIES = [
-  { code: 'AED', label: 'AED — UAE Dirham' },
-  { code: 'CNY', label: 'CNY — Chinese Yuan' },
-  { code: 'EUR', label: 'EUR — Euro' },
-  { code: 'GBP', label: 'GBP — British Pound' },
-  { code: 'RUB', label: 'RUB — Russian Ruble' },
-  { code: 'USD', label: 'USD — US Dollar' }
+  { code: 'AED', name: { ru: 'Дирхам ОАЭ', en: 'UAE Dirham' } },
+  { code: 'CNY', name: { ru: 'Юань', en: 'Chinese Yuan' } },
+  { code: 'EUR', name: { ru: 'Евро', en: 'Euro' } },
+  { code: 'GBP', name: { ru: 'Фунт стерлингов', en: 'British Pound' } },
+  { code: 'RUB', name: { ru: 'Рубль', en: 'Russian Ruble' } },
+  { code: 'USD', name: { ru: 'Доллар США', en: 'US Dollar' } }
 ];
 
 let finstCurrencyState = null;
@@ -79,7 +79,8 @@ export async function fetchFinstPreferences() {
 
 // Fiat-only currency reference, 1:1 with money.hayatibank.ru local-currency picker.
 // Source: GET /api/money/currencies -> { items: [{ code, type, name: { ru, en } }] }.
-// Filtered to type !== "crypto", option label "CODE — name[lang] || name.en || CODE".
+// Filtered to type !== "crypto". RAW data (code + name map) is cached in sessionStorage;
+// labels are localized at render time via currencyLabel() using currentLang().
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -89,8 +90,17 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+function currencyLabel(c) {
+  const code = String(c?.code || '').toUpperCase();
+  const lang = currentLang();
+  const name = (c?.name && typeof c.name === 'object')
+    ? (c.name[lang] || c.name.en || '')
+    : (typeof c?.name === 'string' ? c.name : '');
+  return `${code} — ${name || code}`;
+}
+
 async function fetchFiatCurrencies() {
-  const cacheKey = `${CURRENCIES_CACHE_KEY}_${currentLang()}`;
+  const cacheKey = CURRENCIES_CACHE_KEY;
   try {
     const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
     if (cached && Array.isArray(cached.items) && (Date.now() - cached.fetchedAtMs) < CURRENCIES_TTL_MS) {
@@ -111,10 +121,7 @@ async function fetchFiatCurrencies() {
     const raw = Array.isArray(payload?.items) ? payload.items : [];
     const items = raw
       .filter((c) => c && c.code && c.type !== 'crypto')
-      .map((c) => ({
-        code: String(c.code).toUpperCase(),
-        label: `${String(c.code).toUpperCase()} — ${c.name?.[currentLang()] || c.name?.en || c.code}`
-      }))
+      .map((c) => ({ code: String(c.code).toUpperCase(), name: c.name }))
       .sort((a, b) => a.code.localeCompare(b.code));
     if (!items.length) return FALLBACK_CURRENCIES.slice();
     try {
@@ -177,7 +184,7 @@ export function showReportCurrencyPrompt({ lang, currentCurrency, currencies }) 
           <div class="setting-group">
             <select id="finstCurrencySelectPrompt" class="setting-select">
               <option value="" disabled selected hidden></option>
-              ${(currencies || []).map((c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.label)}</option>`).join('')}
+              ${(currencies || []).map((c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(currencyLabel(c))}</option>`).join('')}
             </select>
           </div>
           <div class="btn-center">
@@ -348,7 +355,7 @@ async function populateFinstCurrencySelect(select) {
   for (const item of currencies) {
     const opt = document.createElement('option');
     opt.value = item.code;
-    opt.textContent = item.label;
+    opt.textContent = currencyLabel(item);
     select.appendChild(opt);
   }
 
