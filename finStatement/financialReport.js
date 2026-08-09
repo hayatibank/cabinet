@@ -19,7 +19,7 @@ import {
   formatAnalysisSection,
   setReportCurrency 
 } from './reportFormatters.js?v=20260809d';
-import { getFinstCurrency } from '../js/finstReportCurrency.js?v=20260809f';
+import { getFinstCurrency } from '../js/finstReportCurrency.js?v=20260809h';
 import { renderOfferingZone } from '../offeringZone/offeringZone.js?v=20260801e';
 
 let mobileExpandResizeBound = false;

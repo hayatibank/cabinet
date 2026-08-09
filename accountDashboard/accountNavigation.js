@@ -7,7 +7,7 @@
 import { getAccountById } from '../cabinet/accounts.js';
 import { showBusinessManagement } from '../businessTriangle/businessTriangle.js';
 import { renderFinancialReport } from '../finStatement/financialReport.js?v=20260809d';
-import { ensureReportCurrencyForAccount } from '../js/finstReportCurrency.js?v=20260809f';
+import { ensureReportCurrencyForAccount } from '../js/finstReportCurrency.js?v=20260809h';
 
 import { renderLevel1 } from '../investments/level1.js';
 import { claimHYC } from '../HayatiCoin/hycService.js';

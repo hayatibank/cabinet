@@ -4,11 +4,11 @@
 //   2. Forced prompt at individual-account entry: ensureReportCurrencyForAccount(account)
 // Reuses the cabinet .modal shell (css/components/modal.css) for both modals.
 
-import { PREFERENCES_API_URL } from './config.js';
+import { API_URL, PREFERENCES_API_URL } from './config.js';
 import { getSession } from './session.js';
 
 const PREFS_STORAGE_KEY = 'hayati_prefs_v1';
-const CURRENCIES_API_URL = 'https://api.hayatibank.ru/api/money/currencies';
+const CURRENCIES_FS_PATH = 'referenceBooksCabinet/currencies/items';
 const CURRENCIES_CACHE_KEY = 'hb_fiat_currencies_v1';
 const CURRENCIES_TTL_MS = 60 * 60 * 1000; // 1h
 const FALLBACK_CURRENCIES = [
@@ -78,8 +78,11 @@ export async function fetchFinstPreferences() {
 }
 
 // Fiat-only currency reference, 1:1 with money.hayatibank.ru local-currency picker.
-// Source: GET /api/money/currencies -> { items: [{ code, type, name: { ru, en } }] }.
-// Filtered to type !== "crypto". RAW data (code + name map) is cached in sessionStorage;
+// Source: cabinet Firestore proxy POST /api/firestore/get on the PUBLIC
+// referenceBooksCabinet/currencies/items collection — same docs as the money API
+// endpoint, but NOT gated by a Money subscription. Documents: [{ id, code, type, status, name: { ru, en } }].
+// Filtered to status === "active" && type !== "crypto" (mirrors money endpoint).
+// RAW data (code + name map) is cached in sessionStorage;
 // labels are localized at render time via currencyLabel() using currentLang().
 function escapeHtml(value) {
   return String(value ?? '')
@@ -110,17 +113,18 @@ async function fetchFiatCurrencies() {
 
   try {
     const session = getSession();
-    const headers = session?.authToken ? { Authorization: `Bearer ${session.authToken}` } : {};
-    const response = await fetch(CURRENCIES_API_URL, {
+    const response = await fetch(`${API_URL}/api/firestore/get`, {
+      method: 'POST',
       credentials: 'include',
       cache: 'no-store',
       signal: AbortSignal.timeout(8000),
-      headers
+      headers: buildHeaders(session?.authToken, true),
+      body: JSON.stringify({ path: CURRENCIES_FS_PATH, authToken: session?.authToken })
     });
     const payload = await response.json().catch(() => null);
-    const raw = Array.isArray(payload?.items) ? payload.items : [];
+    const raw = Array.isArray(payload?.documents) ? payload.documents : [];
     const items = raw
-      .filter((c) => c && c.code && c.type !== 'crypto')
+      .filter((c) => c && c.code && c.status === 'active' && c.type !== 'crypto')
       .map((c) => ({ code: String(c.code).toUpperCase(), name: c.name }))
       .sort((a, b) => a.code.localeCompare(b.code));
     if (!items.length) return FALLBACK_CURRENCIES.slice();
@@ -376,9 +380,12 @@ if (document.readyState === 'loading') {
   initFinstCurrencySettings();
 }
 
-// Re-populate the settings currency select when the UI language changes,
-// so option labels ("EUR — Euro" / "EUR — Евро") follow the active language.
-window.addEventListener('languageChanged', () => {
+// Re-populate the settings currency select when the UI language changes or i18n
+// becomes ready (boot-time populate may run before i18n initializes), so option
+// labels ("EUR — Euro" / "EUR — Евро") follow the active language.
+function refreshFinstCurrencySelect() {
   const select = document.getElementById('finstCurrencySelect');
   if (select) populateFinstCurrencySelect(select);
-});
+}
+window.addEventListener('languageChanged', refreshFinstCurrencySelect);
+window.addEventListener('i18nReady', refreshFinstCurrencySelect);
