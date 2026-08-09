@@ -95,11 +95,12 @@ async function fetchFiatCurrencies() {
 
   try {
     const session = getSession();
+    const headers = session?.authToken ? { Authorization: `Bearer ${session.authToken}` } : {};
     const response = await fetch(CURRENCIES_API_URL, {
       credentials: 'include',
       cache: 'no-store',
       signal: AbortSignal.timeout(8000),
-      headers: buildHeaders(session?.authToken)
+      headers
     });
     const payload = await response.json().catch(() => null);
     const raw = Array.isArray(payload?.items) ? payload.items : [];
