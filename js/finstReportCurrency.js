@@ -368,3 +368,10 @@ if (document.readyState === 'loading') {
 } else {
   initFinstCurrencySettings();
 }
+
+// Re-populate the settings currency select when the UI language changes,
+// so option labels ("EUR — Euro" / "EUR — Евро") follow the active language.
+window.addEventListener('languageChanged', () => {
+  const select = document.getElementById('finstCurrencySelect');
+  if (select) populateFinstCurrencySelect(select);
+});
