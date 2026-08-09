@@ -4,11 +4,21 @@
 //   2. Forced prompt at individual-account entry: ensureReportCurrencyForAccount(account)
 // Reuses the cabinet .modal shell (css/components/modal.css) for both modals.
 
-import { getCurrencyList } from './utils/currency-list.js';
 import { PREFERENCES_API_URL } from './config.js';
 import { getSession } from './session.js';
 
 const PREFS_STORAGE_KEY = 'hayati_prefs_v1';
+const CURRENCIES_API_URL = 'https://api.hayatibank.ru/api/money/currencies';
+const CURRENCIES_CACHE_KEY = 'hb_fiat_currencies_v1';
+const CURRENCIES_TTL_MS = 60 * 60 * 1000; // 1h
+const FALLBACK_CURRENCIES = [
+  { code: 'AED', label: 'AED — UAE Dirham' },
+  { code: 'CNY', label: 'CNY — Chinese Yuan' },
+  { code: 'EUR', label: 'EUR — Euro' },
+  { code: 'GBP', label: 'GBP — British Pound' },
+  { code: 'RUB', label: 'RUB — Russian Ruble' },
+  { code: 'USD', label: 'USD — US Dollar' }
+];
 
 let finstCurrencyState = null;
 let prompting = false;
@@ -63,6 +73,53 @@ export async function fetchFinstPreferences() {
   }
 }
 
+// Fiat-only currency reference, 1:1 with money.hayatibank.ru local-currency picker.
+// Source: GET /api/money/currencies -> { items: [{ code, type, name: { ru, en } }] }.
+// Filtered to type !== "crypto", option label "CODE — name.ru || name.en || CODE".
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function fetchFiatCurrencies() {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(CURRENCIES_CACHE_KEY) || 'null');
+    if (cached && Array.isArray(cached.items) && (Date.now() - cached.fetchedAtMs) < CURRENCIES_TTL_MS) {
+      return cached.items;
+    }
+  } catch (_e) { /* fall through to fetch */ }
+
+  try {
+    const session = getSession();
+    const response = await fetch(CURRENCIES_API_URL, {
+      credentials: 'include',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(8000),
+      headers: buildHeaders(session?.authToken)
+    });
+    const payload = await response.json().catch(() => null);
+    const raw = Array.isArray(payload?.items) ? payload.items : [];
+    const items = raw
+      .filter((c) => c && c.code && c.type !== 'crypto')
+      .map((c) => ({
+        code: String(c.code).toUpperCase(),
+        label: `${String(c.code).toUpperCase()} — ${c.name?.ru || c.name?.en || c.code}`
+      }))
+      .sort((a, b) => a.code.localeCompare(b.code));
+    if (!items.length) return FALLBACK_CURRENCIES.slice();
+    try {
+      sessionStorage.setItem(CURRENCIES_CACHE_KEY, JSON.stringify({ items, fetchedAtMs: Date.now() }));
+    } catch (_e) { /* sessionStorage full or unavailable - non-fatal, just skip caching */ }
+    return items;
+  } catch (_e) {
+    return FALLBACK_CURRENCIES.slice();
+  }
+}
+
 export async function saveFinstPreferences(finst) {
   try {
     const session = getSession();
@@ -99,7 +156,7 @@ function lockBodyScroll(lock) {
 }
 
 // Forced prompt (no cancel path — one-time, low-friction choice). Reuses cabinet .modal shell.
-export function showReportCurrencyPrompt({ lang, currentCurrency, codes }) {
+export function showReportCurrencyPrompt({ lang, currentCurrency, currencies }) {
   return new Promise((resolve) => {
     const backdrop = document.createElement('div');
     backdrop.className = 'modal';
@@ -114,7 +171,7 @@ export function showReportCurrencyPrompt({ lang, currentCurrency, codes }) {
           <div class="setting-group">
             <select id="finstCurrencySelectPrompt" class="setting-select">
               <option value="" disabled selected hidden></option>
-              ${(codes || []).map((c) => `<option value="${c}">${c}</option>`).join('')}
+              ${(currencies || []).map((c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.label)}</option>`).join('')}
             </select>
           </div>
           <div class="btn-center">
@@ -127,6 +184,7 @@ export function showReportCurrencyPrompt({ lang, currentCurrency, codes }) {
     lockBodyScroll(true);
 
     const select = backdrop.querySelector('#finstCurrencySelectPrompt');
+    const codes = (currencies || []).map((c) => c.code);
     const preselect = (currentCurrency && codes.includes(currentCurrency))
       ? currentCurrency
       : guessCurrencyFromLocale();
@@ -220,11 +278,11 @@ export async function ensureReportCurrencyForAccount(account) {
       return;
     }
 
-    const codes = await getCurrencyList();
+    const currencies = await fetchFiatCurrencies();
     const selected = await showReportCurrencyPrompt({
       lang: currentLang(),
       currentCurrency: readGlobalCurrency(),
-      codes
+      currencies
     });
     if (selected) {
       const saved = await saveFinstPreferences({
@@ -272,7 +330,8 @@ export async function initFinstCurrencySettings() {
 }
 
 async function populateFinstCurrencySelect(select) {
-  const codes = await getCurrencyList();
+  const currencies = await fetchFiatCurrencies();
+  const codes = currencies.map((c) => c.code);
   select.innerHTML = '';
 
   const notSet = document.createElement('option');
@@ -280,10 +339,10 @@ async function populateFinstCurrencySelect(select) {
   notSet.textContent = t('settings.finst.notSet');
   select.appendChild(notSet);
 
-  for (const code of codes) {
+  for (const item of currencies) {
     const opt = document.createElement('option');
-    opt.value = code;
-    opt.textContent = code;
+    opt.value = item.code;
+    opt.textContent = item.label;
     select.appendChild(opt);
   }
 
