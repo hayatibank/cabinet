@@ -1,0 +1,629 @@
+/* GENERATED - DO NOT EDIT, source: styles/green-gold-brand-3d v1.3.0 */
+/*
+ * green-gold-brand-3d — design tokens (Phase A.2 Polish)
+ * Package: green-gold-brand-3d
+ * Author: opencode/minimax-m3.1-flash | Project Coder | 2026-10-30
+ *
+
+ * ------------------------------------------------------------------------------
+ * CONTRAST TABLE (WCAG 2.1, computed numerically from tokens.css)
+ * Text >= 4.5:1, non-text component boundaries >= 3:1, disabled = informational.
+ * Button gradients are evaluated at their WORST-CASE stop; hover/pressed include
+ * the actual filter/gradient treatment used in components.css.
+ * ------------------------------------------------------------------------------
+ * GRAPHITE SURFACES: page #14181c / panel #1b2126 / raised #232a31 / inset #0e1215
+ *   [SURFACES]
+ *     text-primary on page = 15.77:1 PASS
+ *     text-primary on panel = 14.36:1 PASS
+ *     text-primary on raised = 12.83:1 PASS
+ *     text-primary on inset = 16.63:1 PASS
+ *     text-secondary on page = 8.58:1 PASS
+ *     text-secondary on panel = 7.82:1 PASS
+ *     text-secondary on raised = 6.98:1 PASS
+ *     text-muted on page = 6.51:1 PASS
+ *     text-muted on panel = 5.93:1 PASS
+ *     text-muted on raised = 5.30:1 PASS
+ *     text-muted on inset = 6.87:1 PASS
+ *   [EMERALD]
+ *     gold-200 on emerald-fill worst stop = 5.76:1 PASS
+ *     gold-200 on emerald-700 = 6.34:1 PASS
+ *     gold-100 on emerald-fill worst stop = 5.76:1 PASS
+ *     text-on-emerald on emerald-fill worst stop = 6.49:1 PASS
+ *   [TABS]
+ *     tab text on track inset = 9.05:1 PASS
+ *     tab hover text on hover plate = 14.14:1 PASS
+ *     tab active text on emerald plate = 6.49:1 PASS
+ *     tab disabled text @45% (informational) = 2.74:1 FAIL
+ *   [CHIPS]
+ *     chip neutral text on chip bg = 9.05:1 PASS
+ *     chip gold text on gold grad worst stop = 4.99:1 PASS
+ *     chip success text on chip bg = 10.72:1 PASS
+ *     chip warning text on chip bg = 9.96:1 PASS
+ *     chip danger text on chip bg = 8.38:1 PASS
+ *     chip danger text on chip bg (panel) = 7.24:1 PASS
+ *     chip info text on chip bg = 9.73:1 PASS
+ *     chip gold hover text vs worst stop @brightness(1.06) = 5.57:1 PASS
+ *     chip gold pressed text vs worst stop @brightness(0.96) = 4.65:1 PASS
+ *   [INPUTS]
+ *     placeholder on inset = 6.87:1 PASS
+ *     input text on inset = 16.63:1 PASS
+ *     error text on page = 7.95:1 PASS
+ *     error text on panel = 7.24:1 PASS
+ *   [MENU]
+ *     menu item default on raised = 6.98:1 PASS
+ *     menu item hover on emerald-soft over raised = 10.17:1 PASS
+ *     menu item selected on gold-soft over raised = 7.09:1 PASS
+ *     menu item disabled text @45% (informational) = 2.57:1 FAIL
+ *   [TOOLTIP]
+ *     tooltip text on tooltip plate = 12.83:1 PASS
+ *   [TABLE]
+ *     table header text gold-300 on raised = 8.96:1 PASS
+ *     zebra row text on tinted row bg = 7.17:1 PASS
+ *     plain row text on panel bg = 7.82:1 PASS
+ *     row hover text on hover tint bg = 11.79:1 PASS
+ *   [BUTTONS]
+ *     primary default text vs worst stop #b08534 = 4.99:1 PASS
+ *     primary hover text vs worst stop #b08534 @brightness(1.1) = 5.96:1 PASS
+ *     primary pressed text vs worst stop #b08534 @brightness(0.95) = 4.53:1 PASS
+ *     secondary default text vs worst stop #0d6249 = 6.49:1 PASS
+ *     secondary hover text vs worst stop #0d6249 @brightness(1.15) = 5.29:1 PASS
+ *     secondary pressed text vs worst stop #0d6249 @brightness(0.95) = 6.96:1 PASS
+ *     danger default text vs worst stop #b43b2a = 5.16:1 PASS
+ *     danger hover text vs worst stop #b43b2a @brightness(1.04) = 4.86:1 PASS
+ *     danger pressed text vs worst stop #b43b2a @brightness(0.95) = 5.58:1 PASS
+ *     ghost default gold-300 on panel = 10.03:1 PASS
+ *     ghost hover gold-100 on gold-soft over panel = 10.15:1 PASS
+ *     icon default gold-300 on raised = 8.96:1 PASS
+ *     icon hover gold-100 on raised-hover = 10.22:1 PASS
+ *     icon emerald glyph gold-200 on emerald plate = 5.76:1 PASS
+ *     link gold-300 on panel = 10.03:1 PASS
+ *   [NON-TEXT]
+ *     secondary gold rim vs emerald fill = 5.76:1 PASS
+ *     secondary gold rim vs panel = 12.75:1 PASS
+ *     ghost gold rim vs panel = 7.79:1 PASS
+ *     input border vs panel = 4.12:1 PASS
+ *     input border vs inset = 4.77:1 PASS
+ *     focus ring gold-500 vs page = 8.55:1 PASS
+ *     focus ring gold-500 vs panel = 7.79:1 PASS
+ *     focus ring gold-500 vs raised = 6.96:1 PASS
+ *     focus ring gold-500 vs inset = 9.02:1 PASS
+ *     chip neutral border vs panel = 3.69:1 PASS
+ *     chip success border vs panel = 3.42:1 PASS
+ *     chip warning border vs panel = 3.24:1 PASS
+ *     chip danger border vs panel = 3.21:1 PASS
+ *     chip info border vs panel = 3.21:1 PASS
+ *     chip gold border vs panel = 3.22:1 PASS
+ *     tab active gold rim vs emerald plate = 5.76:1 PASS
+ *     tooltip gold rim vs raised = 11.38:1 PASS
+ *     scrollbar thumb vs scrollbar track = 3.73:1 PASS
+ *   [SEPARATION]
+ *     emerald plate (light stop) vs panel = 2.21:1 PASS
+ *     emerald plate (dark stop) vs panel = 1.63:1 PASS
+ *     danger rim vs panel = 3.48:1 PASS
+ *     danger fill (light stop) vs panel = 2.79:1 (informational)
+ *     danger fill (dark stop) vs panel = 1.68:1 (informational)
+ * TEAL SURFACES: page #0d1a1a / panel #112222 / raised #173030 / inset #091313
+ *   [SURFACES]
+ *     text-primary on page = 15.73:1 PASS
+ *     text-primary on panel = 14.55:1 PASS
+ *     text-primary on raised = 12.36:1 PASS
+ *     text-primary on inset = 16.66:1 PASS
+ *     text-secondary on page = 8.56:1 PASS
+ *     text-secondary on panel = 7.92:1 PASS
+ *     text-secondary on raised = 6.73:1 PASS
+ *     text-muted on page = 6.50:1 PASS
+ *     text-muted on panel = 6.01:1 PASS
+ *     text-muted on raised = 5.10:1 PASS
+ *     text-muted on inset = 6.88:1 PASS
+ *   [EMERALD]
+ *     gold-200 on emerald-fill worst stop = 5.76:1 PASS
+ *     gold-200 on emerald-700 = 6.34:1 PASS
+ *     gold-100 on emerald-fill worst stop = 5.76:1 PASS
+ *     text-on-emerald on emerald-fill worst stop = 6.49:1 PASS
+ *   [TABS]
+ *     tab text on track inset = 9.07:1 PASS
+ *     tab hover text on hover plate = 14.14:1 PASS
+ *     tab active text on emerald plate = 6.49:1 PASS
+ *     tab disabled text @45% (informational) = 2.75:1 FAIL
+ *   [CHIPS]
+ *     chip neutral text on chip bg = 9.07:1 PASS
+ *     chip gold text on gold grad worst stop = 4.99:1 PASS
+ *     chip success text on chip bg = 10.74:1 PASS
+ *     chip warning text on chip bg = 9.98:1 PASS
+ *     chip danger text on chip bg = 8.39:1 PASS
+ *     chip danger text on chip bg (panel) = 7.33:1 PASS
+ *     chip info text on chip bg = 9.75:1 PASS
+ *     chip gold hover text vs worst stop @brightness(1.06) = 5.57:1 PASS
+ *     chip gold pressed text vs worst stop @brightness(0.96) = 4.65:1 PASS
+ *   [INPUTS]
+ *     placeholder on inset = 6.88:1 PASS
+ *     input text on inset = 16.66:1 PASS
+ *     error text on page = 7.93:1 PASS
+ *     error text on panel = 7.33:1 PASS
+ *   [MENU]
+ *     menu item default on raised = 6.73:1 PASS
+ *     menu item hover on emerald-soft over raised = 9.73:1 PASS
+ *     menu item selected on gold-soft over raised = 6.90:1 PASS
+ *     menu item disabled text @45% (informational) = 2.55:1 FAIL
+ *   [TOOLTIP]
+ *     tooltip text on tooltip plate = 12.36:1 PASS
+ *   [TABLE]
+ *     table header text gold-300 on raised = 8.63:1 PASS
+ *     zebra row text on tinted row bg = 7.28:1 PASS
+ *     plain row text on panel bg = 7.92:1 PASS
+ *     row hover text on hover tint bg = 11.93:1 PASS
+ *   [BUTTONS]
+ *     primary default text vs worst stop #b08534 = 4.99:1 PASS
+ *     primary hover text vs worst stop #b08534 @brightness(1.1) = 5.96:1 PASS
+ *     primary pressed text vs worst stop #b08534 @brightness(0.95) = 4.53:1 PASS
+ *     secondary default text vs worst stop #0d6249 = 6.49:1 PASS
+ *     secondary hover text vs worst stop #0d6249 @brightness(1.15) = 5.29:1 PASS
+ *     secondary pressed text vs worst stop #0d6249 @brightness(0.95) = 6.96:1 PASS
+ *     danger default text vs worst stop #b43b2a = 5.16:1 PASS
+ *     danger hover text vs worst stop #b43b2a @brightness(1.04) = 4.86:1 PASS
+ *     danger pressed text vs worst stop #b43b2a @brightness(0.95) = 5.58:1 PASS
+ *     ghost default gold-300 on panel = 10.16:1 PASS
+ *     ghost hover gold-100 on gold-soft over panel = 10.33:1 PASS
+ *     icon default gold-300 on raised = 8.63:1 PASS
+ *     icon hover gold-100 on raised-hover = 9.83:1 PASS
+ *     icon emerald glyph gold-200 on emerald plate = 5.76:1 PASS
+ *     link gold-300 on panel = 10.16:1 PASS
+ *   [NON-TEXT]
+ *     secondary gold rim vs emerald fill = 5.76:1 PASS
+ *     secondary gold rim vs panel = 12.91:1 PASS
+ *     ghost gold rim vs panel = 7.89:1 PASS
+ *     input border vs panel = 4.14:1 PASS
+ *     input border vs inset = 4.74:1 PASS
+ *     focus ring gold-500 vs page = 8.53:1 PASS
+ *     focus ring gold-500 vs panel = 7.89:1 PASS
+ *     focus ring gold-500 vs raised = 6.70:1 PASS
+ *     focus ring gold-500 vs inset = 9.04:1 PASS
+ *     chip neutral border vs panel = 3.74:1 PASS
+ *     chip success border vs panel = 3.49:1 PASS
+ *     chip warning border vs panel = 3.28:1 PASS
+ *     chip danger border vs panel = 3.22:1 PASS
+ *     chip info border vs panel = 3.23:1 PASS
+ *     chip gold border vs panel = 3.27:1 PASS
+ *     tab active gold rim vs emerald plate = 5.76:1 PASS
+ *     tooltip gold rim vs raised = 10.97:1 PASS
+ *     scrollbar thumb vs scrollbar track = 3.74:1 PASS
+ *   [SEPARATION]
+ *     emerald plate (light stop) vs panel = 2.24:1 PASS
+ *     emerald plate (dark stop) vs panel = 1.65:1 PASS
+ *     danger rim vs panel = 3.47:1 PASS
+ *     danger fill (light stop) vs panel = 2.82:1 (informational)
+ *     danger fill (dark stop) vs panel = 1.70:1 (informational)
+ * FOREST SURFACES: page #26332d / panel #2e3d35 / raised #35473e / inset #1f2b26
+ *   [SURFACES]
+ *     text-primary on page = 11.64:1 PASS
+ *     text-primary on panel = 10.11:1 PASS
+ *     text-primary on raised = 8.75:1 PASS
+ *     text-primary on inset = 12.96:1 PASS
+ *     text-secondary on page = 7.38:1 PASS
+ *     text-secondary on panel = 6.41:1 PASS
+ *     text-secondary on raised = 5.54:1 PASS
+ *     text-muted on page = 6.31:1 PASS
+ *     text-muted on panel = 5.48:1 PASS
+ *     text-muted on raised = 4.74:1 PASS
+ *     text-muted on inset = 7.02:1 PASS
+ *   [EMERALD]
+ *     gold-200 on emerald-fill worst stop = 5.16:1 PASS
+ *     gold-200 on emerald-700 = 6.34:1 PASS
+ *     gold-100 on emerald-fill worst stop = 5.16:1 PASS
+ *     text-on-emerald on emerald-fill worst stop = 5.82:1 PASS
+ *   [TABS]
+ *     tab text on track inset = 8.21:1 PASS
+ *     tab hover text on hover plate = 10.29:1 PASS
+ *     tab active text on emerald plate = 5.82:1 PASS
+ *     tab disabled text @45% (informational) = 2.84:1 FAIL
+ *   [CHIPS]
+ *     chip neutral text on chip bg = 8.21:1 PASS
+ *     chip gold text on gold grad worst stop = 4.99:1 PASS
+ *     chip success text on chip bg = 8.35:1 PASS
+ *     chip warning text on chip bg = 7.76:1 PASS
+ *     chip danger text on chip bg = 6.53:1 PASS
+ *     chip danger text on chip bg (panel) = 5.10:1 PASS
+ *     chip info text on chip bg = 7.58:1 PASS
+ *     chip gold hover text vs worst stop @brightness(1.06) = 5.57:1 PASS
+ *     chip gold pressed text vs worst stop @brightness(0.96) = 4.65:1 PASS
+ *   [INPUTS]
+ *     placeholder on inset = 7.02:1 PASS
+ *     input text on inset = 12.96:1 PASS
+ *     error text on page = 5.87:1 PASS
+ *     error text on panel = 5.10:1 PASS
+ *   [MENU]
+ *     menu item default on raised = 5.54:1 PASS
+ *     menu item hover on emerald-soft over raised = 7.17:1 PASS
+ *     menu item selected on gold-soft over raised = 5.01:1 PASS
+ *     menu item disabled text @45% (informational) = 2.38:1 FAIL
+ *   [TOOLTIP]
+ *     tooltip text on tooltip plate = 8.75:1 PASS
+ *   [TABLE]
+ *     table header text gold-300 on raised = 6.11:1 PASS
+ *     zebra row text on tinted row bg = 5.75:1 PASS
+ *     plain row text on panel bg = 6.41:1 PASS
+ *     row hover text on hover tint bg = 8.11:1 PASS
+ *   [BUTTONS]
+ *     primary default text vs worst stop #b08534 = 4.99:1 PASS
+ *     primary hover text vs worst stop #b08534 @brightness(1.1) = 5.96:1 PASS
+ *     primary pressed text vs worst stop #b08534 @brightness(0.95) = 4.53:1 PASS
+ *     secondary default text vs worst stop #0d6a4f = 5.82:1 PASS
+ *     secondary hover text vs worst stop #0d6a4f @brightness(1.15) = 4.69:1 PASS
+ *     secondary pressed text vs worst stop #0d6a4f @brightness(0.95) = 6.23:1 PASS
+ *     danger default text vs worst stop #b43b2a = 5.16:1 PASS
+ *     danger hover text vs worst stop #b43b2a @brightness(1.04) = 4.86:1 PASS
+ *     danger pressed text vs worst stop #b43b2a @brightness(0.95) = 5.58:1 PASS
+ *     ghost default gold-300 on panel = 7.06:1 PASS
+ *     ghost hover gold-100 on gold-soft over panel = 7.17:1 PASS
+ *     icon default gold-300 on raised = 6.11:1 PASS
+ *     icon hover gold-100 on raised-hover = 5.70:1 PASS
+ *     icon emerald glyph gold-200 on emerald plate = 5.16:1 PASS
+ *     link gold-300 on panel = 7.06:1 PASS
+ *   [NON-TEXT]
+ *     secondary gold rim vs emerald fill = 5.16:1 PASS
+ *     secondary gold rim vs panel = 8.98:1 PASS
+ *     ghost gold rim vs panel = 5.49:1 PASS
+ *     input border vs panel = 4.30:1 PASS
+ *     input border vs inset = 5.51:1 PASS
+ *     focus ring gold-500 vs page = 6.32:1 PASS
+ *     focus ring gold-500 vs panel = 5.49:1 PASS
+ *     focus ring gold-500 vs raised = 4.74:1 PASS
+ *     focus ring gold-500 vs inset = 7.03:1 PASS
+ *     chip neutral border vs panel = 3.88:1 PASS
+ *     chip success border vs panel = 3.79:1 PASS
+ *     chip warning border vs panel = 3.57:1 PASS
+ *     chip danger border vs panel = 3.36:1 PASS
+ *     chip info border vs panel = 3.51:1 PASS
+ *     chip gold border vs panel = 3.27:1 PASS
+ *     tab active gold rim vs emerald plate = 5.16:1 PASS
+ *     tooltip gold rim vs raised = 7.76:1 PASS
+ *     scrollbar thumb vs scrollbar track = 4.20:1 PASS
+ *   [SEPARATION]
+ *     emerald plate (light stop) vs panel = 1.74:1 PASS
+ *     emerald plate (dark stop) vs panel = 1.43:1 PASS
+ *     danger rim vs panel = 3.57:1 PASS
+ *     danger fill (light stop) vs panel = 1.96:1 (informational)
+ *     danger fill (dark stop) vs panel = 1.18:1 (informational)
+ *   [VIGNETTE]
+ *     text-primary on vignette center = 10.32:1 PASS
+ *     text-secondary on vignette center = 6.54:1 PASS
+ *     text-muted on vignette center = 5.59:1 PASS
+ *     text-primary on vignette edge = 12.12:1 PASS
+ *     text-secondary on vignette edge = 7.68:1 PASS
+ *     text-muted on vignette edge = 6.57:1 PASS
+ *     vignette L* delta center-to-edge (limit 6) = 5.03 L* PASS
+ *     vignette relative-luminance spread = 44.90% (informational)
+ * SAGE SURFACES: page #3F463F / panel #323932 / raised #3B433A / inset #252B25
+ *   [SURFACES]
+ *     text-primary on page = 8.60:1 PASS
+ *     text-primary on panel = 10.50:1 PASS
+ *     text-primary on raised = 9.05:1 PASS
+ *     text-primary on inset = 12.79:1 PASS
+ *     text-secondary on page = 5.72:1 PASS
+ *     text-secondary on panel = 6.99:1 PASS
+ *     text-secondary on raised = 6.03:1 PASS
+ *     text-muted on page = 5.57:1 PASS
+ *     text-muted on panel = 6.81:1 PASS
+ *     text-muted on raised = 5.87:1 PASS
+ *     text-muted on inset = 8.30:1 PASS
+ *   [EMERALD]
+ *     gold-200 on emerald-fill worst stop = 5.46:1 PASS
+ *     gold-200 on emerald-700 = 6.88:1 PASS
+ *     gold-100 on emerald-fill worst stop = 5.46:1 PASS
+ *     text-on-emerald on emerald-fill worst stop = 5.67:1 PASS
+ *   [TABS]
+ *     tab text on track inset = 8.52:1 PASS
+ *     tab hover text on hover plate = 10.35:1 PASS
+ *     tab active text on emerald plate = 5.67:1 PASS
+ *     tab disabled text @45% (informational) = 2.92:1 FAIL
+ *   [CHIPS]
+ *     chip neutral text on chip bg = 8.52:1 PASS
+ *     chip gold text on gold grad worst stop = 5.27:1 PASS
+ *     chip success text on chip bg = 8.24:1 PASS
+ *     chip warning text on chip bg = 7.66:1 PASS
+ *     chip danger text on chip bg = 7.23:1 PASS
+ *     chip danger text on chip bg (panel) = 5.94:1 PASS
+ *     chip info text on chip bg = 7.48:1 PASS
+ *     chip gold hover text vs worst stop @brightness(1.06) = 5.88:1 PASS
+ *     chip gold pressed text vs worst stop @brightness(0.96) = 4.92:1 PASS
+ *   [INPUTS]
+ *     placeholder on inset = 8.30:1 PASS
+ *     input text on inset = 12.79:1 PASS
+ *     error text on page = 4.86:1 PASS
+ *     error text on panel = 5.94:1 PASS
+ *   [MENU]
+ *     menu item default on raised = 6.03:1 PASS
+ *     menu item hover on emerald-soft over raised = 7.47:1 PASS
+ *     menu item selected on gold-soft over raised = 4.55:1 PASS
+ *     menu item disabled text @45% (informational) = 2.48:1 FAIL
+ *   [TOOLTIP]
+ *     tooltip text on tooltip plate = 9.05:1 PASS
+ *   [TABLE]
+ *     table header text gold-300 on raised = 5.61:1 PASS
+ *     zebra row text on tinted row bg = 6.28:1 PASS
+ *     plain row text on panel bg = 6.99:1 PASS
+ *     row hover text on hover tint bg = 8.50:1 PASS
+ *   [BUTTONS]
+ *     primary default text vs worst stop #a28153 = 5.27:1 PASS
+ *     primary hover text vs worst stop #a28153 @brightness(1.1) = 6.28:1 PASS
+ *     primary pressed text vs worst stop #a28153 @brightness(0.95) = 4.83:1 PASS
+ *     secondary default text vs worst stop #1d6b50 = 5.67:1 PASS
+ *     secondary hover text vs worst stop #1d6b50 @brightness(1.15) = 4.58:1 PASS
+ *     secondary pressed text vs worst stop #1d6b50 @brightness(0.95) = 6.08:1 PASS
+ *     danger default text vs worst stop #b43b2a = 5.16:1 PASS
+ *     danger hover text vs worst stop #b43b2a @brightness(1.04) = 4.86:1 PASS
+ *     danger pressed text vs worst stop #b43b2a @brightness(0.95) = 5.58:1 PASS
+ *     ghost default gold-300 on panel = 6.51:1 PASS
+ *     ghost hover gold-100 on gold-soft over panel = 8.10:1 PASS
+ *     icon default gold-300 on raised = 5.61:1 PASS
+ *     icon hover gold-100 on raised-hover = 7.25:1 PASS
+ *     icon emerald glyph gold-200 on emerald plate = 5.46:1 PASS
+ *     link gold-300 on panel = 6.51:1 PASS
+ *   [NON-TEXT]
+ *     secondary gold rim vs emerald fill = 5.04:1 PASS
+ *     secondary gold rim vs panel = 9.32:1 PASS
+ *     ghost gold rim vs panel = 5.70:1 PASS
+ *     input border vs panel = 3.45:1 PASS
+ *     input border vs inset = 4.20:1 PASS
+ *     focus ring gold-500 vs page = 4.14:1 PASS
+ *     focus ring gold-500 vs panel = 5.06:1 PASS
+ *     focus ring gold-500 vs raised = 4.37:1 PASS
+ *     focus ring gold-500 vs inset = 6.17:1 PASS
+ *     chip neutral border vs panel = 3.14:1 PASS
+ *     chip success border vs panel = 3.53:1 PASS
+ *     chip warning border vs panel = 3.83:1 PASS
+ *     chip danger border vs panel = 3.52:1 PASS
+ *     chip info border vs panel = 3.06:1 PASS
+ *     chip gold border vs panel = 3.28:1 PASS
+ *     tab active gold rim vs emerald plate = 5.04:1 PASS
+ *     tooltip gold rim vs raised = 8.04:1 PASS
+ *     scrollbar thumb vs scrollbar track = 4.00:1 PASS
+ *   [SEPARATION]
+ *     emerald plate (light stop) vs panel = 1.85:1 PASS
+ *     emerald plate (dark stop) vs panel = 1.50:1 PASS
+ *     danger rim vs panel = 3.69:1 PASS
+ *     danger fill (light stop) vs panel = 2.04:1 (informational)
+ *     danger fill (dark stop) vs panel = 1.23:1 (informational)
+ *   [VIGNETTE]
+ *     text-primary on vignette center = 7.01:1 PASS
+ *     text-secondary on vignette center = 4.67:1 PASS
+ *     text-muted on vignette center = 4.54:1 PASS
+ *     text-primary on vignette edge = 9.40:1 PASS
+ *     text-secondary on vignette edge = 6.26:1 PASS
+ *     text-muted on vignette edge = 6.10:1 PASS
+ *     vignette L* delta center-to-edge (limit 6) = 8.12 L* FAIL
+ *     vignette relative-luminance spread = 58.20% (informational)
+ */
+
+:root {
+  /* Emerald */
+  --hb3d-emerald-300: #6fdcb0;
+  --hb3d-emerald-500: #1fa97a;
+  --hb3d-emerald-700: #0c5b45;
+
+  /* Teal */
+  --hb3d-teal-300: #6fd3d0;
+  --hb3d-teal-500: #12766e;
+  --hb3d-teal-700: #083b3c;
+
+  /* Graphite surfaces (default) */
+  --hb3d-graphite-page: #14181c;
+  --hb3d-graphite-panel: #1b2126;
+  --hb3d-graphite-raised: #232a31;
+  --hb3d-graphite-inset: #0e1215;
+
+  /* Active surface variables (default to graphite) */
+  --hb3d-surface-page: var(--hb3d-graphite-page);
+  --hb3d-surface-panel: var(--hb3d-graphite-panel);
+  --hb3d-surface-raised: var(--hb3d-graphite-raised);
+  --hb3d-surface-inset: var(--hb3d-graphite-inset);
+  --hb3d-surface-raised-hover: #29323a;
+
+  /* Text */
+  --hb3d-text-primary: #edf2f0;
+  --hb3d-text-secondary: #a9b7b2;
+  --hb3d-text-muted: #8fa09a;
+  --hb3d-text-on-gold: #14201b;
+  --hb3d-text-on-emerald: #edf2f0;
+
+  /* Gold */
+  --hb3d-gold-100: #f6e3a8;
+  --hb3d-gold-300: #e8c877;
+  --hb3d-gold-500: #d4af57;
+  --hb3d-gold-700: #8a6a22;
+  --hb3d-gold-grad: linear-gradient(180deg, #f6e3a8 0%, #e8c877 34%, #cfa14a 66%, #b08534 100%);
+  --hb3d-gold-rim: linear-gradient(180deg, rgba(246, 227, 168, 0.95) 0%, rgba(212, 175, 87, 0.5) 48%, rgba(138, 106, 34, 0.8) 100%);
+  --hb3d-gold-glow: rgba(212, 175, 87, 0.35);
+  --hb3d-gold-glow-soft: rgba(212, 175, 87, 0.18);
+  --hb3d-gold-sheen: rgba(255, 246, 219, 0.45);
+
+  /* Danger (hue ~7.4 deg — clearer red, still muted) */
+  --hb3d-danger-300: #e79a84;
+  --hb3d-danger-500: #b43b2a;
+  --hb3d-danger-700: #6e2217;
+  --hb3d-danger-rim: rgba(231, 154, 132, 0.6);
+  --hb3d-danger-fill-grad: linear-gradient(180deg, #b43b2a 0%, #7f2418 100%);
+  --hb3d-danger-soft: rgba(180, 59, 42, 0.18);
+
+  /* Status */
+  --hb3d-success-300: #6fd7a8;
+  --hb3d-success-500: #2fa36b;
+  --hb3d-warn-300: #e8b45c;
+  --hb3d-warn-500: #d08a24;
+  --hb3d-warn-soft: rgba(208, 138, 36, 0.16);
+  --hb3d-warn-soft-strong: rgba(208, 138, 36, 0.26);
+  --hb3d-info-300: #7ec4e0;
+  --hb3d-info-500: #3e8fb0;
+
+  /* Surfaces & Tints */
+  --hb3d-emerald-fill-grad: linear-gradient(180deg, #0d6249 0%, #094c3b 100%);
+  --hb3d-emerald-soft: rgba(31, 169, 122, 0.16);
+  --hb3d-emerald-soft-strong: rgba(31, 169, 122, 0.3);
+  --hb3d-teal-soft: rgba(18, 118, 110, 0.2);
+  --hb3d-gold-soft: rgba(212, 175, 87, 0.12);
+  --hb3d-gold-soft-strong: rgba(212, 175, 87, 0.22);
+  --hb3d-hairline: rgba(237, 242, 240, 0.09);
+  --hb3d-hairline-strong: rgba(237, 242, 240, 0.18);
+  --hb3d-border-gold: #d4af57;
+  --hb3d-border-gold-strong: #f6e3a8;
+  --hb3d-border-control: rgba(237, 242, 240, 0.46);
+  --hb3d-chip-gold-border: var(--hb3d-gold-700);
+  --hb3d-scrollbar-thumb: var(--hb3d-gold-700);
+  --hb3d-border-emerald: rgba(111, 220, 176, 0.45);
+  --hb3d-border-success: rgba(111, 215, 168, 0.55);
+  --hb3d-border-warn: rgba(232, 180, 92, 0.55);
+  --hb3d-border-info: rgba(126, 196, 224, 0.55);
+  --hb3d-scrim: rgba(8, 11, 13, 0.72);
+  --hb3d-surface-tint: rgba(255, 255, 255, 0.03);
+  --hb3d-surface-tint-hover: rgba(111, 220, 176, 0.09);
+
+  /* Page backdrop vignette (none by default; forest sets its own) */
+  --hb3d-page-vignette: none;
+
+  /* Shadows */
+  --hb3d-shadow-raised-outer: 0 10px 24px rgba(0, 0, 0, 0.45);
+  --hb3d-shadow-raised: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --hb3d-shadow-raised-gold: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px var(--hb3d-gold-glow), inset 0 1px 0 var(--hb3d-gold-sheen), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --hb3d-shadow-raised-emerald: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(31, 169, 122, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --hb3d-shadow-raised-danger: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(184, 59, 38, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --hb3d-shadow-pressed: 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --hb3d-shadow-inset-track: inset 0 2px 6px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --hb3d-shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--hb3d-border-gold), 0 0 40px var(--hb3d-gold-glow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --hb3d-shadow-modal-danger: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--hb3d-danger-rim), 0 0 40px rgba(184, 59, 38, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --hb3d-shadow-modal-warn: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--hb3d-border-warn), 0 0 40px rgba(208, 138, 36, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --hb3d-shadow-tab-active: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 14px var(--hb3d-gold-glow-soft), inset 0 1px 0 var(--hb3d-gold-100), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --hb3d-shadow-menu: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--hb3d-border-gold), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* Radius & Spacing */
+  --hb3d-radius-sm: 8px;
+  --hb3d-radius-md: 12px;
+  --hb3d-radius-lg: 16px;
+  --hb3d-radius-pill: 999px;
+  --hb3d-space-1: 4px;
+  --hb3d-space-2: 8px;
+  --hb3d-space-3: 12px;
+  --hb3d-space-4: 16px;
+  --hb3d-space-5: 20px;
+  --hb3d-space-6: 24px;
+  --hb3d-space-7: 32px;
+  --hb3d-space-8: 48px;
+
+  /* Focus & Motion */
+  --hb3d-focus-ring: 0 0 0 2px var(--hb3d-gold-500), 0 0 12px var(--hb3d-gold-glow);
+  --hb3d-dur-fast: 120ms;
+  --hb3d-dur-base: 180ms;
+  --hb3d-dur-slow: 220ms;
+  --hb3d-ease: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --hb3d-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Type & Layout */
+  --hb3d-font-sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --hb3d-font-mono: "JetBrains Mono", "Consolas", monospace;
+  --hb3d-modal-width: 760px;
+  --hb3d-modal-width-wide: 1180px;
+  --hb3d-control-height-sm: 30px;
+  --hb3d-control-height-md: 38px;
+  --hb3d-control-height-lg: 46px;
+
+  /* Loader (determinate ring gauge)
+     Geometry is global. Every loader COLOUR is redeclared inside each surface
+     block below: a var() is substituted with the value of the SAME element the
+     declaration sits on, so a surface that overrides --hb3d-gold-100 (sage) or
+     --hb3d-text-secondary (forest) would otherwise keep the :root value here.
+     The ring bed must stay visible on the surface it sits on (>= 1.1:1) and every
+     arc stop must stay separable from the bed (>= 3:1); values picked numerically,
+     see coder\tools\contrast-audit.cjs. */
+  --hb3d-loader-size: 132px;
+  --hb3d-loader-size-sm: 46px;
+  --hb3d-loader-circumference: 326.7256;
+  --hb3d-loader-arc-stroke: url(#hb3dLoaderArcGrad);
+  --hb3d-loader-track: #090b0d;
+  --hb3d-loader-arc-glow: var(--hb3d-gold-glow);
+  --hb3d-loader-stop-1: var(--hb3d-gold-100);
+  --hb3d-loader-stop-2: var(--hb3d-gold-500);
+  --hb3d-loader-stop-3: var(--hb3d-gold-700);
+  --hb3d-loader-head: var(--hb3d-gold-100);
+  --hb3d-loader-core-glow: rgba(31, 169, 122, 0.3);
+  --hb3d-loader-bar-track: rgba(37, 43, 37, 0.9);
+  --hb3d-loader-value: var(--hb3d-text-primary);
+  --hb3d-loader-label: var(--hb3d-text-secondary);
+  --hb3d-loader-error: var(--hb3d-danger-300);
+}
+
+/* Sage surface - locked for the target site (single shipped variant)
+   Calm grey-olive surfaces: hue ~112-120 deg, saturation ~5-8%, lightness ~16-26%.
+   Champagne gold & neutral warm text. */
+:root {
+/* Surfaces */
+  --hb3d-surface-page: #3F463F;
+  --hb3d-surface-panel: #323932;
+  --hb3d-surface-raised: #3B433A;
+  --hb3d-surface-raised-hover: #464F45;
+  --hb3d-surface-inset: #252B25;
+
+  /* Text — neutral warm grays (no green tint), high contrast */
+  --hb3d-text-secondary: #bfc9c3;
+  --hb3d-text-muted: #bac7c2;
+  --hb3d-text-on-gold: #0b110e;
+
+  /* Hairlines, tints, scrim */
+  --hb3d-hairline: rgba(215, 222, 215, 0.12);
+  --hb3d-hairline-strong: rgba(215, 222, 215, 0.22);
+  --hb3d-surface-tint: rgba(215, 222, 215, 0.04);
+  --hb3d-surface-tint-hover: rgba(180, 195, 180, 0.1);
+  --hb3d-scrim: rgba(20, 24, 20, 0.74);
+
+  /* Borders & controls */
+  --hb3d-border-control: rgba(215, 222, 215, 0.5);
+  --hb3d-chip-gold-border: #a28153;
+  --hb3d-scrollbar-thumb: #a28153;
+  --hb3d-border-success: rgba(105, 190, 148, 0.75);
+  --hb3d-border-warn: rgba(212, 189, 148, 0.7);
+  --hb3d-border-info: rgba(120, 175, 200, 0.7);
+  --hb3d-danger-300: #eea690;
+  --hb3d-danger-rim: rgba(231, 154, 132, 0.75);
+
+  /* Emerald — desaturated fill so the plate separates cleanly from sage panels */
+  --hb3d-emerald-fill-grad: linear-gradient(180deg, #1d6b50 0%, #165c45 100%);
+
+  /* Loader — sage keeps the shared champagne ramp; the ring bed is the sage
+     inset (1.49:1 on the sage page, 4.00:1 for the darkest arc stop). */
+  --hb3d-loader-track: #252B25;
+  --hb3d-loader-arc-glow: var(--hb3d-gold-glow);
+  --hb3d-loader-stop-1: var(--hb3d-gold-100);
+  --hb3d-loader-stop-2: var(--hb3d-gold-500);
+  --hb3d-loader-stop-3: var(--hb3d-gold-700);
+  --hb3d-loader-head: var(--hb3d-gold-100);
+  --hb3d-loader-core-glow: rgba(31, 169, 122, 0.3);
+  --hb3d-loader-bar-track: rgba(37, 43, 37, 0.9);
+  --hb3d-loader-value: var(--hb3d-text-primary);
+  --hb3d-loader-label: var(--hb3d-text-secondary);
+  --hb3d-loader-error: var(--hb3d-danger-300);
+
+  /* Champagne Gold (Sage only) */
+  --hb3d-gold-100: #f5ecd8;
+  --hb3d-gold-300: #d4bd94;
+  --hb3d-gold-500: #c9a45c;
+  --hb3d-gold-700: #a28153;
+  --hb3d-gold-grad: linear-gradient(180deg, #f5ecd8 0%, #d4bd94 34%, #c9a45c 66%, #a28153 100%);
+  --hb3d-gold-rim: linear-gradient(180deg, rgba(245, 236, 216, 0.95) 0%, rgba(212, 189, 148, 0.5) 48%, rgba(162, 129, 83, 0.8) 100%);
+  --hb3d-gold-glow: rgba(212, 189, 148, 0.3);
+  --hb3d-gold-glow-soft: rgba(212, 189, 148, 0.15);
+  --hb3d-gold-sheen: rgba(255, 250, 235, 0.4);
+
+  /* Page backdrop — soft diagonal light falloff (reference lighting) */
+  --hb3d-page-vignette: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.08) 100%);
+
+  /* Shadows — olive-grey base */
+  --hb3d-shadow-raised-outer: 0 10px 24px rgba(15, 20, 16, 0.62);
+  --hb3d-shadow-raised: 0 10px 24px rgba(15, 20, 16, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --hb3d-shadow-raised-gold: 0 12px 28px rgba(15, 20, 16, 0.66), 0 0 18px var(--hb3d-gold-glow), inset 0 1px 0 var(--hb3d-gold-sheen), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --hb3d-shadow-raised-emerald: 0 12px 28px rgba(15, 20, 16, 0.66), 0 0 18px rgba(31, 169, 122, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --hb3d-shadow-raised-danger: 0 12px 28px rgba(15, 20, 16, 0.66), 0 0 18px rgba(184, 59, 38, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --hb3d-shadow-pressed: 0 2px 6px rgba(15, 20, 16, 0.55), inset 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --hb3d-shadow-inset-track: inset 0 2px 6px rgba(10, 14, 11, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --hb3d-shadow-modal: 0 30px 80px rgba(12, 16, 13, 0.72), 0 0 0 1px var(--hb3d-border-gold), 0 0 40px var(--hb3d-gold-glow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --hb3d-shadow-modal-danger: 0 30px 80px rgba(12, 16, 13, 0.72), 0 0 0 1px var(--hb3d-danger-rim), 0 0 40px rgba(184, 59, 38, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --hb3d-shadow-tab-active: 0 6px 16px rgba(15, 20, 16, 0.55), 0 0 14px var(--hb3d-gold-glow-soft), inset 0 1px 0 var(--hb3d-gold-100), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --hb3d-shadow-menu: 0 18px 44px rgba(12, 16, 13, 0.66), 0 0 0 1px var(--hb3d-border-gold), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}

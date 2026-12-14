@@ -1,0 +1,1325 @@
+/* GENERATED - DO NOT EDIT, source: styles/green-gold-brand-3d v1.3.0 */
+/*
+ * green-gold-brand-3d — components (Phase A.2 Polish)
+ * Author: opencode/minimax-m3.1-flash | Project Coder | 2026-10-30
+ * Requires tokens.css. All values from --hb3d-* tokens. No url() assets.
+ */
+
+@keyframes hb3d-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================================================================
+ * ROOT CONTAINER & SCROLLBARS
+ * ============================================================== */
+.hb3d-root {
+  color-scheme: dark;
+  background-color: var(--hb3d-surface-page);
+  background-image: var(--hb3d-page-vignette);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  color: var(--hb3d-text-primary);
+  font-family: var(--hb3d-font-sans);
+  scrollbar-color: var(--hb3d-scrollbar-thumb) var(--hb3d-surface-inset);
+}
+
+.hb3d-root ::-webkit-scrollbar {
+  inline-size: 6px;
+  block-size: 6px;
+}
+
+.hb3d-root ::-webkit-scrollbar-track {
+  background-color: var(--hb3d-surface-inset);
+  border-radius: var(--hb3d-radius-pill);
+}
+
+.hb3d-root ::-webkit-scrollbar-thumb {
+  background-color: var(--hb3d-scrollbar-thumb);
+  border-radius: var(--hb3d-radius-pill);
+  transition: background-color var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-root ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--hb3d-gold-500);
+}
+
+/* ================================================================
+ * UA RESETS
+ * :where() keeps specificity at 0 so component classes stay in charge
+ * ============================================================== */
+.hb3d-root :where(button, input, select, textarea, summary) {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--hb3d-radius-sm);
+  background-color: transparent;
+  background-image: none;
+  color: var(--hb3d-text-primary);
+  font-family: var(--hb3d-font-sans);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-decoration: none;
+}
+
+/* Buttons keep their own centring: the shared reset above inherits
+   `text-align` from the parent, which left-aligned the glyph of
+   fixed-size icon buttons (e.g. a modal close cross). Native buttons
+   centre their content, so this restores the platform behaviour.
+   Text controls (input / select / textarea / summary) keep inheriting. */
+.hb3d-root :where(button, [role="button"]) {
+  cursor: pointer;
+  text-align: center;
+}
+
+.hb3d-root :where(input[type="checkbox"], input[type="radio"]) {
+  -webkit-appearance: auto;
+  appearance: auto;
+}
+
+/* ================================================================
+ * BUTTONS
+ * ============================================================== */
+.hb3d-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hb3d-space-2);
+  box-sizing: border-box;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--hb3d-space-4);
+  block-size: var(--hb3d-control-height-md);
+  font-family: var(--hb3d-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: var(--hb3d-radius-sm);
+  transition: background-color var(--hb3d-dur-base) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-base) var(--hb3d-ease),
+    border-color var(--hb3d-dur-base) var(--hb3d-ease),
+    color var(--hb3d-dur-base) var(--hb3d-ease),
+    transform var(--hb3d-dur-fast) var(--hb3d-ease),
+    filter var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-btn:focus {
+  outline: none;
+}
+
+:is(.hb3d-btn:focus-visible, .hb3d-btn.is-focus) {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring), var(--hb3d-shadow-raised-outer);
+}
+
+/* sizes */
+.hb3d-btn--sm {
+  block-size: var(--hb3d-control-height-sm);
+  padding-inline: var(--hb3d-space-3);
+  font-size: 12px;
+}
+
+.hb3d-btn--md {
+  block-size: var(--hb3d-control-height-md);
+  padding-inline: var(--hb3d-space-4);
+}
+
+.hb3d-btn--lg {
+  block-size: var(--hb3d-control-height-lg);
+  padding-inline: var(--hb3d-space-6);
+  font-size: 16px;
+  border-radius: var(--hb3d-radius-md);
+}
+
+/* variant: primary — gold metallic fill, dark text */
+.hb3d-btn--primary {
+  color: var(--hb3d-text-on-gold);
+  background-image: var(--hb3d-gold-grad);
+  border-color: var(--hb3d-gold-700);
+  box-shadow: var(--hb3d-shadow-raised);
+  text-shadow: 0 1px 0 var(--hb3d-gold-sheen);
+}
+
+:is(.hb3d-btn--primary:hover, .hb3d-btn--primary.is-hover) {
+  transform: translateY(-1px);
+  border-color: var(--hb3d-border-gold-strong);
+  box-shadow: var(--hb3d-shadow-raised-gold);
+  filter: brightness(1.1);
+}
+
+/* variant: secondary — emerald fill, gold hairline rim, light text */
+.hb3d-btn--secondary {
+  color: var(--hb3d-text-on-emerald);
+  background-image: var(--hb3d-emerald-fill-grad);
+  border-color: var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised);
+}
+
+:is(.hb3d-btn--secondary:hover, .hb3d-btn--secondary.is-hover) {
+  transform: translateY(-1px);
+  border-color: var(--hb3d-border-gold-strong);
+  box-shadow: var(--hb3d-shadow-raised-emerald);
+  filter: brightness(1.15);
+}
+
+/* variant: ghost — transparent, gold hairline, subtle fill on hover */
+.hb3d-btn--ghost {
+  color: var(--hb3d-gold-300);
+  background-color: transparent;
+  border-color: var(--hb3d-border-gold);
+  box-shadow: none;
+}
+
+:is(.hb3d-btn--ghost:hover, .hb3d-btn--ghost.is-hover) {
+  transform: translateY(-1px);
+  color: var(--hb3d-gold-100);
+  background-color: var(--hb3d-gold-soft-strong);
+  border-color: var(--hb3d-border-gold-strong);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+
+/* variant: danger — clear muted red with soft rim */
+.hb3d-btn--danger {
+  color: var(--hb3d-text-primary);
+  background-image: var(--hb3d-danger-fill-grad);
+  border-color: var(--hb3d-danger-rim);
+  box-shadow: var(--hb3d-shadow-raised);
+}
+
+:is(.hb3d-btn--danger:hover, .hb3d-btn--danger.is-hover) {
+  transform: translateY(-1px);
+  border-color: var(--hb3d-danger-300);
+  box-shadow: var(--hb3d-shadow-raised-danger);
+  filter: brightness(1.04);
+}
+
+/* variant: icon — plate + rim + gold glyph */
+.hb3d-btn--icon {
+  inline-size: var(--hb3d-control-height-md);
+  block-size: var(--hb3d-control-height-md);
+  padding-inline: 0;
+  color: var(--hb3d-gold-300);
+  background-color: var(--hb3d-surface-raised);
+  border-color: var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised);
+  font-size: 16px;
+}
+
+:is(.hb3d-btn--icon:hover, .hb3d-btn--icon.is-hover) {
+  transform: translateY(-1px);
+  color: var(--hb3d-gold-100);
+  background-color: var(--hb3d-surface-raised-hover);
+  border-color: var(--hb3d-border-gold-strong);
+  box-shadow: var(--hb3d-shadow-raised-gold);
+}
+
+.hb3d-btn--icon.hb3d-btn--emerald {
+  color: var(--hb3d-text-on-emerald);
+  background-image: var(--hb3d-emerald-fill-grad);
+  border-color: var(--hb3d-border-gold);
+}
+
+.hb3d-btn--icon.hb3d-btn--emerald:hover,
+.hb3d-btn--icon.hb3d-btn--emerald.is-hover {
+  background-color: var(--hb3d-surface-raised-hover);
+  border-color: var(--hb3d-border-gold-strong);
+}
+
+.hb3d-btn--icon.hb3d-btn--sm {
+  inline-size: var(--hb3d-control-height-sm);
+  block-size: var(--hb3d-control-height-sm);
+}
+
+.hb3d-btn--icon.hb3d-btn--lg {
+  inline-size: var(--hb3d-control-height-lg);
+  block-size: var(--hb3d-control-height-lg);
+}
+
+/* variant: link — text only, gold underline on hover */
+.hb3d-btn--link {
+  block-size: auto;
+  padding-inline: 0;
+  color: var(--hb3d-gold-300);
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+:is(.hb3d-btn--link:hover, .hb3d-btn--link.is-hover) {
+  transform: translateY(-1px);
+  color: var(--hb3d-gold-100);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* pressed — must read differently from hover (inset, no lift, darker) */
+:is(.hb3d-btn:active, .hb3d-btn.is-active) {
+  transform: translateY(1px);
+  box-shadow: var(--hb3d-shadow-pressed);
+  filter: brightness(0.95);
+}
+
+:is(.hb3d-btn--ghost:active, .hb3d-btn--ghost.is-active) {
+  color: var(--hb3d-gold-300);
+  background-color: transparent;
+  text-decoration: none;
+}
+
+:is(.hb3d-btn--icon:active, .hb3d-btn--icon.is-active) {
+  background-color: var(--hb3d-surface-raised);
+}
+
+:is(.hb3d-btn--link:active, .hb3d-btn--link.is-active) {
+  color: var(--hb3d-gold-300);
+  text-decoration: none;
+}
+
+/* disabled */
+:is(.hb3d-btn:disabled, .hb3d-btn[aria-disabled="true"]) {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.5;
+  filter: grayscale(0.35);
+  box-shadow: none;
+  transform: none;
+}
+
+/* loading: hide glyph / inner content and center spinner */
+.hb3d-btn.is-loading {
+  cursor: progress;
+  pointer-events: none;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+.hb3d-btn.is-loading > * {
+  visibility: hidden;
+}
+
+.hb3d-btn.is-loading::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-block-start: -0.625em;
+  margin-inline-start: -0.625em;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: 50%;
+  animation: hb3d-spin 700ms linear infinite;
+  visibility: visible;
+  color: var(--hb3d-text-primary);
+}
+
+.hb3d-btn--primary.is-loading::before {
+  color: var(--hb3d-text-on-gold);
+}
+
+.hb3d-btn--secondary.is-loading::before {
+  color: var(--hb3d-text-on-emerald);
+}
+
+.hb3d-btn--icon.is-loading::before {
+  color: var(--hb3d-gold-300);
+}
+
+.hb3d-btn--danger.is-loading::before {
+  color: var(--hb3d-text-primary);
+}
+
+/* ================================================================
+ * ADD BUTTON — the round "+" (one look for every add action)
+ * ============================================================== */
+.hb3d-add-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  inline-size: var(--hb3d-control-height-md);
+  block-size: var(--hb3d-control-height-md);
+  flex: 0 0 auto;
+  border-radius: 50%;
+  font-family: var(--hb3d-font-sans);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  color: var(--hb3d-gold-300);
+  background-color: var(--hb3d-surface-raised);
+  border: 1px solid var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised);
+  cursor: pointer;
+  user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color var(--hb3d-dur-base) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-base) var(--hb3d-ease),
+    border-color var(--hb3d-dur-base) var(--hb3d-ease),
+    color var(--hb3d-dur-base) var(--hb3d-ease),
+    transform var(--hb3d-dur-fast) var(--hb3d-ease),
+    filter var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-add-btn--sm {
+  inline-size: var(--hb3d-control-height-sm);
+  block-size: var(--hb3d-control-height-sm);
+  font-size: 17px;
+}
+
+.hb3d-add-btn--lg {
+  inline-size: var(--hb3d-control-height-lg);
+  block-size: var(--hb3d-control-height-lg);
+  font-size: 24px;
+}
+
+:is(.hb3d-add-btn:hover, .hb3d-add-btn.is-hover) {
+  transform: translateY(-1px);
+  color: var(--hb3d-gold-100);
+  background-color: var(--hb3d-surface-raised-hover);
+  border-color: var(--hb3d-border-gold-strong);
+  box-shadow: var(--hb3d-shadow-raised-gold);
+}
+
+:is(.hb3d-add-btn:focus-visible, .hb3d-add-btn.is-focus) {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring), var(--hb3d-shadow-raised-outer);
+}
+
+.hb3d-add-btn:active {
+  transform: translateY(0);
+  filter: brightness(0.97);
+}
+
+:is(.hb3d-add-btn:disabled, .hb3d-add-btn.is-disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ================================================================
+ * SEGMENTED CONTROL — two or more halves (Active / Inactive)
+ * ============================================================== */
+.hb3d-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: 3px;
+  border: 1px solid var(--hb3d-border-control);
+  border-radius: var(--hb3d-radius-md);
+  background-color: var(--hb3d-surface-inset);
+}
+
+.hb3d-segmented__half {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: var(--hb3d-radius-sm);
+  background-color: transparent;
+  color: var(--hb3d-text-secondary);
+  font-family: var(--hb3d-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color var(--hb3d-dur-base) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-base) var(--hb3d-ease),
+    color var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-segmented__label {
+  display: inline-block;
+}
+
+:is(.hb3d-segmented__half:hover, .hb3d-segmented__half.is-hover) {
+  color: var(--hb3d-text-primary);
+  background-color: var(--hb3d-gold-soft);
+}
+
+.hb3d-segmented__half.is-selected {
+  color: var(--hb3d-text-primary);
+  background-color: var(--hb3d-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--hb3d-border-gold), var(--hb3d-shadow-raised);
+}
+
+:is(.hb3d-segmented__half:focus-visible, .hb3d-segmented__half.is-focus) {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring);
+}
+
+.hb3d-segmented__half:active {
+  filter: brightness(0.97);
+}
+
+:is(.hb3d-segmented__half:disabled, .hb3d-segmented__half.is-disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hb3d-segmented.is-disabled {
+  opacity: 0.55;
+}
+
+/* ================================================================
+ * TABS
+ * ============================================================== */
+.hb3d-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: var(--hb3d-space-1);
+  padding: var(--hb3d-space-1);
+  background-color: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+  border-radius: var(--hb3d-radius-md);
+  box-shadow: var(--hb3d-shadow-inset-track);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hb3d-scrollbar-thumb) transparent;
+}
+
+.hb3d-tabs::-webkit-scrollbar {
+  block-size: 5px;
+  inline-size: 5px;
+}
+
+.hb3d-tabs::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.hb3d-tabs::-webkit-scrollbar-thumb {
+  background-color: var(--hb3d-scrollbar-thumb);
+  border-radius: var(--hb3d-radius-pill);
+  transition: background-color var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-tabs::-webkit-scrollbar-thumb:hover {
+  background-color: var(--hb3d-gold-500);
+}
+
+.hb3d-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 34px;
+  padding-inline: var(--hb3d-space-3);
+  font-family: var(--hb3d-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hb3d-text-secondary);
+  white-space: nowrap;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--hb3d-radius-sm);
+  cursor: pointer;
+  transition: color var(--hb3d-dur-base) var(--hb3d-ease),
+    background-color var(--hb3d-dur-base) var(--hb3d-ease),
+    border-color var(--hb3d-dur-base) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-base) var(--hb3d-ease),
+    transform var(--hb3d-dur-fast) var(--hb3d-ease);
+}
+
+.hb3d-tab:focus {
+  outline: none;
+}
+
+:is(.hb3d-tab:focus-visible, .hb3d-tab.is-focus) {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring);
+}
+
+:is(.hb3d-tab:hover, .hb3d-tab.is-hover) {
+  color: var(--hb3d-text-primary);
+  background-color: var(--hb3d-surface-tint-hover);
+  border-color: var(--hb3d-border-gold);
+  transform: translateY(-1px);
+}
+
+.hb3d-tab.is-active {
+  color: var(--hb3d-text-on-emerald);
+  background-image: var(--hb3d-emerald-fill-grad);
+  border-color: var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-tab-active);
+}
+
+.hb3d-tab:active {
+  transform: translateY(1px);
+}
+
+.hb3d-tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* ================================================================
+ * SELECT + MENU
+ * ============================================================== */
+.hb3d-select {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--hb3d-control-height-md);
+  padding-block: 0;
+  padding-inline: var(--hb3d-space-3) 38px;
+  font-family: var(--hb3d-font-sans);
+  font-size: 14px;
+  color: var(--hb3d-text-primary);
+  background-color: var(--hb3d-surface-inset);
+  background-image: linear-gradient(45deg, transparent 50%, var(--hb3d-gold-300) 50%),
+    linear-gradient(135deg, var(--hb3d-gold-300) 50%, transparent 50%);
+  background-size: 6px 6px, 6px 6px;
+  background-position: right 18px center, right 12px center;
+  background-repeat: no-repeat;
+  border: 1px solid var(--hb3d-border-control);
+  border-radius: var(--hb3d-radius-sm);
+  box-shadow: var(--hb3d-shadow-inset-track);
+  cursor: pointer;
+  transition: border-color var(--hb3d-dur-base) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-select option {
+  color: var(--hb3d-text-primary);
+  background-color: var(--hb3d-surface-panel);
+}
+
+.hb3d-select:focus {
+  outline: none;
+}
+
+:is(.hb3d-select:focus-visible, .hb3d-select.is-focus) {
+  outline: none;
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-focus-ring), var(--hb3d-shadow-inset-track);
+}
+
+:is(.hb3d-select:hover, .hb3d-select.is-hover) {
+  border-color: var(--hb3d-border-gold);
+}
+
+.hb3d-select.is-error {
+  border-color: var(--hb3d-danger-300);
+}
+
+.hb3d-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.hb3d-menu {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 0;
+  z-index: 30;
+  min-inline-size: 220px;
+  padding: var(--hb3d-space-1);
+  background-color: var(--hb3d-surface-raised);
+  border: 1px solid var(--hb3d-border-gold);
+  border-radius: var(--hb3d-radius-md);
+  box-shadow: var(--hb3d-shadow-menu);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity var(--hb3d-dur-fast) var(--hb3d-ease),
+    transform var(--hb3d-dur-fast) var(--hb3d-ease),
+    visibility 0s linear var(--hb3d-dur-fast);
+}
+
+.hb3d-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+.hb3d-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--hb3d-space-2);
+  padding-block: var(--hb3d-space-2);
+  padding-inline: var(--hb3d-space-3);
+  font-family: var(--hb3d-font-sans);
+  font-size: 13px;
+  color: var(--hb3d-text-secondary);
+  border-radius: var(--hb3d-radius-sm);
+  cursor: pointer;
+  transition: color var(--hb3d-dur-base) var(--hb3d-ease),
+    background-color var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+:is(.hb3d-menu__item:hover, .hb3d-menu__item.is-hover) {
+  color: var(--hb3d-text-primary);
+  background-color: var(--hb3d-emerald-soft-strong);
+}
+
+.hb3d-menu__item.is-selected {
+  color: var(--hb3d-gold-300);
+  background-color: var(--hb3d-gold-soft);
+}
+
+.hb3d-menu__item.is-selected::after {
+  content: "\2713";
+  margin-inline-start: auto;
+  color: var(--hb3d-gold-300);
+}
+
+:is(.hb3d-menu__item:disabled, .hb3d-menu__item.is-disabled) {
+  cursor: not-allowed;
+  opacity: 0.45;
+  background-color: transparent;
+}
+
+/* ================================================================
+ * FORM CONTROLS
+ * ============================================================== */
+.hb3d-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb3d-space-1);
+}
+
+.hb3d-field__label {
+  font-family: var(--hb3d-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hb3d-text-secondary);
+}
+
+.hb3d-field__hint {
+  font-family: var(--hb3d-font-sans);
+  font-size: 12px;
+  color: var(--hb3d-text-muted);
+}
+
+.hb3d-field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--hb3d-space-1);
+  font-family: var(--hb3d-font-sans);
+  font-size: 12px;
+  color: var(--hb3d-danger-300);
+}
+
+.hb3d-input,
+.hb3d-textarea {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 9px var(--hb3d-space-3);
+  font-family: var(--hb3d-font-sans);
+  font-size: 14px;
+  color: var(--hb3d-text-primary);
+  background-color: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-border-control);
+  border-radius: var(--hb3d-radius-sm);
+  box-shadow: var(--hb3d-shadow-inset-track);
+  transition: border-color var(--hb3d-dur-base) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-textarea {
+  min-block-size: 96px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.hb3d-input::placeholder,
+.hb3d-textarea::placeholder {
+  color: var(--hb3d-text-muted);
+}
+
+.hb3d-input:focus,
+.hb3d-textarea:focus {
+  outline: none;
+}
+
+:is(.hb3d-input:focus-visible, .hb3d-input.is-focus),
+:is(.hb3d-textarea:focus-visible, .hb3d-textarea.is-focus) {
+  outline: none;
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-focus-ring), var(--hb3d-shadow-inset-track);
+}
+
+:is(.hb3d-input:hover, .hb3d-input.is-hover),
+:is(.hb3d-textarea:hover, .hb3d-textarea.is-hover) {
+  border-color: var(--hb3d-border-gold);
+}
+
+.hb3d-input.is-error,
+.hb3d-textarea.is-error {
+  border-color: var(--hb3d-danger-300);
+}
+
+.hb3d-input:disabled,
+.hb3d-textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* checkbox / radio / switch */
+.hb3d-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hb3d-space-2);
+  font-family: var(--hb3d-font-sans);
+  font-size: 13px;
+  color: var(--hb3d-text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.hb3d-check__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hb3d-check__box {
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: 18px;
+  block-size: 18px;
+  background-color: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-border-control);
+  border-radius: var(--hb3d-radius-sm);
+  box-shadow: var(--hb3d-shadow-inset-track);
+  transition: border-color var(--hb3d-dur-base) var(--hb3d-ease),
+    background-color var(--hb3d-dur-base) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-check__box::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 5px;
+  inline-size: 6px;
+  block-size: 10px;
+  border-inline-end: 2px solid var(--hb3d-text-on-gold);
+  border-block-end: 2px solid var(--hb3d-text-on-gold);
+  transform: rotate(45deg) scale(0);
+  transition: transform var(--hb3d-dur-fast) var(--hb3d-ease);
+}
+
+.hb3d-check__input:checked + .hb3d-check__box {
+  background-image: var(--hb3d-emerald-fill-grad);
+  border-color: var(--hb3d-border-gold);
+}
+
+.hb3d-check__input:checked + .hb3d-check__box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.hb3d-check__input:focus-visible + .hb3d-check__box {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring), var(--hb3d-shadow-inset-track);
+}
+
+:is(.hb3d-check.is-focus) .hb3d-check__box {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring), var(--hb3d-shadow-inset-track);
+}
+
+:is(.hb3d-check.is-focus) .hb3d-switch__track {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring), var(--hb3d-shadow-inset-track);
+}
+
+:is(.hb3d-check:hover .hb3d-check__box, .hb3d-check.is-hover .hb3d-check__box) {
+  border-color: var(--hb3d-border-gold);
+}
+
+:is(.hb3d-check:hover .hb3d-switch__track, .hb3d-check.is-hover .hb3d-switch__track) {
+  border-color: var(--hb3d-border-gold);
+}
+
+.hb3d-check.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* radio */
+.hb3d-radio__dot {
+  border-radius: 50%;
+}
+
+.hb3d-radio__dot::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-start: 4px;
+  inline-size: 8px;
+  block-size: 8px;
+  border: 0;
+  background-color: var(--hb3d-gold-500);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform var(--hb3d-dur-fast) var(--hb3d-ease);
+}
+
+.hb3d-check__input:checked + .hb3d-radio__dot::after {
+  transform: scale(1);
+}
+
+/* switch */
+.hb3d-switch__track {
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: 42px;
+  block-size: 24px;
+  background-color: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-border-control);
+  border-radius: var(--hb3d-radius-pill);
+  box-shadow: var(--hb3d-shadow-inset-track);
+  transition: background-color var(--hb3d-dur-base) var(--hb3d-ease),
+    border-color var(--hb3d-dur-base) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-switch__track::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 18px;
+  block-size: 18px;
+  background-image: var(--hb3d-gold-grad);
+  border-radius: 50%;
+  box-shadow: var(--hb3d-shadow-raised-outer);
+  transition: transform var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-check__input:checked + .hb3d-switch__track {
+  background-image: var(--hb3d-emerald-fill-grad);
+  border-color: var(--hb3d-border-gold);
+}
+
+.hb3d-check__input:checked + .hb3d-switch__track::after {
+  transform: translateX(18px);
+}
+
+[dir="rtl"] .hb3d-check__input:checked + .hb3d-switch__track::after {
+  transform: translateX(-18px);
+}
+
+/* ================================================================
+ * MODAL
+ * ============================================================== */
+.hb3d-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--hb3d-space-5);
+  background-color: var(--hb3d-scrim);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hb3d-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  inline-size: min(var(--hb3d-modal-width), 100%);
+  max-block-size: min(88vh, 900px);
+  background-color: var(--hb3d-surface-panel);
+  border: 1px solid var(--hb3d-border-gold);
+  border-radius: var(--hb3d-radius-lg);
+  box-shadow: var(--hb3d-shadow-modal);
+  overflow: hidden;
+}
+
+.hb3d-modal--wide .hb3d-modal__dialog {
+  inline-size: min(var(--hb3d-modal-width-wide), 100%);
+}
+
+.hb3d-modal--danger .hb3d-modal__dialog {
+  border-color: var(--hb3d-danger-rim);
+  box-shadow: var(--hb3d-shadow-modal-danger);
+}
+
+.hb3d-modal--warning .hb3d-modal__dialog {
+  border-color: var(--hb3d-border-warn);
+  box-shadow: var(--hb3d-shadow-modal-warn);
+}
+
+.hb3d-modal__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  color: var(--hb3d-warn-300);
+  background-color: var(--hb3d-warn-soft);
+  border: 1px solid var(--hb3d-border-warn);
+}
+
+.hb3d-modal__icon svg {
+  inline-size: 18px;
+  block-size: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hb3d-modal--danger .hb3d-modal__icon {
+  color: var(--hb3d-danger-300);
+  background-color: var(--hb3d-danger-soft);
+  border-color: var(--hb3d-danger-rim);
+}
+
+.hb3d-modal__header {
+  display: flex;
+  align-items: center;
+  gap: var(--hb3d-space-3);
+  padding: var(--hb3d-space-4) var(--hb3d-space-5);
+  border-block-end: 1px solid var(--hb3d-hairline);
+}
+
+.hb3d-modal__title {
+  margin: 0;
+  font-family: var(--hb3d-font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--hb3d-text-primary);
+}
+
+.hb3d-modal__body {
+  padding: var(--hb3d-space-5);
+  font-family: var(--hb3d-font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--hb3d-text-secondary);
+  overflow-y: auto;
+}
+
+.hb3d-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--hb3d-space-2);
+  padding: var(--hb3d-space-4) var(--hb3d-space-5);
+  background-color: var(--hb3d-surface-raised);
+  border-block-start: 1px solid var(--hb3d-hairline);
+}
+
+.hb3d-modal__close {
+  margin-inline-start: auto;
+}
+
+.hb3d-modal--inline {
+  position: relative;
+  inset: auto;
+  display: block;
+  padding: 0;
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.hb3d-modal--inline .hb3d-modal__dialog {
+  inline-size: 100%;
+  max-block-size: none;
+}
+
+/* ================================================================
+ * CHIPS / BADGES
+ * ============================================================== */
+.hb3d-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hb3d-space-1);
+  block-size: 22px;
+  padding-inline: 10px;
+  font-family: var(--hb3d-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--hb3d-text-secondary);
+  background-color: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-border-control);
+  border-radius: var(--hb3d-radius-pill);
+  transition: background-color var(--hb3d-dur-base) var(--hb3d-ease),
+    border-color var(--hb3d-dur-base) var(--hb3d-ease),
+    color var(--hb3d-dur-base) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-base) var(--hb3d-ease),
+    transform var(--hb3d-dur-fast) var(--hb3d-ease),
+    filter var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-chip--gold {
+  color: var(--hb3d-text-on-gold);
+  background-image: var(--hb3d-gold-grad);
+  border-color: var(--hb3d-chip-gold-border);
+}
+
+.hb3d-chip--success {
+  color: var(--hb3d-success-300);
+  border-color: var(--hb3d-border-success);
+}
+
+.hb3d-chip--warn {
+  color: var(--hb3d-warn-300);
+  border-color: var(--hb3d-border-warn);
+}
+
+.hb3d-chip--danger {
+  color: var(--hb3d-danger-300);
+  border-color: var(--hb3d-danger-rim);
+}
+
+.hb3d-chip--info {
+  color: var(--hb3d-info-300);
+  border-color: var(--hb3d-border-info);
+}
+
+/* chips as buttons */
+button.hb3d-chip {
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button.hb3d-chip:hover,
+button.hb3d-chip.is-hover {
+  transform: translateY(-1px);
+  background-color: var(--hb3d-surface-raised);
+  border-color: currentColor;
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+
+button.hb3d-chip--gold:hover,
+button.hb3d-chip--gold.is-hover {
+  filter: brightness(1.06);
+  border-color: var(--hb3d-gold-100);
+}
+
+button.hb3d-chip:active,
+button.hb3d-chip.is-active {
+  transform: translateY(1px);
+  box-shadow: var(--hb3d-shadow-pressed);
+  filter: brightness(0.96);
+}
+
+button.hb3d-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring);
+}
+
+/* ================================================================
+ * TABLE
+ * ============================================================== */
+.hb3d-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  font-family: var(--hb3d-font-sans);
+  font-size: 14px;
+  color: var(--hb3d-text-secondary);
+  background-color: var(--hb3d-surface-panel);
+  border: 1px solid var(--hb3d-hairline);
+  border-radius: var(--hb3d-radius-md);
+}
+
+.hb3d-table thead th {
+  padding: 10px var(--hb3d-space-4);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: start;
+  white-space: nowrap;
+  color: var(--hb3d-gold-300);
+  background-color: var(--hb3d-surface-raised);
+  border-block-end: 1px solid var(--hb3d-hairline-strong);
+}
+
+.hb3d-table tbody td {
+  padding: 10px var(--hb3d-space-4);
+  border-block-end: 1px solid var(--hb3d-hairline);
+}
+
+.hb3d-table tbody tr:last-child td {
+  border-block-end: none;
+}
+
+:is(.hb3d-table tbody tr:hover, .hb3d-table tbody tr.is-hover) td {
+  color: var(--hb3d-text-primary);
+  background-color: var(--hb3d-surface-tint-hover);
+}
+
+.hb3d-table--zebra tbody tr:nth-child(even) td {
+  background-color: var(--hb3d-surface-tint);
+}
+
+.hb3d-table--sticky thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+/* ================================================================
+ * CARD
+ * ============================================================== */
+.hb3d-card {
+  position: relative;
+  padding: var(--hb3d-space-5);
+  background-color: var(--hb3d-surface-panel);
+  border: 1px solid var(--hb3d-hairline);
+  border-radius: var(--hb3d-radius-lg);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+
+.hb3d-card--gold-top {
+  overflow: hidden;
+}
+
+.hb3d-card--gold-top::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2px;
+  background-image: var(--hb3d-gold-grad);
+}
+
+.hb3d-card__title {
+  margin: 0 0 var(--hb3d-space-2);
+  font-family: var(--hb3d-font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--hb3d-text-primary);
+}
+
+.hb3d-card__text {
+  margin: 0;
+  font-family: var(--hb3d-font-sans);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--hb3d-text-secondary);
+}
+
+/* ================================================================
+ * TOOLTIP
+ * ============================================================== */
+.hb3d-tooltip-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.hb3d-tooltip {
+  position: absolute;
+  inset-block-end: calc(100% + 8px);
+  inset-inline-start: 50%;
+  z-index: 40;
+  padding: 6px 10px;
+  font-family: var(--hb3d-font-sans);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--hb3d-text-primary);
+  background-color: var(--hb3d-surface-raised);
+  border: 1px solid var(--hb3d-border-gold);
+  border-radius: var(--hb3d-radius-sm);
+  box-shadow: var(--hb3d-shadow-modal);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity var(--hb3d-dur-fast) var(--hb3d-ease),
+    transform var(--hb3d-dur-fast) var(--hb3d-ease),
+    visibility 0s linear var(--hb3d-dur-fast);
+}
+
+:is(.hb3d-tooltip-anchor:hover .hb3d-tooltip,
+    .hb3d-tooltip-anchor.is-hover .hb3d-tooltip,
+    .hb3d-tooltip-anchor:focus-visible .hb3d-tooltip,
+    .hb3d-tooltip-anchor:focus-within .hb3d-tooltip) {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+
+/* The portal variant: a scroll container clips an absolutely positioned
+   bubble, so the app may move the bubble to the body and place it with
+   left/top. The bubble keeps the component look, only the placement changes. */
+.hb3d-tooltip--portal {
+  position: fixed;
+  inset: auto;
+  transform: none;
+  max-width: min(280px, calc(100vw - 24px));
+  white-space: normal;
+  text-align: start;
+  pointer-events: none;
+}
+
+.hb3d-tooltip--portal.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* ================================================================
+ * REDUCED MOTION
+ * ============================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hb3d-btn,
+  .hb3d-btn::before,
+  .hb3d-tab,
+  .hb3d-select,
+  .hb3d-input,
+  .hb3d-textarea,
+  .hb3d-check__box,
+  .hb3d-radio__dot,
+  .hb3d-switch__track,
+  .hb3d-menu,
+  .hb3d-menu__item,
+  .hb3d-tooltip,
+  .hb3d-chip,
+  .hb3d-add-btn,
+  .hb3d-segmented__half {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

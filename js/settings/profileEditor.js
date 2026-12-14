@@ -44,7 +44,7 @@ function setPhotoPreviewSource(src) {
   const img = byId('profileEditorPhotoPreview');
   if (!img) return;
   setPhotoLoading(true);
-  img.src = src || 'https://placehold.co/120x120/0b1328/6dd5ed?text=H';
+  img.src = src || '/assets/logo-128.webp';
 }
 
 async function resolveHayatiIdentity() {

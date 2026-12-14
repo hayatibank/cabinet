@@ -1,0 +1,218 @@
+/* GENERATED - DO NOT EDIT, source: styles/green-gold-brand-3d v1.3.0 */
+/*
+ * green-gold-brand-3d — Shared header (hb3d-header.css) v1.3.0
+ * Copied from sales.hayatibank.ru css/hb3d-sales-map.css section "3. TOPBAR / HEADER"
+ * (sales itself is NOT switched to this file yet - see spec home-hb3d-migration).
+ * Styles the sales-style header class names (.topbar, .brand-frame, .identity-chip, ...).
+ * Sites with legacy markup re-skin via their own *-map.css using --hb3d-* tokens.
+ */
+/* ---------------------------------------------------------------
+   3. TOPBAR / HEADER
+   --------------------------------------------------------------- */
+.topbar {
+  border-bottom-color: var(--hb3d-hairline-strong);
+  background: color-mix(in srgb, var(--hb3d-surface-inset) 88%, transparent);
+}
+
+.home-button {
+  color: var(--hb3d-text-primary);
+  background: linear-gradient(135deg, var(--hb3d-emerald-soft), var(--hb3d-gold-glow-soft));
+  border-color: var(--hb3d-hairline-strong);
+  box-shadow: var(--hb3d-shadow-raised), 0 0 16px var(--hb3d-gold-glow-soft);
+}
+
+.home-button:hover {
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-shadow-raised-gold);
+}
+
+.lang-switch {
+  border-color: var(--hb3d-hairline-strong);
+  background: color-mix(in srgb, var(--hb3d-surface-inset) 72%, transparent);
+}
+
+.lang-btn + .lang-btn {
+  border-left-color: var(--hb3d-hairline);
+}
+
+.lang-btn.active {
+  color: var(--hb3d-text-on-gold);
+  background: var(--hb3d-gold-grad);
+  text-shadow: none;
+}
+
+.lang-mobile-select,
+.pref-switch select,
+.project-jump-native {
+  border-color: var(--hb3d-hairline-strong);
+  background: color-mix(in srgb, var(--hb3d-surface-inset) 78%, transparent);
+  color: var(--hb3d-text-primary);
+}
+
+.lang-mobile-select:focus,
+.pref-switch select:focus,
+.project-jump-native:focus {
+  border-color: var(--hb3d-gold-500);
+  box-shadow: 0 0 0 2px var(--hb3d-gold-glow-soft);
+}
+
+/* native fallback list (touch / narrow): keep the dropdown readable */
+.project-jump-native option,
+.lang-mobile-select option {
+  background: var(--hb3d-surface-inset);
+  color: var(--hb3d-text-primary);
+}
+
+/* inactive products stay selectable but visibly dimmed in the list */
+.project-jump-native option.is-inactive {
+  color: var(--hb3d-text-muted);
+}
+
+/* identity chips */
+.identity-chip {
+  border-color: var(--hb3d-hairline-strong);
+}
+
+.identity-chip-service {
+  color: var(--hb3d-gold-100);
+  border-color: color-mix(in srgb, var(--hb3d-gold-500) 55%, transparent);
+  background: linear-gradient(135deg, var(--hb3d-gold-glow-soft), var(--hb3d-surface-tint));
+  box-shadow: 0 0 12px var(--hb3d-gold-glow-soft);
+}
+
+.identity-chip-user {
+  color: var(--hb3d-text-primary);
+}
+
+.identity-chip-user.is-auth-live {
+  border-color: var(--hb3d-border-success);
+  background: linear-gradient(135deg, var(--hb3d-emerald-soft), var(--hb3d-surface-tint));
+  box-shadow: 0 0 12px var(--hb3d-emerald-soft-strong);
+}
+
+.identity-chip-user.is-auth-guest {
+  border-color: var(--hb3d-hairline-strong);
+  background: linear-gradient(135deg, var(--hb3d-surface-tint), var(--hb3d-surface-tint));
+  color: var(--hb3d-text-secondary);
+}
+
+/* data badge */
+.data-badge {
+  border-color: var(--hb3d-hairline-strong);
+}
+
+.data-badge.is-loading {
+  background: var(--hb3d-surface-tint);
+  border-color: var(--hb3d-hairline-strong);
+  color: var(--hb3d-text-secondary);
+}
+
+.data-badge.is-live {
+  background: var(--hb3d-emerald-soft);
+  border-color: var(--hb3d-border-success);
+  color: var(--hb3d-success-300);
+  box-shadow: 0 0 12px var(--hb3d-emerald-soft-strong);
+}
+
+.data-badge.is-fallback {
+  background: color-mix(in srgb, var(--hb3d-warn-500) 15%, transparent);
+  border-color: var(--hb3d-border-warn);
+  color: var(--hb3d-warn-300);
+}
+
+.data-badge.is-error {
+  background: var(--hb3d-danger-soft);
+  border-color: var(--hb3d-danger-rim);
+  color: var(--hb3d-danger-300);
+}
+
+/* the badge spinner is replaced by the shared hb3d arc family (see Step 5) */
+.data-badge.is-loading::before {
+  border-color: transparent;
+  border-top-color: var(--hb3d-gold-300);
+  border-right-color: var(--hb3d-gold-700);
+  box-shadow: 0 0 8px var(--hb3d-gold-glow-soft);
+}
+
+/* auth + cabinet + menu */
+.auth-button {
+  border-color: var(--hb3d-hairline-strong);
+  background: color-mix(in srgb, var(--hb3d-surface-inset) 82%, transparent);
+  color: var(--hb3d-text-primary);
+}
+
+.auth-button:hover {
+  border-color: var(--hb3d-gold-500);
+  box-shadow: 0 0 12px var(--hb3d-gold-glow-soft);
+}
+
+.cabinet-chip {
+  border-color: var(--hb3d-surface-inset);
+  background: linear-gradient(135deg, var(--hb3d-emerald-soft-strong), var(--hb3d-emerald-soft));
+  color: var(--hb3d-text-primary);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hb3d-surface-inset) 80%, transparent), 0 0 14px var(--hb3d-emerald-soft-strong);
+}
+
+.cabinet-chip:hover {
+  border-color: var(--hb3d-emerald-500);
+  box-shadow: 0 0 0 1px var(--hb3d-emerald-soft-strong), 0 0 18px var(--hb3d-emerald-soft-strong);
+}
+
+.menu-toggle-btn {
+  border-color: var(--hb3d-hairline-strong);
+  background: color-mix(in srgb, var(--hb3d-surface-inset) 82%, transparent);
+  color: var(--hb3d-text-primary);
+}
+
+.menu-ecosystem-chip,
+.menu-user-chip {
+  border-color: var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-primary);
+}
+
+.menu-backdrop {
+  background: var(--hb3d-scrim);
+}
+
+/* brand mark — the cyan neon logo becomes a gold/emerald mark */
+.brand {
+  color: var(--hb3d-gold-300);
+}
+
+.brand-frame {
+  background: linear-gradient(color-mix(in srgb, var(--hb3d-surface-inset) 92%, transparent), color-mix(in srgb, var(--hb3d-surface-inset) 92%, transparent)) padding-box,
+    linear-gradient(120deg, var(--hb3d-gold-300), var(--hb3d-emerald-300), var(--hb3d-gold-100)) border-box;
+  box-shadow: 0 0 0 1px var(--hb3d-gold-glow-soft), 0 0 18px var(--hb3d-gold-glow-soft), 0 0 28px var(--hb3d-emerald-soft);
+}
+
+.brand-logo {
+  box-shadow: 0 0 14px var(--hb3d-gold-glow-soft), 0 0 26px var(--hb3d-emerald-soft);
+}
+
+.logo-ring-text {
+  fill: color-mix(in srgb, var(--hb3d-gold-100) 88%, transparent);
+}
+
+/* Arabic logotype: the legacy rule inherited letter-spacing from .brand, which
+   tears the cursive joins apart (each letter renders as an isolated form), plus a
+   perspective()/rotateX() tilt that skews the word. Shaping is restored by
+   neutralising both and re-declaring the Arabic font stack + joining features. */
+.brand-ar {
+  font-family: "Noto Naskh Arabic", "Segoe UI", "Traditional Arabic", "Arabic Typesetting", serif;
+  direction: rtl;
+  letter-spacing: normal;
+  /* the legacy line-height of 1 is kept: Naskh glyphs overflow the line box but
+     are not clipped (overflow is visible), and raising it shifts the whole
+     topbar height by 17px - a layout regression the regression scene catches. */
+  line-height: 1;
+  transform: none;
+  background: linear-gradient(90deg, var(--hb3d-gold-100) 0%, var(--hb3d-gold-300) 30%, var(--hb3d-text-primary) 55%, var(--hb3d-emerald-300) 80%, var(--hb3d-gold-100) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-feature-settings: "calt" 1, "liga" 1, "kern" 1;
+  text-rendering: optimizeLegibility;
+  text-shadow: 0 1px 0 var(--hb3d-surface-inset), 0 2px 0 var(--hb3d-surface-inset), 0 3px 0 color-mix(in srgb, var(--hb3d-surface-inset) 80%, transparent), 0 8px 18px rgba(0, 0, 0, 0.46);
+}
+

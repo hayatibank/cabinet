@@ -1,0 +1,1949 @@
+/* ==========================================================================
+ * hb3d-cabinet-map.css — cabinet.hayatibank.ru legacy skin -> green-gold-brand-3d (SAGE)
+ *
+ * Last @import of css/main.css, so it wins by cascade order. Presentation-only:
+ * ids, classes, data-* and every JS hook stay as they are; only colours, borders,
+ * shadows and typography are re-pointed to --hb3d-* tokens.
+ *
+ * Variable re-pointing (legacy -> hb3d), same table as the homepage/auth maps:
+ *   --primary       -> --hb3d-gold-500        --bg          -> --hb3d-surface-page
+ *   --card-bg       -> --hb3d-surface-panel   --text        -> --hb3d-text-primary
+ *   --text-muted    -> --hb3d-text-secondary  --border      -> --hb3d-hairline-strong
+ *   --neon-blue     -> --hb3d-gold-300        --neon-green  -> --hb3d-emerald-300
+ *   --neon-pink     -> --hb3d-danger-300      --ferrari-red -> --hb3d-gold-500
+ *   --glass-bg      -> sage panel             --btn-blue-*  -> emerald (secondary)
+ *   --btn-ferrari-* -> gold (primary)         --btn-green-* -> emerald (success)
+ * ========================================================================== */
+
+:root {
+  --primary: var(--hb3d-gold-500);
+  --primary-dark: var(--hb3d-gold-700);
+  --secondary: var(--hb3d-text-secondary);
+  --success: var(--hb3d-success-500);
+  --error: var(--hb3d-danger-500);
+  --danger: var(--hb3d-danger-500);
+  --bg: var(--hb3d-surface-page);
+  --card-bg: var(--hb3d-surface-panel);
+  --text: var(--hb3d-text-primary);
+  --text-muted: var(--hb3d-text-secondary);
+  --border: var(--hb3d-hairline-strong);
+
+  --ferrari-red: var(--hb3d-gold-500);
+  --ferrari-red-dark: var(--hb3d-gold-700);
+  --ferrari-yellow: var(--hb3d-gold-300);
+  --neon-blue: var(--hb3d-gold-300);
+  --neon-pink: var(--hb3d-danger-300);
+  --neon-green: var(--hb3d-emerald-300);
+  --metallic-silver: var(--hb3d-text-secondary);
+  --metallic-gold: var(--hb3d-gold-300);
+  --glass-bg: color-mix(in srgb, var(--hb3d-surface-panel) 88%, transparent);
+
+  /* 3D button system -> gold primary / emerald secondary / emerald success */
+  --btn-ferrari-from: var(--hb3d-gold-300);
+  --btn-ferrari-to: var(--hb3d-gold-700);
+  --btn-ferrari-glow: var(--hb3d-gold-glow-soft);
+  --btn-blue-from: var(--hb3d-emerald-500);
+  --btn-blue-to: var(--hb3d-emerald-700);
+  --btn-blue-glow: var(--hb3d-emerald-soft);
+  --btn-green-from: var(--hb3d-emerald-300);
+  --btn-green-to: var(--hb3d-emerald-700);
+  --btn-green-glow: var(--hb3d-emerald-soft);
+  --btn-gray-from: var(--hb3d-surface-raised);
+  --btn-gray-to: var(--hb3d-surface-inset);
+  --btn-gold: var(--hb3d-gold-300);
+  --btn-gold-glow: var(--hb3d-gold-glow-soft);
+
+  --btn-shadow-default: var(--hb3d-shadow-raised);
+  --btn-shadow-hover: var(--hb3d-shadow-raised-gold);
+  --btn-shadow-pressed: var(--hb3d-shadow-pressed);
+  --btn-glow-blue: var(--hb3d-emerald-soft);
+  --btn-glow-red: var(--hb3d-gold-glow-soft);
+  --btn-glow-green: var(--hb3d-emerald-soft);
+  --btn-glow-gold: var(--hb3d-gold-glow-soft);
+
+  /* ink shadows (legibility of the wordmark / brand plate) */
+  --hb3d-shadow-ink: rgba(0, 0, 0, 0.46);
+  --hb3d-shadow-ink-soft: rgba(0, 0, 0, 0.4);
+}
+
+/* ---- page --------------------------------------------------------------- */
+body {
+  background:
+    radial-gradient(120% 60% at 50% 0%, var(--hb3d-gold-glow-soft), transparent 60%),
+    linear-gradient(160deg, var(--hb3d-surface-page) 0%, var(--hb3d-surface-inset) 100%);
+  background-attachment: fixed;
+  color: var(--hb3d-text-primary);
+  font-family: var(--hb3d-font-sans), "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+}
+
+a { color: var(--hb3d-gold-300); }
+a:hover { color: var(--hb3d-gold-100); }
+
+/* ---- header: same recipe as homepage/auth -------------------------------- */
+.topbar {
+  border-bottom: 1px solid var(--hb3d-hairline-strong);
+  background: color-mix(in srgb, var(--hb3d-surface-panel) 88%, transparent);
+}
+.brand-logo {
+  border: 1px solid var(--hb3d-border-gold);
+  box-shadow: 0 0 14px var(--hb3d-gold-glow-soft);
+}
+.logo-ring-text { fill: color-mix(in srgb, var(--hb3d-gold-100) 88%, transparent); }
+
+.brand-frame {
+  background: color-mix(in srgb, var(--hb3d-surface-inset) 78%, transparent);
+  border: 1px solid var(--hb3d-border-gold);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hb3d-gold-100) 18%, transparent), var(--hb3d-shadow-raised);
+}
+.brand-frame::before {
+  background: linear-gradient(110deg, transparent 40%, color-mix(in srgb, var(--hb3d-gold-100) 26%, transparent), transparent 60%);
+}
+.brand { color: var(--hb3d-gold-300); }
+.brand-ar {
+  font-family: "Noto Naskh Arabic", "Segoe UI", "Traditional Arabic", "Arabic Typesetting", serif;
+  transform: none;
+  background: linear-gradient(90deg, var(--hb3d-gold-100) 0%, var(--hb3d-gold-300) 30%, var(--hb3d-text-primary) 55%, var(--hb3d-emerald-300) 80%, var(--hb3d-gold-100) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow:
+    0 1px 0 var(--hb3d-surface-inset),
+    0 2px 0 var(--hb3d-surface-inset),
+    0 3px 0 color-mix(in srgb, var(--hb3d-surface-inset) 80%, transparent),
+    0 8px 18px var(--hb3d-shadow-ink);
+}
+
+.home-button,
+.topbar .home-button {
+  background: var(--hb3d-surface-raised);
+  border: 1px solid var(--hb3d-border-gold);
+  color: var(--hb3d-gold-300);
+  box-shadow: var(--hb3d-shadow-raised);
+}
+.home-button:hover,
+.topbar .home-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--hb3d-border-gold-strong);
+  color: var(--hb3d-gold-100);
+  background: var(--hb3d-surface-raised-hover);
+  box-shadow: var(--hb3d-shadow-raised-gold);
+}
+.home-button:focus-visible { outline: none; box-shadow: var(--hb3d-focus-ring); }
+
+.identity-chip {
+  border: 1px solid var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-secondary);
+  box-shadow: none;
+  text-transform: none;
+}
+.identity-chip-service {
+  color: var(--hb3d-gold-100);
+  border-color: color-mix(in srgb, var(--hb3d-gold-500) 55%, transparent);
+  background: linear-gradient(135deg, var(--hb3d-gold-glow-soft), var(--hb3d-surface-tint));
+  box-shadow: 0 0 12px var(--hb3d-gold-glow-soft);
+}
+.identity-chip-user.is-auth-live {
+  border-color: var(--hb3d-border-success);
+  background: linear-gradient(135deg, var(--hb3d-emerald-soft), var(--hb3d-surface-tint));
+  color: var(--hb3d-text-primary);
+}
+.identity-chip-user.is-auth-guest { color: var(--hb3d-text-secondary); }
+
+.data-badge {
+  border: 1px solid var(--hb3d-border-success);
+  background: var(--hb3d-emerald-soft);
+  color: var(--hb3d-emerald-300);
+  box-shadow: none;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.auth-btn {
+  border: 1px solid var(--hb3d-border-gold);
+  background: var(--hb3d-gold-grad);
+  color: var(--hb3d-text-on-gold);
+  box-shadow: var(--hb3d-shadow-raised);
+  text-transform: none;
+  font-weight: 600;
+}
+.auth-btn:hover {
+  border-color: var(--hb3d-border-gold-strong);
+  box-shadow: var(--hb3d-shadow-raised-gold);
+  filter: brightness(1.08);
+}
+.auth-btn:focus-visible { outline: none; box-shadow: var(--hb3d-focus-ring); }
+
+/* language switcher: package segmented control (compact, main-site recipe).
+   .topbar prefix is required: invest-topbar.css uses .topbar .lang-btn.* and
+   would otherwise out-rank this layer. */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--hb3d-hairline);
+  border-radius: var(--hb3d-radius-sm);
+  background: var(--hb3d-surface-inset);
+  box-shadow: var(--hb3d-shadow-inset-track);
+}
+.topbar .lang-btn,
+.lang-btn {
+  padding-block: var(--hb3d-space-1);
+  padding-inline: var(--hb3d-space-3);
+  border: 0;
+  border-radius: calc(var(--hb3d-radius-sm) - 2px);
+  background: transparent;
+  color: var(--hb3d-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: none;
+  min-height: 0;
+}
+.topbar .lang-btn + .lang-btn,
+.lang-btn + .lang-btn { border-left: 0; }
+.topbar .lang-btn:hover:not(.active),
+.lang-btn:hover:not(.active) {
+  color: var(--hb3d-text-primary);
+  background: var(--hb3d-surface-tint-hover);
+}
+.topbar .lang-btn.active,
+.lang-btn.active {
+  color: var(--hb3d-text-on-gold);
+  background-image: var(--hb3d-gold-grad);
+  box-shadow: var(--hb3d-shadow-raised);
+  text-shadow: none;
+}
+.topbar .lang-btn.active:hover {
+  box-shadow: var(--hb3d-shadow-raised-gold);
+}
+.topbar .lang-btn:focus-visible,
+.lang-btn:focus-visible { outline: none; box-shadow: var(--hb3d-focus-ring); }
+
+.lang-mobile-select,
+.menu-toggle-btn {
+  border: 1px solid var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-inset);
+  color: var(--hb3d-text-primary);
+  border-radius: var(--hb3d-radius-sm);
+}
+.lang-mobile-select:focus,
+.menu-toggle-btn:focus-visible {
+  outline: none;
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-focus-ring);
+}
+.menu-toggle-btn { min-width: 44px; min-height: 44px; }
+
+.pref-switch span { color: var(--hb3d-text-muted); }
+.pref-switch select {
+  border: 1px solid var(--hb3d-border-control);
+  background: var(--hb3d-surface-inset);
+  color: var(--hb3d-text-primary);
+  border-radius: var(--hb3d-radius-sm);
+  box-shadow: var(--hb3d-shadow-inset-track);
+}
+.pref-switch select:focus {
+  outline: none;
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-focus-ring);
+}
+.pref-switch select option {
+  background: var(--hb3d-surface-inset);
+  color: var(--hb3d-text-primary);
+}
+
+/* ---- native <select> affordance ------------------------------------------
+ * The hb3d UA reset strips the platform dropdown arrow (appearance:none) and
+ * the package's own `.hb3d-select` (gold chevron) is not used by the legacy
+ * cabinet markup. Restoring the native affordance keeps every control
+ * readable as a dropdown (parity with the pre-migration UI); the root sets
+ * `color-scheme: dark`, so the platform arrow renders light on the sage
+ * surface. */
+.hb3d-root select:not(.hb3d-select) {
+  -webkit-appearance: auto;
+  appearance: auto;
+}
+
+body.header-rails-active .header-rail-left,
+body.header-rails-active .header-rail-right {
+  border-color: var(--hb3d-hairline);
+  background: color-mix(in srgb, var(--hb3d-surface-inset) 72%, transparent);
+  box-shadow: inset 0 0 0 1px var(--hb3d-hairline);
+}
+
+/* Hayati ID + HYC balance -> gold numerals pill */
+.hayati-id,
+.hayati-id-chip,
+.hyc-balance,
+.hyc-balance-chip,
+.cabinet-hyc-balance {
+  border: 1px solid var(--hb3d-border-gold);
+  background: var(--hb3d-surface-inset);
+  color: var(--hb3d-gold-300);
+  font-family: var(--hb3d-font-mono);
+  box-shadow: var(--hb3d-shadow-inset-track);
+  border-radius: var(--hb3d-radius-pill);
+}
+.hayati-id-tier,
+.profile-editor-tier-badge {
+  border: 1px solid var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-secondary);
+  border-radius: var(--hb3d-radius-pill);
+}
+
+/* ---- drawer (mobile) ----------------------------------------------------- */
+.header-meta {
+  background:
+    radial-gradient(120% 55% at 100% 0%, var(--hb3d-gold-glow-soft), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--hb3d-surface-panel) 97%, transparent), color-mix(in srgb, var(--hb3d-surface-inset) 97%, transparent));
+}
+.menu-backdrop { background: var(--hb3d-scrim); }
+@media (max-width: 900px) {
+  .header-meta { border-left: 1px solid color-mix(in srgb, var(--hb3d-gold-500) 45%, transparent); }
+  .header-meta .home-button,
+  .header-meta .lang-btn,
+  .header-meta .pref-switch select,
+  .header-meta .lang-mobile-select,
+  .header-meta .auth-btn { min-height: 44px !important; }
+  /* the legacy drawer pins the home button to 40x40 with !important */
+  .header-meta .home-button {
+    min-width: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+  /* ...and so does the mobile topbar home button */
+  .brand-wrap .home-button {
+    min-width: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+  /* the legacy mobile drawer paints itself with !important, so the map has to
+     answer with !important as well (navy plate -> sage plate) */
+  .header-meta,
+  body.menu-open .header-meta,
+  .menu-open .header-meta {
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--hb3d-surface-panel) 98%, transparent),
+      color-mix(in srgb, var(--hb3d-surface-inset) 98%, transparent)
+    ) !important;
+    border-left: 1px solid color-mix(in srgb, var(--hb3d-gold-500) 45%, transparent) !important;
+    box-shadow: var(--hb3d-shadow-menu) !important;
+    color: var(--hb3d-text-primary);
+  }
+  .menu-backdrop { background: var(--hb3d-scrim) !important; }
+  body.mobile-topbar-hidden .topbar { border-color: var(--hb3d-hairline) !important; }
+}
+
+/* ---- headline / loading / guest ------------------------------------------ */
+#authScreen .logo h1,
+.logo h1 {
+  background: linear-gradient(90deg, var(--hb3d-gold-100) 0%, var(--hb3d-gold-300) 45%, var(--hb3d-text-primary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 8px 22px var(--hb3d-shadow-ink-soft);
+  animation: none;
+}
+.logo .subtitle,
+#authScreen .logo .subtitle {
+  border: 1px solid var(--hb3d-hairline);
+  background: var(--hb3d-surface-inset);
+  color: var(--hb3d-text-secondary);
+  box-shadow: var(--hb3d-shadow-inset-track);
+  letter-spacing: 0.06em;
+  text-transform: none;
+  font-weight: 500;
+}
+
+/* ---- cards (ONE card contract) ------------------------------------------- */
+.form-card,
+.cabinet-card,
+.card,
+.account-card,
+.step-content,
+.modal-content {
+  background: var(--hb3d-surface-panel);
+  border: 1px solid var(--hb3d-hairline);
+  border-radius: var(--hb3d-radius-lg);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+  color: var(--hb3d-text-primary);
+}
+.form-card::before,
+.cabinet-card::before,
+.account-card::before { display: none; }
+.account-card:hover {
+  border-color: var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised-outer), 0 0 18px var(--hb3d-gold-glow-soft);
+}
+.account-header .account-type { color: var(--hb3d-text-secondary); }
+.account-name { color: var(--hb3d-text-primary); }
+.cabinet-header h2 { color: var(--hb3d-text-primary); }
+.cabinet-ticker { color: var(--hb3d-text-secondary); }
+.user-email { color: var(--hb3d-text-secondary); }
+
+/* inner tiles: outlined, no gradient/glow */
+.setting-item,
+.step-tile,
+.dashboard-tile {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+  border-radius: var(--hb3d-radius-md);
+  box-shadow: none;
+}
+.setting-item h4 { color: var(--hb3d-text-primary); }
+.setting-description,
+.setting-hint { color: var(--hb3d-text-secondary); }
+.setting-item.danger-zone {
+  border-color: var(--hb3d-danger-rim);
+}
+.warning-text { color: var(--hb3d-danger-300); }
+
+/* ---- forms ---------------------------------------------------------------- */
+.input-group label,
+.setting-group label {
+  color: var(--hb3d-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.input-group input,
+.setting-input,
+.setting-select,
+.input-group textarea,
+.setting-group textarea,
+.setting-group input[type="date"],
+.setting-group input[type="number"] {
+  background-color: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-border-control);
+  border-radius: var(--hb3d-radius-sm);
+  box-shadow: var(--hb3d-shadow-inset-track);
+  color: var(--hb3d-text-primary);
+  caret-color: var(--hb3d-gold-300);
+  font-family: var(--hb3d-font-sans);
+  font-size: 14px;
+  padding: 10px 12px;
+  min-height: 44px;
+  transition: border-color var(--hb3d-dur-base) var(--hb3d-ease), box-shadow var(--hb3d-dur-base) var(--hb3d-ease);
+}
+.input-group input::placeholder,
+.setting-input::placeholder,
+.input-group textarea::placeholder {
+  color: var(--hb3d-text-muted);
+  opacity: 1;
+  text-shadow: none;
+}
+.input-group input:focus,
+.setting-input:focus,
+.setting-select:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-focus-ring), var(--hb3d-shadow-inset-track);
+}
+.input-group input:-webkit-autofill,
+.input-group input:-webkit-autofill:hover,
+.input-group input:-webkit-autofill:focus,
+.setting-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--hb3d-text-primary);
+  caret-color: var(--hb3d-gold-300);
+  border-color: var(--hb3d-border-control);
+  box-shadow: 0 0 0 1000px var(--hb3d-surface-inset) inset, var(--hb3d-shadow-inset-track);
+  transition: background-color 9999s ease-out 0s;
+}
+.setting-select option {
+  background: var(--hb3d-surface-inset);
+  color: var(--hb3d-text-primary);
+}
+.setting-input:disabled,
+.setting-select:disabled,
+.input-group input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.setting-input[readonly] { color: var(--hb3d-text-secondary); }
+
+.password-input-wrapper input { padding-right: 76px; }
+.btn-toggle-password {
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--hb3d-radius-sm);
+  color: var(--hb3d-text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+}
+.btn-toggle-password:hover {
+  background: var(--hb3d-surface-tint-hover);
+  color: var(--hb3d-gold-300);
+}
+.btn-toggle-password:focus-visible {
+  outline: none;
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-focus-ring);
+}
+.btn-toggle-password svg { display: block; }
+
+/* checkboxes / radios */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--hb3d-gold-500);
+  width: 20px;
+  height: 20px;
+}
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring);
+}
+
+/* file input (avatar upload) */
+.setting-input-file,
+input[type="file"] {
+  color: var(--hb3d-text-secondary);
+  font-family: var(--hb3d-font-sans);
+}
+input[type="file"]::file-selector-button {
+  background: var(--hb3d-surface-raised);
+  color: var(--hb3d-gold-300);
+  border: 1px solid var(--hb3d-border-gold);
+  border-radius: var(--hb3d-radius-sm);
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+/* ---- buttons by INTENT ---------------------------------------------------- */
+.btn,
+.btn-3d {
+  font-family: var(--hb3d-font-sans);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  border-radius: var(--hb3d-radius-sm);
+}
+/* primary: gold metallic (login, ENTER on account cards, submit, "ferrari") */
+.btn-primary,
+.btn-3d-ferrari,
+.btn-auth-prime,
+.btn-enter {
+  background-image: var(--hb3d-gold-grad);
+  background-color: transparent;
+  color: var(--hb3d-text-on-gold);
+  border: 1px solid var(--hb3d-gold-700);
+  box-shadow: var(--hb3d-shadow-raised);
+  text-shadow: 0 1px 0 var(--hb3d-gold-sheen);
+}
+/* The legacy hover rules use `:hover:not(:disabled)` (specificity 0,3,0) and
+ * repaint the button with a neon gradient. The map has to answer with the
+ * SAME specificity, otherwise the legacy colour wins while the pointer is
+ * over the control. */
+.btn-primary:hover:not(:disabled),
+.btn-3d-ferrari:hover:not(:disabled),
+.btn-auth-prime:hover:not(:disabled),
+.btn-enter:hover:not(:disabled) {
+  background-image: var(--hb3d-gold-grad);
+  background-color: transparent;
+  color: var(--hb3d-text-on-gold);
+  transform: translateY(-1px);
+  border-color: var(--hb3d-border-gold-strong);
+  box-shadow: var(--hb3d-shadow-raised-gold);
+  filter: brightness(1.08);
+}
+.btn-primary:active,
+.btn-3d-ferrari:active,
+.btn-auth-prime:active,
+.btn-enter:active {
+  transform: translateY(1px);
+  box-shadow: var(--hb3d-shadow-pressed);
+}
+.btn-primary:focus-visible,
+.btn-3d-ferrari:focus-visible,
+.btn-auth-prime:focus-visible,
+.btn-enter:focus-visible,
+.btn-secondary:focus-visible,
+.btn-ghost:focus-visible,
+.btn-danger:focus-visible,
+.btn-close:focus-visible {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring);
+}
+
+/* secondary / neutral: emerald with a gold rim */
+.btn-secondary,
+.btn-3d-success {
+  background-image: var(--hb3d-emerald-fill-grad);
+  background-color: transparent;
+  color: var(--hb3d-text-on-emerald);
+  border: 1px solid var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised);
+}
+.btn-secondary:hover:not(:disabled),
+.btn-3d-success:hover:not(:disabled) {
+  background-image: var(--hb3d-emerald-fill-grad);
+  background-color: transparent;
+  color: var(--hb3d-text-on-emerald);
+  transform: translateY(-1px);
+  border-color: var(--hb3d-border-gold-strong);
+  box-shadow: var(--hb3d-shadow-raised-emerald);
+  filter: brightness(1.12);
+}
+.btn-secondary:active,
+.btn-3d-success:active {
+  transform: translateY(1px);
+  box-shadow: var(--hb3d-shadow-pressed);
+}
+
+/* glass / ghost: transparent, gold hairline */
+.btn-ghost,
+.btn-3d-glass {
+  background: transparent;
+  color: var(--hb3d-gold-300);
+  border: 1px solid var(--hb3d-border-gold);
+  box-shadow: none;
+}
+.btn-ghost:hover:not(:disabled),
+.btn-3d-glass:hover:not(:disabled) {
+  transform: translateY(-1px);
+  color: var(--hb3d-gold-100);
+  background: var(--hb3d-gold-soft-strong);
+  border-color: var(--hb3d-border-gold-strong);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+.btn-ghost:active,
+.btn-3d-glass:active {
+  transform: translateY(1px);
+  box-shadow: var(--hb3d-shadow-pressed);
+}
+
+/* destructive: muted red, ONLY for delete/close-account */
+.btn-danger,
+.dropdown-item-danger {
+  background-image: var(--hb3d-danger-fill-grad);
+  color: var(--hb3d-text-primary);
+  border: 1px solid var(--hb3d-danger-rim);
+  box-shadow: var(--hb3d-shadow-raised);
+}
+.btn-danger:hover:not(:disabled) {
+  background-image: var(--hb3d-danger-fill-grad);
+  background-color: transparent;
+  color: var(--hb3d-text-primary);
+  transform: translateY(-1px);
+  border-color: var(--hb3d-danger-300);
+  box-shadow: var(--hb3d-shadow-raised-danger);
+  filter: brightness(1.05);
+}
+/* the legacy gradient rings (::after) would paint a neon/red outline over
+ * the package border — the map owns the border now */
+.btn-secondary::after,
+.btn-danger::after { content: none; }
+.dropdown-item-danger {
+  background: transparent;
+  color: var(--hb3d-danger-300);
+  border: 0;
+  box-shadow: none;
+}
+.dropdown-item-danger:hover,
+.dropdown-item-danger:focus-visible {
+  background: var(--hb3d-danger-soft);
+  color: var(--hb3d-danger-300);
+}
+
+/* sizes stay as they were; small gets a comfortable height */
+.btn-small,
+.btn-3d-small { min-height: 40px; }
+
+/* loading / result states keep their class contracts */
+.btn-3d-loading,
+.btn.loading { cursor: wait; }
+.btn-3d-state-success {
+  background-image: var(--hb3d-emerald-fill-grad);
+  color: var(--hb3d-text-on-emerald);
+  border-color: var(--hb3d-border-success);
+}
+.btn-3d-state-error {
+  background-image: var(--hb3d-danger-fill-grad);
+  color: var(--hb3d-text-primary);
+  border-color: var(--hb3d-danger-rim);
+}
+.btn:disabled,
+.btn-3d:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* icon buttons: centred glyph, calm plate */
+.btn-close,
+.btn-icon,
+.dashboard-back-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  background: var(--hb3d-surface-raised);
+  color: var(--hb3d-text-secondary);
+  border: 1px solid var(--hb3d-hairline-strong);
+  border-radius: var(--hb3d-radius-sm);
+  box-shadow: none;
+}
+.btn-close:hover,
+.btn-icon:hover,
+.dashboard-back-icon:hover {
+  color: var(--hb3d-gold-300);
+  border-color: var(--hb3d-border-gold);
+  background: var(--hb3d-surface-raised-hover);
+}
+.btn-close svg,
+.btn-icon svg { display: block; }
+
+/* link-style buttons (forgot password / register) */
+.auth-link-btn {
+  border: 1px solid var(--hb3d-border-gold);
+  border-radius: var(--hb3d-radius-sm);
+  background: transparent;
+  color: var(--hb3d-gold-300);
+  font-family: var(--hb3d-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 10px 14px;
+  box-shadow: none;
+}
+.auth-link-btn:hover {
+  color: var(--hb3d-gold-100);
+  background: var(--hb3d-gold-soft-strong);
+  border-color: var(--hb3d-border-gold-strong);
+}
+.auth-link-btn:focus-visible { outline: none; box-shadow: var(--hb3d-focus-ring); }
+
+/* ---- modals / overlays ----------------------------------------------------- */
+.modal-overlay {
+  background: var(--hb3d-scrim);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.modal-content {
+  border: 1px solid var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-menu);
+}
+.modal-header {
+  border-bottom: 1px solid var(--hb3d-hairline);
+}
+.modal-header h3 { color: var(--hb3d-text-primary); }
+.modal-body { color: var(--hb3d-text-primary); }
+.dropdown-menu {
+  background: var(--hb3d-surface-raised);
+  border: 1px solid var(--hb3d-hairline-strong);
+  border-radius: var(--hb3d-radius-md);
+  box-shadow: var(--hb3d-shadow-menu);
+}
+.dropdown-item {
+  color: var(--hb3d-text-primary);
+  background: transparent;
+  border-radius: var(--hb3d-radius-sm);
+}
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
+  background: var(--hb3d-surface-tint-hover);
+  color: var(--hb3d-gold-300);
+  outline: none;
+}
+
+/* ---- control sizing --------------------------------------------------------
+ * The package UA reset
+ *   `.hb3d-root :where(button, input, select, textarea, summary)`
+ * carries the specificity of a plain class (the `.hb3d-root` part) and is
+ * loaded after the legacy stylesheets, so it zeroed every legacy padding:
+ * the account-card ENTER button collapsed from 50px to 23px, dropdown rows
+ * from 40px to 23px, the section tabs from 31px to 23px. The legacy control
+ * metrics are restored here (package radius + tokens) and every control keeps
+ * a >= 44px touch target. */
+.btn,
+.btn-3d,
+.btn-enter,
+.btn-auth-prime,
+.btn-secondary,
+.btn-ghost,
+.btn-danger,
+.dropdown-item {
+  min-height: 44px;
+  padding: 10px 18px;
+}
+.btn-enter { padding: 12px 24px; }
+.btn-secondary { min-height: 40px; padding: 8px 16px; }
+.btn-ghost { padding: 10px 20px; }
+.btn-small { min-height: 40px; padding: 8px 16px; }
+.btn-3d-small { min-height: 40px; padding: 8px 14px; }
+.dropdown-item { padding: 12px 16px; }
+.auth-btn { padding: 5px 10px; }
+.section-tab,
+.sub-tab,
+.order-tab {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--hb3d-radius-pill);
+}
+.lang-mobile-select {
+  min-height: 44px;
+  padding: 8px 10px;
+}
+.setting-input,
+.setting-select,
+.input-group input,
+.password-input-wrapper input {
+  min-height: 44px;
+}
+.btn-close,
+.btn-icon,
+.dashboard-back-icon,
+.home-button,
+.menu-toggle-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* ---- notices (non-colour cue kept) ---------------------------------------- */
+.error:not(.hidden),
+.success:not(.hidden) {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--hb3d-radius-sm);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.error:not(.hidden) {
+  border: 1px solid var(--hb3d-danger-rim);
+  background: var(--hb3d-danger-soft);
+  color: var(--hb3d-danger-300);
+}
+.success:not(.hidden) {
+  border: 1px solid var(--hb3d-border-success);
+  background: var(--hb3d-emerald-soft);
+  color: var(--hb3d-emerald-300);
+}
+.error:not(.hidden)::before,
+.success:not(.hidden)::before {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid currentColor;
+}
+.error:not(.hidden)::before { content: "!"; }
+.success:not(.hidden)::before { content: "✓"; }
+.info-text { color: var(--hb3d-text-secondary); }
+
+/* ---- dashboard stepper ----------------------------------------------------- */
+.dashboard-nav {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+  border-radius: var(--hb3d-radius-md);
+  box-shadow: var(--hb3d-shadow-inset-track);
+}
+.nav-step {
+  color: var(--hb3d-text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--hb3d-radius-sm);
+  font-family: var(--hb3d-font-sans);
+  font-weight: 600;
+  min-height: 44px;
+}
+.nav-step:hover:not(.locked):not(.active) {
+  color: var(--hb3d-gold-300);
+  background: var(--hb3d-surface-tint-hover);
+}
+.nav-step.active {
+  color: var(--hb3d-text-on-gold);
+  background-image: var(--hb3d-gold-grad);
+  border-color: var(--hb3d-gold-700);
+  box-shadow: var(--hb3d-shadow-raised);
+}
+.nav-step.locked {
+  color: var(--hb3d-text-muted);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.nav-step .step-number {
+  font-family: var(--hb3d-font-mono);
+  color: inherit;
+}
+.nav-step:focus-visible { outline: none; box-shadow: var(--hb3d-focus-ring); }
+
+/* coming-soon / empty / error states */
+.coming-soon,
+.empty-state,
+.error-screen {
+  color: var(--hb3d-text-secondary);
+}
+.coming-soon h3,
+.empty-state h3 { color: var(--hb3d-text-primary); }
+
+/* ---- tables / lists -------------------------------------------------------- */
+table,
+.table {
+  color: var(--hb3d-text-primary);
+  border-collapse: collapse;
+}
+th,
+.table th {
+  color: var(--hb3d-text-secondary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-inset);
+}
+td,
+.table td {
+  border-bottom: 1px solid var(--hb3d-hairline);
+}
+tr:nth-child(even) td,
+.table tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--hb3d-surface-inset) 45%, transparent);
+}
+/* quiet row actions: ghost until hover/focus, danger red only then */
+.row-actions button,
+.table-row-action {
+  color: var(--hb3d-text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--hb3d-radius-sm);
+}
+.row-actions button:hover,
+.table-row-action:hover {
+  color: var(--hb3d-danger-300);
+  background: var(--hb3d-danger-soft);
+}
+.row-actions button:focus-visible,
+.table-row-action:focus-visible {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring);
+}
+
+/* thin themed scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hb3d-scrollbar-thumb) transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--hb3d-scrollbar-thumb);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--hb3d-gold-500); }
+
+/* ---- reduced motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .logo-ring,
+  .brand-frame::before,
+  .brand-ar,
+  .logo h1,
+  .hb3d-loader__arc,
+  .hb3d-loader__sweep {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---- small screens --------------------------------------------------------- */
+@media (max-width: 560px) {
+  .input-group input,
+  .setting-input,
+  .setting-select { font-size: 16px; } /* no iOS zoom on focus */
+  .btn-small,
+  .btn-3d-small { min-height: 44px; }
+}
+
+/* ==========================================================================
+ * Cabinet header identity row (cabinet/cabinet.css wins on specificity, so the
+ * same selectors are repeated here): Hayati ID, HYC balance, email, account chip
+ * ========================================================================== */
+.cabinet-header .hayati-id-container {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline-strong);
+  color: var(--hb3d-text-secondary);
+  box-shadow: var(--hb3d-shadow-inset-track);
+}
+.hayati-id-value {
+  color: var(--hb3d-gold-300);
+  font-family: var(--hb3d-font-mono);
+  letter-spacing: 0.04em;
+}
+.hayati-id-tier {
+  background: var(--hb3d-surface-tint);
+  border: 1px solid var(--hb3d-hairline-strong);
+  color: var(--hb3d-text-secondary);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  opacity: 1;
+}
+.hayati-id-tier.signature {
+  background: var(--hb3d-gold-soft);
+  border-color: var(--hb3d-border-gold);
+  color: var(--hb3d-gold-300);
+}
+.hayati-id-copy-btn {
+  background: transparent;
+  border: 1px solid var(--hb3d-hairline-strong);
+  color: var(--hb3d-text-secondary);
+  border-radius: var(--hb3d-radius-sm);
+  opacity: 1;
+}
+.hayati-id-copy-btn:hover {
+  background: var(--hb3d-surface-tint-hover);
+  border-color: var(--hb3d-border-gold);
+  color: var(--hb3d-gold-300);
+}
+.hayati-id-copy-btn.copied {
+  background: var(--hb3d-emerald-soft);
+  border-color: var(--hb3d-border-success);
+  color: var(--hb3d-emerald-300);
+}
+
+.cabinet-header .hyc-balance {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-border-gold);
+  color: var(--hb3d-gold-300);
+  font-family: var(--hb3d-font-mono);
+  box-shadow: var(--hb3d-shadow-inset-track);
+}
+
+.user-email {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline-strong);
+  color: var(--hb3d-text-primary);
+  box-shadow: none;
+}
+.dashboard-top-context .btn-back,
+.dashboard-account-chip {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline-strong);
+  color: var(--hb3d-text-primary);
+  box-shadow: none;
+}
+.dashboard-account-name { color: var(--hb3d-text-primary); }
+.dashboard-account-chip .account-type-badge { color: var(--hb3d-text-secondary); }
+
+/* cabinet welcome block + other navy plates from cabinet.css */
+.cabinet-content {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+  color: var(--hb3d-text-primary);
+}
+.cabinet-content p { color: var(--hb3d-text-secondary); }
+
+/* ==========================================================================
+ * Cabinet header ticker (cabinet/cabinet.css) — navy marquee bar -> sage plate
+ * ========================================================================== */
+.cabinet-ticker {
+  border: 1px solid var(--hb3d-hairline);
+  background: var(--hb3d-surface-inset);
+  box-shadow: var(--hb3d-shadow-inset-track);
+}
+.ticker-pod {
+  border: 1px solid var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-primary);
+}
+.pod-type {
+  border-color: var(--hb3d-border-gold);
+  background: var(--hb3d-gold-soft);
+  color: var(--hb3d-gold-300);
+}
+.pod-name {
+  border-color: var(--hb3d-border-success);
+  background: var(--hb3d-emerald-soft);
+  color: var(--hb3d-emerald-300);
+}
+.pod-email {
+  border-color: var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-secondary);
+}
+.pod-id, .ticker-tier {
+  border-color: var(--hb3d-border-gold);
+  background: var(--hb3d-gold-soft);
+  color: var(--hb3d-gold-300);
+}
+.pod-coin {
+  border-color: var(--hb3d-border-success);
+  background: var(--hb3d-emerald-soft);
+  color: var(--hb3d-emerald-300);
+}
+.dashboard-back-icon {
+  border: 1px solid var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-inset);
+  color: var(--hb3d-text-primary);
+  box-shadow: none;
+}
+.dashboard-back-icon:hover {
+  border-color: var(--hb3d-border-gold);
+  color: var(--hb3d-gold-300);
+  box-shadow: none;
+}
+.cabinet-header h2 { color: var(--hb3d-text-primary); }
+
+/* ==========================================================================
+ * Cabinet sections: tabs, subscriptions, orders (cabinet/cabinet.css)
+ * ========================================================================== */
+.cabinet-section {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+}
+.section-heading { color: var(--hb3d-text-primary); }
+.section-tabs { background: transparent; }
+.section-tab {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+  color: var(--hb3d-text-secondary);
+  box-shadow: none;
+}
+.section-tab:hover {
+  border-color: var(--hb3d-border-gold);
+  color: var(--hb3d-text-primary);
+}
+.section-tab.active {
+  background: var(--hb3d-gold-soft);
+  border-color: var(--hb3d-border-gold);
+  color: var(--hb3d-gold-100);
+  font-weight: 700;
+}
+.section-tab:focus-visible { outline: none; box-shadow: var(--hb3d-focus-ring); }
+
+.section-scroll { scrollbar-color: var(--hb3d-scrollbar-thumb) transparent; }
+.section-scroll::-webkit-scrollbar-thumb { background: var(--hb3d-scrollbar-thumb); }
+.section-scroll::-webkit-scrollbar-track { background: transparent; }
+
+.sub-card,
+.order-card {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+}
+.sub-card:hover,
+.order-card:hover { border-color: var(--hb3d-border-gold); }
+.sub-name,
+.order-name { color: var(--hb3d-text-primary); }
+.sub-value,
+.order-row .order-value { color: var(--hb3d-text-primary); }
+.sub-row,
+.order-row { border-color: var(--hb3d-hairline); }
+.sub-card-actions { border-top: 1px solid var(--hb3d-hairline); }
+.sub-empty,
+.sub-empty-hint { color: var(--hb3d-text-secondary); }
+
+.sub-status-active,
+.order-status-paid {
+  background: var(--hb3d-emerald-soft);
+  color: var(--hb3d-emerald-300);
+  border: 1px solid var(--hb3d-border-success);
+}
+.sub-status-pending,
+.order-status-pending {
+  background: var(--hb3d-gold-soft);
+  color: var(--hb3d-gold-300);
+  border: 1px solid var(--hb3d-border-gold);
+}
+.sub-status-expired,
+.order-status-failed {
+  background: var(--hb3d-danger-soft);
+  color: var(--hb3d-danger-300);
+  border: 1px solid var(--hb3d-danger-rim);
+}
+.order-status-refunded {
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-secondary);
+  border: 1px solid var(--hb3d-hairline-strong);
+}
+.order-status-cancelled {
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-muted);
+  border: 1px solid var(--hb3d-hairline);
+}
+
+/* ==========================================================================
+ * Financial report rendered inside the cabinet dashboard (finStatement/financial-report.css)
+ * ========================================================================== */
+.year-selector {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+  box-shadow: var(--hb3d-shadow-inset-track);
+}
+.year-selector-buttons {
+  scrollbar-color: var(--hb3d-scrollbar-thumb) transparent;
+}
+.year-selector-buttons::-webkit-scrollbar-track { background: transparent; }
+.year-selector-buttons::-webkit-scrollbar-thumb { background: var(--hb3d-scrollbar-thumb); }
+
+.year-btn {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+  color: var(--hb3d-text-secondary);
+  box-shadow: var(--hb3d-shadow-inset-track);
+}
+.year-btn:hover {
+  background: var(--hb3d-surface-tint-hover);
+  border-color: var(--hb3d-border-gold);
+  color: var(--hb3d-text-primary);
+}
+.year-btn.active {
+  background-image: var(--hb3d-gold-grad);
+  border-color: var(--hb3d-gold-700);
+  color: var(--hb3d-text-on-gold);
+  box-shadow: var(--hb3d-shadow-raised);
+}
+.year-btn:focus-visible { outline: none; box-shadow: var(--hb3d-focus-ring); }
+
+.report-section {
+  background: var(--hb3d-surface-inset);
+  background-image: none;
+  border: 1px solid var(--hb3d-hairline);
+  box-shadow: none;
+}
+.report-section:hover {
+  border-color: var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+.report-section h3 {
+  color: var(--hb3d-gold-300);
+  text-shadow: none;
+}
+.report-row {
+  background: color-mix(in srgb, var(--hb3d-surface-panel) 55%, transparent);
+  border: 1px solid var(--hb3d-hairline);
+}
+.report-row.group-header-row {
+  background: var(--hb3d-gold-soft);
+  color: var(--hb3d-gold-100);
+  border-left: 4px solid var(--hb3d-gold-500);
+}
+.report-row.subcategory-row {
+  background: color-mix(in srgb, var(--hb3d-surface-panel) 35%, transparent);
+  border-left: 2px solid var(--hb3d-hairline);
+}
+.report-row.subcategory-row:hover {
+  background: var(--hb3d-surface-tint-hover);
+  border-left-color: var(--hb3d-gold-500);
+}
+.report-row.group-total-row {
+  background: var(--hb3d-gold-soft-strong);
+  border-left: 3px solid var(--hb3d-gold-500);
+}
+.group-total-amount {
+  color: var(--hb3d-gold-300);
+  text-shadow: none;
+}
+.report-row.grand-total-row {
+  background: var(--hb3d-gold-soft);
+  border: 2px solid var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+  color: var(--hb3d-text-primary);
+}
+.grand-total-amount { color: var(--hb3d-text-primary); }
+.income-section .grand-total-row {
+  border-color: var(--hb3d-border-success);
+  background: var(--hb3d-emerald-soft);
+}
+.income-section .grand-total-amount { color: var(--hb3d-emerald-300); text-shadow: none; }
+.expenses-section .grand-total-row {
+  border-color: var(--hb3d-danger-rim);
+  background: var(--hb3d-danger-soft);
+}
+.expenses-section .grand-total-amount { color: var(--hb3d-danger-300); text-shadow: none; }
+.assets-section .grand-total-row {
+  border-color: var(--hb3d-border-gold);
+  background: var(--hb3d-gold-soft);
+}
+.assets-section .grand-total-amount { color: var(--hb3d-gold-300); text-shadow: none; }
+.liabilities-section .grand-total-row {
+  border-color: var(--hb3d-border-gold);
+  background: var(--hb3d-gold-soft);
+}
+.liabilities-section .grand-total-amount { color: var(--hb3d-gold-100); text-shadow: none; }
+.cash-flow-row.positive-flow {
+  border-color: var(--hb3d-border-success) !important;
+  background: var(--hb3d-emerald-soft) !important;
+}
+.cash-flow-row.positive-flow .grand-total-amount { color: var(--hb3d-emerald-300); text-shadow: none; }
+.cash-flow-row.negative-flow {
+  border-color: var(--hb3d-danger-rim) !important;
+  background: var(--hb3d-danger-soft) !important;
+}
+.cash-flow-row.negative-flow .grand-total-amount { color: var(--hb3d-danger-300); text-shadow: none; }
+.net-worth-row.positive-net-worth .grand-total-amount { color: var(--hb3d-emerald-300); }
+.net-worth-row.negative-net-worth .grand-total-amount { color: var(--hb3d-danger-300); }
+.net-worth-row.positive-net-worth {
+  border-color: var(--hb3d-border-success) !important;
+  background: var(--hb3d-emerald-soft) !important;
+}
+.net-worth-row.positive-net-worth .grand-total-amount {
+  color: var(--hb3d-emerald-300) !important;
+  text-shadow: none !important;
+}
+.net-worth-row.negative-net-worth {
+  border-color: var(--hb3d-danger-rim) !important;
+  background: var(--hb3d-danger-soft) !important;
+}
+.net-worth-row.negative-net-worth .grand-total-amount {
+  color: var(--hb3d-danger-300) !important;
+  text-shadow: none !important;
+}
+.analysis-table .header-row {
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-gold-300);
+  border-bottom: 2px solid var(--hb3d-gold-500);
+}
+.value-cell.positive { color: var(--hb3d-emerald-300); }
+.value-cell.negative { color: var(--hb3d-danger-300); }
+.value-cell.warning { color: var(--hb3d-gold-300); }
+.report-cell.subcategory-cell { color: var(--hb3d-text-secondary); }
+.analysis-table .formula,
+.analysis-table .formula-cell { color: var(--hb3d-text-secondary); }
+.editable-row:hover::before { background: var(--hb3d-gold-soft); }
+.report-action-btn { border: 1px solid var(--hb3d-hairline-strong); }
+.finst-open-btn {
+  background: var(--hb3d-surface-raised);
+  border: 1px solid var(--hb3d-border-gold);
+  color: var(--hb3d-gold-300);
+  box-shadow: none;
+}
+.finst-open-btn:hover {
+  background: var(--hb3d-surface-raised-hover);
+  color: var(--hb3d-gold-100);
+  border-color: var(--hb3d-border-gold-strong);
+}
+.finst-breakdown-notice {
+  background: var(--hb3d-gold-soft);
+  border: 1px solid var(--hb3d-border-gold);
+  color: var(--hb3d-text-primary);
+}
+.report-edit-modal .modal-content,
+.report-modal-content {
+  background: var(--hb3d-surface-panel);
+  border: 1px solid var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-menu);
+}
+.amount-input {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-border-control);
+  color: var(--hb3d-text-primary);
+}
+.amount-input:focus {
+  outline: none;
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-focus-ring);
+}
+.amount-step-btn {
+  background: var(--hb3d-surface-raised);
+  border: 1px solid var(--hb3d-hairline-strong);
+  color: var(--hb3d-text-secondary);
+}
+.amount-step-btn:hover { color: var(--hb3d-gold-300); border-color: var(--hb3d-border-gold); }
+
+/* ==========================================================================
+ * Profile editor inline chrome (index.html <style> block) — re-pointed here;
+ * this file is also linked AFTER that inline block, so it wins the cascade.
+ * ========================================================================== */
+.setting-group label { color: var(--hb3d-text-secondary); }
+.setting-note { color: var(--hb3d-text-muted); font-style: normal; }
+.setting-hint { color: var(--hb3d-text-muted); text-align: left; }
+
+.profile-editor-content {
+  border-color: var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-menu);
+}
+.profile-editor-media-col {
+  border: 1px solid var(--hb3d-hairline);
+  background: var(--hb3d-surface-inset);
+}
+.profile-photo-preview {
+  border: 1px solid var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-inset);
+}
+.profile-photo-spinner { background: color-mix(in srgb, var(--hb3d-surface-inset) 72%, transparent); }
+.profile-photo-spinner::before {
+  border: 3px solid var(--hb3d-hairline-strong);
+  border-top-color: var(--hb3d-gold-500);
+}
+.profile-icon-cell {
+  border: 1px solid var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-primary);
+}
+.profile-editor-icon-action {
+  border: 1px solid var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-secondary);
+  box-shadow: none;
+}
+.profile-editor-icon-action:hover:not(:disabled) {
+  border-color: var(--hb3d-border-gold);
+  color: var(--hb3d-gold-300);
+  box-shadow: none;
+}
+.profile-editor-email-state {
+  border-color: var(--hb3d-danger-rim);
+  background: var(--hb3d-danger-soft);
+  color: var(--hb3d-danger-300);
+}
+.profile-editor-email-state.verified {
+  border-color: var(--hb3d-border-success);
+  background: var(--hb3d-emerald-soft);
+  color: var(--hb3d-emerald-300);
+}
+.profile-editor-icon-action[data-tooltip]::after {
+  background: var(--hb3d-surface-raised);
+  border: 1px solid var(--hb3d-border-gold);
+  color: var(--hb3d-text-primary);
+  box-shadow: var(--hb3d-shadow-menu);
+}
+.profile-editor-tier-badge {
+  border: 1px solid var(--hb3d-border-gold);
+  background: var(--hb3d-gold-soft);
+  color: var(--hb3d-gold-300);
+}
+.profile-editor-upload-btn {
+  background: var(--hb3d-surface-raised);
+  border: 1px solid var(--hb3d-border-gold);
+  color: var(--hb3d-gold-300);
+}
+.profile-editor-actions {
+  border: 1px solid var(--hb3d-hairline-strong);
+  box-shadow: none;
+  background: var(--hb3d-surface-inset);
+}
+.profile-editor-action-btn { border: 0; }
+.profile-editor-action-save {
+  background-image: var(--hb3d-gold-grad);
+  color: var(--hb3d-text-on-gold);
+}
+.profile-editor-action-cancel {
+  background: var(--hb3d-surface-inset);
+  color: var(--hb3d-text-secondary);
+  border-left: 1px solid var(--hb3d-hairline);
+}
+.profile-editor-action-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: none;
+}
+.profile-editor-confirm-content {
+  border-color: var(--hb3d-danger-rim);
+  box-shadow: var(--hb3d-shadow-menu);
+}
+.profile-toast-chip {
+  border: 1px solid var(--hb3d-hairline-strong);
+  background: var(--hb3d-surface-raised);
+  color: var(--hb3d-text-primary);
+  box-shadow: var(--hb3d-shadow-menu);
+}
+
+/* finst currency prompt select (was navy+cyan via inline block) */
+.finst-prompt .modal-content {
+  background: var(--hb3d-surface-panel);
+  border: 1px solid var(--hb3d-border-gold);
+}
+#finstCurrencySelectPrompt {
+  background-color: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-border-control);
+  color: var(--hb3d-text-primary);
+  box-shadow: var(--hb3d-shadow-inset-track);
+}
+#finstCurrencySelectPrompt:hover:not(:disabled) { border-color: var(--hb3d-border-gold); }
+#finstCurrencySelectPrompt:focus {
+  outline: none;
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-focus-ring);
+}
+
+/* ==========================================================================
+ * Dashboard shell plates (accountDashboard/dashboard.css) — the navy wrapper
+ * cards that survived because the map had no rules for them.
+ * ========================================================================== */
+.account-dashboard {
+  background: var(--hb3d-surface-panel);
+  border: 1px solid var(--hb3d-hairline);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+  backdrop-filter: none;
+}
+.dashboard-header { border-bottom: 1px solid var(--hb3d-hairline); }
+.dashboard-header h2 { color: var(--hb3d-text-primary); }
+.account-type-badge {
+  background: var(--hb3d-gold-soft);
+  border: 1px solid var(--hb3d-border-gold);
+  color: var(--hb3d-gold-300);
+}
+.dashboard-nav {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+  box-shadow: var(--hb3d-shadow-inset-track);
+}
+.dashboard-content {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.nav-step {
+  background: transparent;
+  border: 1px solid transparent;
+}
+.nav-step:hover {
+  background: var(--hb3d-surface-tint-hover);
+  border-color: var(--hb3d-border-gold);
+}
+.nav-step.active {
+  background-image: var(--hb3d-gold-grad);
+  border-color: var(--hb3d-gold-700);
+  box-shadow: var(--hb3d-shadow-raised);
+}
+.nav-step.active .step-number {
+  background: color-mix(in srgb, var(--hb3d-text-on-gold) 22%, transparent);
+  color: var(--hb3d-text-on-gold);
+  box-shadow: none;
+}
+.nav-step:not(.active):not(.locked) .step-number {
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-secondary);
+}
+.nav-step.locked .step-number {
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-muted);
+  opacity: 0.7;
+}
+.nav-step.locked:hover {
+  background: transparent;
+  border-color: transparent;
+}
+.step-number { background: var(--hb3d-surface-tint); color: var(--hb3d-text-secondary); }
+.step-label { color: var(--hb3d-text-secondary); }
+.nav-step.active .step-label { color: var(--hb3d-text-on-gold); font-weight: 700; }
+.lock-icon { filter: none; opacity: 0.7; }
+.coming-soon { color: var(--hb3d-text-secondary); }
+.coming-soon p { color: var(--hb3d-text-muted); }
+.coming-soon svg { color: var(--hb3d-gold-500); }
+
+/* ==========================================================================
+ * Investments module (investments/investments.css)
+ * ========================================================================== */
+.level1-header { border-bottom: 1px solid var(--hb3d-hairline); }
+.level1-header h3 {
+  background: linear-gradient(135deg, var(--hb3d-gold-100) 0%, var(--hb3d-gold-500) 60%, var(--hb3d-emerald-300) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.level1-header .subtitle { color: var(--hb3d-text-secondary); }
+
+.investment-section {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+}
+.investment-section h4 { color: var(--hb3d-text-primary); }
+.investment-section .subtitle,
+.investment-section .empty-state { color: var(--hb3d-text-secondary); }
+
+.total-invested {
+  background: var(--hb3d-gold-soft);
+  border: 1px solid var(--hb3d-border-gold);
+}
+.total-invested .label { color: var(--hb3d-text-secondary); }
+.total-invested .amount {
+  color: var(--hb3d-gold-300);
+  text-shadow: none;
+}
+
+.balance-card,
+.crypto-card,
+.investment-card,
+.payment-card {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+}
+.balance-card::before,
+.crypto-card::before {
+  background: linear-gradient(90deg, var(--hb3d-gold-500), var(--hb3d-emerald-500));
+}
+.balance-card:hover,
+.investment-card:hover,
+.payment-card:hover,
+.crypto-card:hover {
+  border-color: var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+.balance-icon {
+  background: var(--hb3d-gold-soft);
+  border: 1px solid var(--hb3d-border-gold);
+}
+.balance-label,
+.crypto-name,
+.detail-label { color: var(--hb3d-text-secondary); }
+.balance-amount {
+  color: var(--hb3d-emerald-300);
+  text-shadow: none;
+}
+.crypto-icon {
+  background: var(--hb3d-gold-soft);
+  border: 1px solid var(--hb3d-border-gold);
+}
+.crypto-symbol,
+.crypto-name { color: var(--hb3d-text-primary); }
+.crypto-amount {
+  color: var(--hb3d-gold-300);
+  text-shadow: none;
+}
+.investment-name { color: var(--hb3d-text-primary); }
+.investment-roi.positive {
+  background: var(--hb3d-emerald-soft);
+  border: 1px solid var(--hb3d-border-success);
+  color: var(--hb3d-emerald-300);
+}
+.investment-roi.negative {
+  background: var(--hb3d-danger-soft);
+  border: 1px solid var(--hb3d-danger-rim);
+  color: var(--hb3d-danger-300);
+}
+.investment-roi.neutral {
+  background: var(--hb3d-surface-tint);
+  border: 1px solid var(--hb3d-hairline-strong);
+  color: var(--hb3d-text-secondary);
+}
+.investment-details .detail-value { color: var(--hb3d-text-primary); }
+.detail-value.positive {
+  color: var(--hb3d-emerald-300);
+  text-shadow: none;
+}
+.payment-header { border-bottom: 1px solid var(--hb3d-hairline); }
+.payment-date { color: var(--hb3d-gold-300); }
+.carousel-track { scrollbar-color: var(--hb3d-scrollbar-thumb) transparent; }
+.carousel-track::-webkit-scrollbar-track { background: var(--hb3d-surface-inset); }
+.carousel-track::-webkit-scrollbar-thumb { background: var(--hb3d-scrollbar-thumb); }
+.carousel-track::-webkit-scrollbar-thumb:hover { background: var(--hb3d-gold-500); }
+.carousel-btn {
+  background: var(--hb3d-gold-grad);
+  border: 1px solid var(--hb3d-gold-700);
+  color: var(--hb3d-text-on-gold);
+  box-shadow: var(--hb3d-shadow-raised);
+}
+.carousel-btn:hover {
+  background: var(--hb3d-gold-700);
+  border-color: var(--hb3d-gold-700);
+  color: var(--hb3d-text-on-gold);
+  box-shadow: var(--hb3d-shadow-raised-gold);
+}
+.empty-state,
+.investments-loading { color: var(--hb3d-text-secondary); }
+.error-message p { color: var(--hb3d-danger-300); }
+
+/* ==========================================================================
+ * Offering zone (offeringZone/offering-zone.css)
+ * ========================================================================== */
+.offering-zone {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+}
+.offering-header h3 {
+  background: linear-gradient(135deg, var(--hb3d-gold-100) 0%, var(--hb3d-gold-500) 60%, var(--hb3d-emerald-300) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.offering-subtitle,
+.offer-detail,
+.price-label,
+.price-aed,
+.budget-label,
+.budget-breakdown { color: var(--hb3d-text-secondary); }
+.offering-budget {
+  background: var(--hb3d-gold-soft);
+  border: 1px solid var(--hb3d-border-gold);
+  backdrop-filter: none;
+}
+.budget-amount {
+  color: var(--hb3d-emerald-300);
+  text-shadow: none;
+}
+.budget-breakdown { border-top: 1px solid var(--hb3d-hairline); }
+.offer-card {
+  background: var(--hb3d-surface-panel);
+  border: 1px solid var(--hb3d-hairline);
+}
+.offer-card::before {
+  background: linear-gradient(90deg, var(--hb3d-gold-500), var(--hb3d-emerald-500));
+}
+.offer-card:hover {
+  border-color: var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+.offer-image-placeholder { background: var(--hb3d-surface-inset); }
+.offer-title { color: var(--hb3d-gold-300); }
+.roi-detail { color: var(--hb3d-emerald-300); }
+.price-amount {
+  color: var(--hb3d-emerald-300);
+  text-shadow: none;
+}
+.unit-details-backdrop { background: var(--hb3d-scrim); }
+.unit-details-dialog {
+  background: var(--hb3d-surface-panel);
+  border: 1px solid var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-menu);
+}
+.unit-details-close {
+  border: 1px solid var(--hb3d-border-gold);
+  background: var(--hb3d-surface-inset);
+  color: var(--hb3d-text-primary);
+}
+.unit-details-header h3 { color: var(--hb3d-gold-300); }
+.unit-details-header p,
+.unit-detail-grid span,
+.unit-details-loading,
+.unit-detail-note { color: var(--hb3d-text-secondary); }
+.unit-details-image { border: 1px solid var(--hb3d-hairline); }
+.unit-detail-grid > div {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+}
+.unit-detail-grid b { color: var(--hb3d-text-primary); }
+.unit-economics h4 { color: var(--hb3d-gold-300); }
+
+/* ==========================================================================
+ * 20L module (20L/20L.css)
+ * ========================================================================== */
+.product-selector-header h3 { color: var(--hb3d-gold-300); }
+.product-selector-header .subtitle,
+.product-comment,
+.stat-label,
+.progress-text,
+.detail-item,
+.counterparty-comment { color: var(--hb3d-text-secondary); }
+.product-form,
+.product-card,
+.stat-card {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+}
+.product-card:hover,
+.stat-card:hover {
+  border-color: var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+.product-name { color: var(--hb3d-text-primary); }
+.stat-value { color: var(--hb3d-text-primary); }
+.stat-target { color: var(--hb3d-text-secondary); }
+.progress-bar { background: var(--hb3d-surface-inset); }
+.progress-fill { background: linear-gradient(90deg, var(--hb3d-gold-500), var(--hb3d-emerald-500)); }
+.stat-leads { border-color: var(--hb3d-border-gold); }
+.stat-leads:hover {
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+.stat-ic { border-color: var(--hb3d-hairline-strong); }
+.stat-ic:hover {
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+.stat-counterparties { border-color: var(--hb3d-hairline-strong); }
+.stat-counterparties:hover {
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+.stat-sales { border-color: var(--hb3d-border-success); }
+.stat-sales:hover {
+  border-color: var(--hb3d-emerald-500);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+.filter-btn {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+  color: var(--hb3d-text-primary);
+}
+.filter-btn:hover { background: var(--hb3d-surface-tint-hover); }
+.filter-btn.active {
+  background: var(--hb3d-gold-grad);
+  border-color: var(--hb3d-gold-700);
+  color: var(--hb3d-text-on-gold);
+}
+.filter-btn.status-0.active {
+  background: var(--hb3d-surface-raised);
+  border-color: var(--hb3d-hairline-strong);
+  color: var(--hb3d-text-primary);
+}
+.filter-btn.status-ic.active,
+.filter-btn.status-lead.active {
+  background: var(--hb3d-gold-grad);
+  border-color: var(--hb3d-gold-700);
+  color: var(--hb3d-text-on-gold);
+}
+.filter-btn.status-sales.active {
+  background: linear-gradient(135deg, var(--hb3d-emerald-300), var(--hb3d-emerald-700));
+  border-color: var(--hb3d-emerald-700);
+  color: var(--hb3d-text-on-gold);
+}
+.counterparty-card {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+  border-left: 4px solid var(--hb3d-hairline-strong);
+}
+.counterparty-card:hover {
+  border-color: var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+.counterparty-card.status-0 { border-left-color: var(--hb3d-hairline-strong); }
+.counterparty-card.status-ic { border-left-color: var(--hb3d-gold-500); }
+.counterparty-card.status-lead { border-left-color: var(--hb3d-gold-300); }
+.counterparty-card.status-sales { border-left-color: var(--hb3d-emerald-500); }
+.counterparty-card.status-0:hover { border-color: var(--hb3d-hairline-strong); }
+.counterparty-card.status-ic:hover { border-color: var(--hb3d-gold-500); }
+.counterparty-card.status-lead:hover { border-color: var(--hb3d-gold-300); }
+.counterparty-card.status-sales:hover { border-color: var(--hb3d-emerald-500); }
+.counterparty-name { color: var(--hb3d-text-primary); }
+.counterparty-status { color: var(--hb3d-text-secondary); }
+.counterparty-card.status-0 .counterparty-status {
+  background: var(--hb3d-surface-tint);
+  color: var(--hb3d-text-secondary);
+}
+.counterparty-card.status-ic .counterparty-status {
+  background: var(--hb3d-gold-soft);
+  color: var(--hb3d-gold-300);
+}
+.counterparty-card.status-lead .counterparty-status {
+  background: var(--hb3d-gold-soft);
+  color: var(--hb3d-gold-300);
+}
+.counterparty-card.status-sales .counterparty-status {
+  background: var(--hb3d-emerald-soft);
+  color: var(--hb3d-emerald-300);
+}
+.pagination { border-top: 1px solid var(--hb3d-hairline); }
+.pagination-btn {
+  background: var(--hb3d-surface-inset);
+  border: 1px solid var(--hb3d-hairline);
+  color: var(--hb3d-text-primary);
+}
+.pagination-btn:hover:not(:disabled) { border-color: var(--hb3d-border-gold); color: var(--hb3d-gold-300); }
+.pagination-btn.active {
+  background: var(--hb3d-gold-grad);
+  border-color: var(--hb3d-gold-700);
+  color: var(--hb3d-text-on-gold);
+}
+
+/* ==========================================================================
+ * Business triangle (businessTriangle/triangle.css)
+ * ========================================================================== */
+.triangle-area {
+  color: var(--hb3d-gold-300);
+  letter-spacing: 0.04em;
+}
+.triangle-area:hover { filter: brightness(1.08); }
+.purple-level {
+  background: linear-gradient(135deg, var(--hb3d-surface-raised) 0%, var(--hb3d-surface-inset) 100%);
+  color: var(--hb3d-text-primary);
+  border: 1px solid var(--hb3d-hairline-strong);
+}
+.purple-level:hover {
+  background: linear-gradient(135deg, var(--hb3d-gold-soft-strong) 0%, var(--hb3d-surface-raised) 100%);
+  border-color: var(--hb3d-border-gold);
+  box-shadow: var(--hb3d-shadow-raised-outer);
+}
+.triangle-area.active {
+  filter: brightness(1.12);
+  box-shadow: 0 0 0 2px var(--hb3d-gold-500);
+}
+.triangle-back-btn {
+  background: var(--hb3d-surface-raised);
+  border: 1px solid var(--hb3d-border-gold);
+  color: var(--hb3d-text-primary);
+}
+.triangle-back-btn:hover { border-color: var(--hb3d-gold-500); color: var(--hb3d-gold-300); }
+
+/* ==========================================================================
+ * HYC (HayatiCoin/hayatiCoin.css)
+ * ========================================================================== */
+.hyc-balance {
+  background: var(--hb3d-emerald-soft);
+  border: 1px solid var(--hb3d-border-success);
+}
+.hyc-balance:hover {
+  background: var(--hb3d-emerald-soft);
+  border-color: var(--hb3d-emerald-500);
+  box-shadow: none;
+}
+.hyc-amount {
+  color: var(--hb3d-emerald-300);
+  text-shadow: none;
+}
+
+/* ==========================================================================
+ * Owner rules (safety net)
+ *   - typography stays in normal sentence/title case (owner hard ban)
+ *   - no neon halo text-shadows left in the app content
+ * ========================================================================== */
+body,
+body * {
+  text-transform: none !important;
+}
+.cabinet-content *:not(.hb3d-btn):not(.hb3d-btn *),
+.modal-content *:not(.hb3d-btn):not(.hb3d-btn *),
+.unit-details-dialog *:not(.hb3d-btn):not(.hb3d-btn *) {
+  text-shadow: none;
+}
+
+/* ==========================================================================
+ * Loading spinner (css/components/spinner.css) — cyan conic ring -> gold
+ * ========================================================================== */
+.spinner {
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--hb3d-gold-500) 24%, transparent) 0deg 275deg,
+    var(--hb3d-gold-500) 315deg 360deg
+  );
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--hb3d-gold-500) 42%, transparent));
+}
+@media (max-width: 768px) {
+  .spinner {
+    background: none;
+    border: 4px solid color-mix(in srgb, var(--hb3d-gold-500) 56%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--hb3d-gold-500) 18%, transparent);
+    filter: none;
+    animation: hb3d-spinner-pulse 1.1s ease-in-out infinite;
+  }
+}
+@keyframes hb3d-spinner-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--hb3d-gold-500) 16%, transparent),
+      0 0 14px color-mix(in srgb, var(--hb3d-gold-500) 16%, transparent);
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--hb3d-gold-500) 24%, transparent),
+      0 0 22px color-mix(in srgb, var(--hb3d-gold-500) 24%, transparent);
+  }
+}
+
+/* ==========================================================================
+ * Account picker screen — the legacy ID rules (0,3,0) out-rank the class
+ * map, so the sage plate has to be answered with the same specificity
+ * ========================================================================== */
+#cabinetScreen.cabinet-screen-picker .cabinet-content {
+  background: var(--hb3d-surface-inset);
+}
+#cabinetScreen.cabinet-screen-picker .cabinet-card {
+  background: var(--hb3d-surface-panel);
+  border: 1px solid var(--hb3d-hairline-strong);
+  box-shadow: var(--hb3d-shadow-raised);
+}

@@ -1,18 +1,19 @@
 ﻿<!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="hb3d-root" data-hb3d-surface="sage">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="app.title">🏦 FH of Hayati — Sign In</title>
   
   <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="https://hayati-coin.github.io/website/OfficialLogo.jpg">
-  <link rel="apple-touch-icon" href="https://hayati-coin.github.io/website/OfficialLogo.jpg">
+  <link rel="icon" href="/favicon.ico?v=20261214a" sizes="any">
+  <link rel="icon" type="image/png" sizes="120x120" href="/favicon-120.png?v=20261214a">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261214a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/main.css?v=20260807c">
+  <link rel="stylesheet" href="css/main.css?v=20261214a">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body class="i18n-pending">
@@ -29,7 +30,7 @@
             </textPath>
           </text>
         </svg>
-        <img class="brand-logo" src="https://hayati-coin.github.io/website/OfficialLogo.jpg" alt="Hayati Bank">
+        <img class="brand-logo" src="assets/logo-128.webp" srcset="assets/logo-128.webp 1x, assets/logo-256.webp 2x" width="54" height="54" decoding="async" alt="Hayati Bank">
       </a>
       <div class="header-rail header-rail-left">
         <div class="header-rail-track header-rail-track-left">
@@ -527,7 +528,7 @@
 
   <!-- Profile Menu & Password Toggle Functions -->
   <script type="module" src="js/settings/profileSettings.js?v=20260801e"></script>
-  <script type="module" src="js/settings/profileEditor.js?v=20260801e"></script>
+  <script type="module" src="js/settings/profileEditor.js?v=20261214a"></script>
   <script type="module" src="js/finstReportCurrency.js?v=20260809h"></script>
   
   <!-- Additional CSS for settings -->
@@ -1144,6 +1145,10 @@
       }
     }
   </style>
+
+  <!-- HB3D map layer re-loaded AFTER the inline <style> above, so it wins at equal
+       specificity over the legacy inline rules (.setting-select/.setting-input/etc). -->
+  <link rel="stylesheet" href="css/hb3d-cabinet-map.css?v=20261214a">
 
 <!-- ======================== -->
   <!-- ANDROID FREEZE DETECTOR (TEMPORARY) -->

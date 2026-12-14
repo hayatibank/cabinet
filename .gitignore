@@ -8,3 +8,6 @@ deploy-debug.log
 
 # Node modules
 node_modules/
+
+# Playwright MCP logs
+.playwright-mcp/

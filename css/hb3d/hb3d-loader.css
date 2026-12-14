@@ -1,0 +1,299 @@
+/* GENERATED - DO NOT EDIT, source: styles/green-gold-brand-3d v1.3.0 */
+/*
+ * green-gold-brand-3d — unified loader component (determinate ring gauge)
+ * Package: green-gold-brand-3d | Author: opencode/minimax-m3.1-flash | Project Coder | 2026-10-31
+ * Requires tokens.css. No url() assets. All colors from --hb3d-* tokens.
+ */
+
+@keyframes hb3d-loader-reveal {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hb3d-loader-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hb3d-loader-flash {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ================================================================
+ * BASE
+ * ============================================================== */
+.hb3d-loader {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: var(--hb3d-space-4);
+  padding: var(--hb3d-space-6) var(--hb3d-space-4);
+  font-family: var(--hb3d-font-sans);
+  color: var(--hb3d-text-secondary);
+  text-align: center;
+  opacity: 0;
+  animation: hb3d-loader-reveal 1ms linear 150ms forwards;
+  transition: opacity var(--hb3d-dur-slow) var(--hb3d-ease);
+}
+
+.hb3d-loader.is-revealed {
+  opacity: 1;
+}
+
+.hb3d-loader.is-leaving {
+  opacity: 0;
+}
+
+/* ================================================================
+ * RING
+ * ============================================================== */
+/* Arc gradient stops come from surface-scoped tokens, not the raw gold ramp:
+   the darkest shared gold (#8a6a22) drops below 3:1 on the forest track. */
+.hb3d-loader-stop--1 {
+  stop-color: var(--hb3d-loader-stop-1);
+}
+
+.hb3d-loader-stop--2 {
+  stop-color: var(--hb3d-loader-stop-2);
+}
+
+.hb3d-loader-stop--3 {
+  stop-color: var(--hb3d-loader-stop-3);
+}
+
+.hb3d-loader__ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--hb3d-loader-size);
+  block-size: var(--hb3d-loader-size);
+}
+
+.hb3d-loader__svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  /* rotate the whole gauge so the arc starts at 12 o'clock.
+     transform-origin MUST be the element centre: with transform-box:view-box the
+     60px origin resolves in CSS px against the element box (not the 120-unit
+     viewBox) and the gauge is pushed out of its ring. */
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.hb3d-loader__track {
+  fill: none;
+  stroke: var(--hb3d-loader-track);
+  stroke-width: 8;
+}
+
+.hb3d-loader__arc {
+  fill: none;
+  stroke: var(--hb3d-loader-arc-stroke);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: var(--hb3d-loader-circumference);
+  stroke-dashoffset: calc(var(--hb3d-loader-circumference) * (1 - var(--hb3d-loader-progress, 0)));
+  filter: drop-shadow(0 0 6px var(--hb3d-loader-arc-glow));
+  transition: stroke-dashoffset 240ms linear, stroke 200ms linear;
+}
+
+.hb3d-loader__sweep {
+  fill: none;
+  stroke: url(#hb3dLoaderArcGrad);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 70 256.73;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  transition: opacity 260ms var(--hb3d-ease);
+}
+
+/* the sweep is the indeterminate face: pre-JS (pending) and while the real
+   progress is still 0. Once a real percentage exists the arc takes over. */
+.hb3d-loader[data-hb3d-loader-state="pending"] .hb3d-loader__sweep,
+.hb3d-loader.is-indeterminate .hb3d-loader__sweep {
+  opacity: 1;
+}
+
+.hb3d-loader__head {
+  fill: var(--hb3d-loader-head);
+  opacity: 0;
+  filter: drop-shadow(0 0 7px var(--hb3d-loader-arc-glow));
+  transition: opacity var(--hb3d-dur-base) var(--hb3d-ease);
+}
+
+.hb3d-loader.has-progress .hb3d-loader__head {
+  opacity: 1;
+}
+
+.hb3d-loader__core {
+  position: absolute;
+  inline-size: 64%;
+  block-size: 64%;
+  border-radius: 50%;
+  background-image: radial-gradient(circle, var(--hb3d-loader-core-glow) 0%, rgba(31, 169, 122, 0) 70%);
+}
+
+.hb3d-loader__value {
+  position: relative;
+  font-family: var(--hb3d-font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hb3d-loader-value);
+  text-shadow: 0 1px 8px var(--hb3d-loader-core-glow);
+}
+
+/* ================================================================
+ * TEXT
+ * ============================================================== */
+.hb3d-loader__text {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  justify-items: center;
+}
+
+.hb3d-loader__title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--hb3d-text-primary);
+}
+
+.hb3d-loader__stage {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--hb3d-loader-label);
+}
+
+.hb3d-loader__actions {
+  display: flex;
+  gap: var(--hb3d-space-2);
+}
+
+.hb3d-loader__actions[hidden] {
+  display: none;
+}
+
+/* ================================================================
+ * STATES
+ * ============================================================== */
+.hb3d-loader.is-done .hb3d-loader__ring {
+  animation: hb3d-loader-flash 320ms var(--hb3d-ease) both;
+}
+
+.hb3d-loader[data-hb3d-loader-state="error"] {
+  --hb3d-loader-arc-stroke: var(--hb3d-danger-300);
+  --hb3d-loader-arc-glow: rgba(231, 154, 132, 0.45);
+  --hb3d-loader-head: var(--hb3d-danger-300);
+}
+
+.hb3d-loader[data-hb3d-loader-state="error"] .hb3d-loader__stage {
+  color: var(--hb3d-loader-error);
+}
+
+/* ================================================================
+ * VARIANTS
+ * ============================================================== */
+.hb3d-loader--page .hb3d-loader__text {
+  min-block-size: 42px;
+}
+
+.hb3d-loader--inline {
+  display: inline-grid;
+  gap: var(--hb3d-space-2);
+  padding: var(--hb3d-space-2);
+  opacity: 1;
+  animation: none;
+}
+
+.hb3d-loader--inline .hb3d-loader__ring {
+  inline-size: var(--hb3d-loader-size-sm);
+  block-size: var(--hb3d-loader-size-sm);
+}
+
+.hb3d-loader--inline .hb3d-loader__value {
+  font-size: 12px;
+}
+
+.hb3d-loader--inline .hb3d-loader__title {
+  font-size: 12px;
+}
+
+.hb3d-loader--inline .hb3d-loader__stage {
+  font-size: 11px;
+}
+
+.hb3d-loader--bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 2000;
+  display: block;
+  /* the base rule centres grid/box-alignment children; the hairline track must
+     stretch across the viewport instead of shrink-to-fit */
+  place-items: normal stretch;
+  justify-items: stretch;
+  padding: 0;
+  opacity: 1;
+  animation: none;
+  pointer-events: none;
+}
+
+.hb3d-loader__bar {
+  block-size: 3px;
+  background-color: var(--hb3d-loader-bar-track);
+  overflow: hidden;
+}
+
+.hb3d-loader__bar-fill {
+  display: block;
+  block-size: 100%;
+  inline-size: calc(var(--hb3d-loader-progress, 0) * 100%);
+  background-image: var(--hb3d-gold-grad);
+  box-shadow: 0 0 10px var(--hb3d-loader-arc-glow);
+  transition: inline-size 240ms linear;
+}
+
+/* ================================================================
+ * REDUCED MOTION
+ * ============================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hb3d-loader,
+  .hb3d-loader__arc,
+  .hb3d-loader__sweep,
+  .hb3d-loader__head,
+  .hb3d-loader__bar-fill,
+  .hb3d-loader.is-done .hb3d-loader__ring {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hb3d-loader[data-hb3d-loader-state="pending"] .hb3d-loader__sweep,
+  .hb3d-loader.is-indeterminate .hb3d-loader__sweep {
+    animation: hb3d-loader-sweep 1.6s linear infinite;
+    transform-box: view-box;
+    transform-origin: 60px 60px;
+  }
+}
