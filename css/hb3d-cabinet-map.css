@@ -113,22 +113,74 @@ a:hover { color: var(--hb3d-gold-100); }
     0 8px 18px var(--hb3d-shadow-ink);
 }
 
+/* Home button -> invest parity: a 30x30 plate with a 17px glyph.
+ * The button box stays 44x44 (the icon is the only affordance, so the hit area
+ * has to carry the touch target); the plate is drawn by ::before. */
 .home-button,
-.topbar .home-button {
-  background: var(--hb3d-surface-raised);
-  border: 1px solid var(--hb3d-border-gold);
+.topbar .home-button,
+.header-meta .home-button {
+  position: relative;
+  inset: auto;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  background-image: none;
+  box-shadow: none;
+  backdrop-filter: none;
   color: var(--hb3d-gold-300);
+}
+.home-button::before,
+.topbar .home-button::before,
+.header-meta .home-button::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--hb3d-border-gold);
+  border-radius: var(--hb3d-radius-sm);
+  background-color: var(--hb3d-surface-raised);
   box-shadow: var(--hb3d-shadow-raised);
+  transition: border-color var(--hb3d-dur-fast) var(--hb3d-ease),
+    background-color var(--hb3d-dur-fast) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-fast) var(--hb3d-ease);
 }
 .home-button:hover,
-.topbar .home-button:hover {
+.topbar .home-button:hover,
+.header-meta .home-button:hover {
   transform: translateY(-1px);
-  border-color: var(--hb3d-border-gold-strong);
   color: var(--hb3d-gold-100);
-  background: var(--hb3d-surface-raised-hover);
+}
+.home-button:hover::before,
+.topbar .home-button:hover::before,
+.header-meta .home-button:hover::before {
+  border-color: var(--hb3d-border-gold-strong);
+  background-color: var(--hb3d-surface-raised-hover);
   box-shadow: var(--hb3d-shadow-raised-gold);
 }
-.home-button:focus-visible { outline: none; box-shadow: var(--hb3d-focus-ring); }
+.home-button:focus-visible,
+.topbar .home-button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.home-button:focus-visible::before,
+.topbar .home-button:focus-visible::before,
+.header-meta .home-button:focus-visible::before {
+  border-color: var(--hb3d-gold-500);
+  box-shadow: var(--hb3d-focus-ring);
+}
+.home-button svg,
+.topbar .home-button svg {
+  inline-size: 17px;
+  block-size: 17px;
+  /* the plate is a positioned pseudo-element: it paints above the static
+   * glyph, so the glyph needs its own stacking slot */
+  position: relative;
+  z-index: 1;
+}
 
 .identity-chip {
   border: 1px solid var(--hb3d-hairline-strong);
@@ -413,9 +465,12 @@ a:hover { color: var(--hb3d-gold-100); }
 }
 
 /* auth button -> icon only (guest glyph <-> user glyph).
- * 44x44 on every breakpoint: the icon is the only affordance, so the hit area
- * has to carry the touch target (WCAG 2.5.8 / project gate >= 44px). */
+ * Invest parity: a 30x30 plate with a 17px glyph. The button box stays 44x44
+ * on every breakpoint: the icon is the only affordance, so the hit area has to
+ * carry the touch target (WCAG 2.5.8 / project gate >= 44px). The plate is
+ * drawn by ::before, the box itself stays transparent. */
 .auth-btn.rail-icon-btn {
+  position: relative;
   display: inline-grid;
   place-items: center;
   inline-size: 44px;
@@ -423,45 +478,68 @@ a:hover { color: var(--hb3d-gold-100); }
   min-inline-size: 44px;
   min-block-size: 44px;
   padding: 0;
-  border: 1px solid var(--hb3d-hairline);
-  border-radius: var(--hb3d-radius-sm);
-  background-color: var(--hb3d-surface-raised);
+  border: 0;
+  border-radius: 0;
+  background: none;
   background-image: none;
   color: var(--hb3d-text-secondary);
   box-shadow: none;
   text-shadow: none;
   text-decoration: none;
   cursor: pointer;
-  transition: color var(--hb3d-dur-fast) var(--hb3d-ease),
-    border-color var(--hb3d-dur-fast) var(--hb3d-ease),
+  filter: none;
+  transition: color var(--hb3d-dur-fast) var(--hb3d-ease);
+}
+.auth-btn.rail-icon-btn::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--hb3d-hairline);
+  border-radius: var(--hb3d-radius-sm);
+  background-color: var(--hb3d-surface-raised);
+  box-shadow: none;
+  transition: border-color var(--hb3d-dur-fast) var(--hb3d-ease),
     background-color var(--hb3d-dur-fast) var(--hb3d-ease),
     box-shadow var(--hb3d-dur-fast) var(--hb3d-ease);
 }
 .auth-btn.rail-icon-btn:hover {
   color: var(--hb3d-gold-300);
+  background: none;
+  background-image: none;
+  box-shadow: none;
+  filter: none;
+}
+.auth-btn.rail-icon-btn:hover::before {
   border-color: var(--hb3d-border-gold);
   background-color: var(--hb3d-surface-raised-hover);
-  background-image: none;
   box-shadow: 0 0 10px var(--hb3d-gold-glow-soft);
-  filter: none;
 }
 .auth-btn.rail-icon-btn:focus-visible {
   outline: none;
+  box-shadow: none;
+}
+.auth-btn.rail-icon-btn:focus-visible::before {
+  border-color: var(--hb3d-gold-500);
   box-shadow: var(--hb3d-focus-ring);
 }
 .auth-btn.rail-icon-btn.is-user {
   color: var(--hb3d-gold-300);
+}
+.auth-btn.rail-icon-btn.is-user::before {
   border-color: var(--hb3d-border-gold);
   box-shadow: 0 0 8px var(--hb3d-gold-glow-soft);
 }
 .rail-icon {
-  inline-size: 20px;
-  block-size: 20px;
+  inline-size: 17px;
+  block-size: 17px;
   fill: none;
   stroke: currentcolor;
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+  /* above the ::before plate (see .home-button svg) */
+  position: relative;
+  z-index: 1;
 }
 /* state swap: guest glyph for guests, user glyph when signed in */
 .rail-icon--user { display: none; }
@@ -1036,9 +1114,22 @@ input[type="file"]::file-selector-button {
   padding: 10px 16px;
   border-radius: var(--hb3d-radius-pill);
 }
+/* Mobile language select: the legacy 54px box clipped "RU" down to "R" — the
+ * package UA reset killed the 11px label (font-size: inherit -> 16px) while the
+ * native dropdown arrow kept its own space. Widen the control and restore a
+ * compact label so the whole language code stays readable. */
 .lang-mobile-select {
-  min-height: 44px;
-  padding: 8px 10px;
+  inline-size: 76px;
+  min-inline-size: 76px;
+  max-inline-size: 76px;
+  block-size: 44px;
+  min-block-size: 44px;
+  max-block-size: 44px;
+  padding: 8px 4px 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: start;
 }
 .setting-input,
 .setting-select,
@@ -2227,27 +2318,49 @@ body * {
 }
 
 /* ==========================================================================
- * Loading spinner (css/components/spinner.css) — cyan conic ring / mobile
- * cyan pulse -> the sales-style gold arc family (track + gold arc + glow).
- * The legacy mobile block swaps the ring for a cyan border pulse, so the
- * arc metrics are re-declared here for every breakpoint.
+ * Loading spinner (css/components/spinner.css) — the legacy cyan conic ring
+ * is replaced by the sales-style hb3d loader (determinate ring gauge with a
+ * live percentage readout). The business JS keeps creating and hiding the very
+ * same .spinner element; js/components/hb3dSpinner.js only swaps its inside.
  * ========================================================================== */
 .spinner {
+  display: grid;
+  place-items: center;
   inline-size: 48px;
   block-size: 48px;
-  border: 3px solid var(--hb3d-loader-track);
-  border-block-start-color: var(--hb3d-loader-stop-1);
-  border-inline-end-color: var(--hb3d-loader-stop-3);
+  margin: 0 auto 16px;
+  border: 0;
+  border-radius: 50%;
   background: none;
+  background-image: none;
   -webkit-mask: none;
   mask: none;
   filter: none;
-  box-shadow: 0 0 10px var(--hb3d-loader-arc-glow);
-  animation: hb3d-spinner-arc 0.9s linear infinite;
+  box-shadow: none;
+  animation: none;
+  justify-self: center;
+  align-self: center;
 }
-@keyframes hb3d-spinner-arc {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+.spinner .hb3d-loader--inline {
+  --hb3d-loader-size-sm: 48px;
+  gap: 0;
+  padding: 0;
+  opacity: 1;
+  animation: none;
+}
+.spinner .hb3d-loader__value {
+  font-size: 12px;
+}
+/* the first screen gets the full gauge (the sales page loader) */
+#loadingScreen .spinner {
+  inline-size: 96px;
+  block-size: 96px;
+}
+#loadingScreen .spinner .hb3d-loader--inline {
+  --hb3d-loader-size-sm: 96px;
+}
+#loadingScreen .spinner .hb3d-loader__value {
+  font-size: 20px;
 }
 
 /* ==========================================================================
