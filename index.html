@@ -6,14 +6,14 @@
   <title data-i18n="app.title">🏦 FH of Hayati — Sign In</title>
   
   <!-- Favicon -->
-  <link rel="icon" href="/favicon.ico?v=20261214a" sizes="any">
-  <link rel="icon" type="image/png" sizes="120x120" href="/favicon-120.png?v=20261214a">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261214a">
+  <link rel="icon" href="/favicon.ico?v=20261215a" sizes="any">
+  <link rel="icon" type="image/png" sizes="120x120" href="/favicon-120.png?v=20261215a">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261215a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/main.css?v=20261214a">
+  <link rel="stylesheet" href="css/main.css?v=20261215a">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body class="i18n-pending">
@@ -84,33 +84,44 @@
             <button type="button" class="lang-btn" data-lang="ru">RU</button>
           </div>
           <div class="pref-switchers" role="group" aria-label="Display preferences">
-            <label class="pref-switch">
-              <span data-i18n="prefs.currency.short">CCY</span>
-              <select id="topbarCurrencySwitch">
+            <div class="pref-switch pref-dd" data-pref-dd>
+              <span class="pref-switch__label" data-i18n="prefs.currency.short">CCY</span>
+              <button type="button" class="pref-dd__trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="pref-dd__value" data-pref-dd-value></span>
+              </button>
+              <select id="topbarCurrencySwitch" class="pref-dd__native">
                 <option value="USD">USD</option>
                 <option value="AED">AED</option>
                 <option value="RUB">RUB</option>
               </select>
-            </label>
-            <label class="pref-switch">
-              <span data-i18n="prefs.metric.short">UNIT</span>
-              <select id="topbarMetricSwitch">
+            </div>
+            <div class="pref-switch pref-dd" data-pref-dd>
+              <span class="pref-switch__label" data-i18n="prefs.metric.short">UNIT</span>
+              <button type="button" class="pref-dd__trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="pref-dd__value" data-pref-dd-value></span>
+              </button>
+              <select id="topbarMetricSwitch" class="pref-dd__native">
                 <option value="imperial">Imperial</option>
                 <option value="metric">Metric</option>
               </select>
-            </label>
-            <label class="pref-switch">
-              <span data-i18n="prefs.timezone.short">TZ</span>
-              <select id="topbarTimezoneSwitch">
+            </div>
+            <div class="pref-switch pref-dd" data-pref-dd>
+              <span class="pref-switch__label" data-i18n="prefs.timezone.short">TZ</span>
+              <button type="button" class="pref-dd__trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="pref-dd__value" data-pref-dd-value></span>
+              </button>
+              <select id="topbarTimezoneSwitch" class="pref-dd__native">
                 <option value="utc" data-i18n="prefs.timezone.utc">UTC</option>
                 <option value="europe/moscow" data-i18n="prefs.timezone.msk">MSK</option>
                 <option value="asia/dubai" data-i18n="prefs.timezone.dxb">DXB</option>
                 <option value="europe/istanbul" data-i18n="prefs.timezone.ist">IST</option>
               </select>
-            </label>
+            </div>
           </div>
           <span class="data-badge" id="topbarStatusBadge">Secure Access</span>
-          <button type="button" class="auth-btn" id="topbarAuthButton" data-i18n="auth.login.submit">Sign In</button>
+          <button type="button" class="auth-btn rail-icon-btn" id="topbarAuthButton">
+            <span class="auth-btn__label">Sign In</span>
+          </button>
         </div>
       </div>
     </div>
@@ -528,8 +539,10 @@
 
   <!-- Profile Menu & Password Toggle Functions -->
   <script type="module" src="js/settings/profileSettings.js?v=20260801e"></script>
-  <script type="module" src="js/settings/profileEditor.js?v=20261214a"></script>
+  <script type="module" src="js/settings/profileEditor.js?v=20261215a"></script>
   <script type="module" src="js/finstReportCurrency.js?v=20260809h"></script>
+  <!-- hb3d header controls: preference dropdowns + icon-only auth button -->
+  <script type="module" src="js/components/headerControls.js?v=20261215a"></script>
   
   <!-- Additional CSS for settings -->
   <style>
@@ -1148,7 +1161,7 @@
 
   <!-- HB3D map layer re-loaded AFTER the inline <style> above, so it wins at equal
        specificity over the legacy inline rules (.setting-select/.setting-input/etc). -->
-  <link rel="stylesheet" href="css/hb3d-cabinet-map.css?v=20261214a">
+  <link rel="stylesheet" href="css/hb3d-cabinet-map.css?v=20261215a">
 
 <!-- ======================== -->
   <!-- ANDROID FREEZE DETECTOR (TEMPORARY) -->

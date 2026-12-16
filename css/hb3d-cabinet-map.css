@@ -253,14 +253,230 @@ a:hover { color: var(--hb3d-gold-100); }
   color: var(--hb3d-text-primary);
 }
 
+/* ==========================================================================
+ * Header controls — preference dropdowns + icon-only auth button
+ * (parity with the invest / money twins; presentation only — the native
+ * <select>s stay the state holders, the auth flow stays in the legacy
+ * controller investTopbarControls.js)
+ * ========================================================================== */
+
+/* The short legacy captions (CCY / UNIT / TZ) are not shown: the trigger
+   carries the current value ("Рубль" / "Метрическая" / "Москва (MSK)"),
+   exactly like the twins. The spans stay in the DOM (i18n keys intact). */
+.pref-switch.pref-dd .pref-switch__label { display: none; }
+
+.pref-switch.pref-dd {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 6px;
+  /* the legacy .pref-switch uppercases the whole row — owner bans that look */
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 12px;
+  color: var(--hb3d-text-secondary);
+}
+.pref-dd__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 34px;
+  padding-block: 4px;
+  padding-inline: 10px;
+  background-color: var(--hb3d-surface-raised);
+  color: var(--hb3d-text-secondary);
+  border: 1px solid var(--hb3d-hairline);
+  border-radius: var(--hb3d-radius-sm);
+  font-family: var(--hb3d-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--hb3d-dur-fast) var(--hb3d-ease),
+    border-color var(--hb3d-dur-fast) var(--hb3d-ease),
+    background-color var(--hb3d-dur-fast) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-fast) var(--hb3d-ease);
+}
+.pref-dd__trigger:hover,
+.pref-dd__trigger.is-open {
+  color: var(--hb3d-text-primary);
+  border-color: var(--hb3d-hairline-strong);
+  background-color: var(--hb3d-surface-raised-hover);
+}
+.pref-dd__trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring);
+}
+/* the chevron: a small gold-neutral caret that flips when the panel opens */
+.pref-dd__trigger::after {
+  content: "";
+  display: inline-block;
+  inline-size: 5px;
+  block-size: 5px;
+  border-block-end: 1.5px solid currentcolor;
+  border-inline-end: 1.5px solid currentcolor;
+  transform: rotate(45deg);
+  transition: transform var(--hb3d-dur-fast) var(--hb3d-ease);
+  margin-block-start: -2px;
+}
+.pref-dd__trigger.is-open::after {
+  transform: rotate(-135deg);
+  margin-block-start: 2px;
+}
+/* the value span lives inside .pref-switch, so the legacy `.pref-switch span`
+   rule has to be out-specified (it is muted + !important sized on mobile) */
+.pref-switch .pref-dd__value {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--hb3d-text-primary);
+  font-size: 12px !important;
+  font-weight: 600;
+}
+/* keyboard focus on the (visually hidden) native select lights the trigger */
+.pref-switch.pref-dd:focus-within .pref-dd__trigger {
+  box-shadow: var(--hb3d-focus-ring);
+}
+
+/* The native select stays the state holder: visually hidden, still focusable
+   and still 44x44 so the touch-target audit keeps passing. */
+.pref-switch select.pref-dd__native {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 44px !important;
+  block-size: 44px !important;
+  min-inline-size: 44px !important;
+  max-inline-size: 44px !important;
+  min-block-size: 44px !important;
+  max-block-size: 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(50%);
+}
+
+/* portalled panel (lives in <body>, above the mobile drawer) */
+.pref-dd__panel {
+  position: fixed;
+  z-index: 1200;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 160px;
+  max-inline-size: min(320px, calc(100vw - 24px));
+  padding: 8px;
+  background-color: var(--hb3d-surface-raised);
+  border: 1px solid var(--hb3d-hairline-strong);
+  border-radius: var(--hb3d-radius-md);
+  box-shadow: var(--hb3d-shadow-raised-outer), 0 0 16px var(--hb3d-gold-glow-soft);
+}
+.pref-dd__panel.is-open { display: flex; }
+.pref-dd__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding-block: 6px;
+  padding-inline: 10px;
+  border: 0;
+  border-radius: var(--hb3d-radius-sm);
+  background: transparent;
+  color: var(--hb3d-text-secondary);
+  font-family: var(--hb3d-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--hb3d-dur-fast) var(--hb3d-ease),
+    color var(--hb3d-dur-fast) var(--hb3d-ease);
+}
+.pref-dd__item:hover {
+  background-color: var(--hb3d-surface-tint-hover);
+  color: var(--hb3d-gold-300);
+}
+.pref-dd__item.is-selected {
+  color: var(--hb3d-gold-300);
+  background-color: var(--hb3d-surface-tint);
+}
+.pref-dd__item:focus-visible {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring);
+}
+
+/* auth button -> icon only (guest glyph <-> user glyph).
+ * 44x44 on every breakpoint: the icon is the only affordance, so the hit area
+ * has to carry the touch target (WCAG 2.5.8 / project gate >= 44px). */
+.auth-btn.rail-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--hb3d-hairline);
+  border-radius: var(--hb3d-radius-sm);
+  background-color: var(--hb3d-surface-raised);
+  background-image: none;
+  color: var(--hb3d-text-secondary);
+  box-shadow: none;
+  text-shadow: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--hb3d-dur-fast) var(--hb3d-ease),
+    border-color var(--hb3d-dur-fast) var(--hb3d-ease),
+    background-color var(--hb3d-dur-fast) var(--hb3d-ease),
+    box-shadow var(--hb3d-dur-fast) var(--hb3d-ease);
+}
+.auth-btn.rail-icon-btn:hover {
+  color: var(--hb3d-gold-300);
+  border-color: var(--hb3d-border-gold);
+  background-color: var(--hb3d-surface-raised-hover);
+  background-image: none;
+  box-shadow: 0 0 10px var(--hb3d-gold-glow-soft);
+  filter: none;
+}
+.auth-btn.rail-icon-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--hb3d-focus-ring);
+}
+.auth-btn.rail-icon-btn.is-user {
+  color: var(--hb3d-gold-300);
+  border-color: var(--hb3d-border-gold);
+  box-shadow: 0 0 8px var(--hb3d-gold-glow-soft);
+}
+.rail-icon {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* state swap: guest glyph for guests, user glyph when signed in */
+.rail-icon--user { display: none; }
+.auth-btn.rail-icon-btn.is-user .rail-icon--guest { display: none; }
+.auth-btn.rail-icon-btn.is-user .rail-icon--user { display: block; }
+.auth-btn__label { display: none; }
+
 /* ---- native <select> affordance ------------------------------------------
  * The hb3d UA reset strips the platform dropdown arrow (appearance:none) and
  * the package's own `.hb3d-select` (gold chevron) is not used by the legacy
  * cabinet markup. Restoring the native affordance keeps every control
  * readable as a dropdown (parity with the pre-migration UI); the root sets
  * `color-scheme: dark`, so the platform arrow renders light on the sage
- * surface. */
-.hb3d-root select:not(.hb3d-select) {
+ * surface. The pref-dd selects are visually hidden and keep the reset. */
+.hb3d-root select:not(.hb3d-select):not(.pref-dd__native) {
   -webkit-appearance: auto;
   appearance: auto;
 }
@@ -307,6 +523,40 @@ body.header-rails-active .header-rail-right {
   .header-meta .pref-switch select,
   .header-meta .lang-mobile-select,
   .header-meta .auth-btn { min-height: 44px !important; }
+  /* the legacy drawer turns every preference row into a 2-column grid
+     (label | native select) and stretches the auth button to the full drawer
+     width — the hb3d controls are custom: the trigger IS the control and the
+     native select is only the hidden state holder. */
+  .header-meta .pref-switch.pref-dd {
+    display: inline-flex !important;
+    width: 100% !important;
+    grid-template-columns: none !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+  }
+  .header-meta .pref-switch.pref-dd .pref-dd__trigger {
+    inline-size: 100%;
+    min-block-size: 44px;
+    justify-content: space-between;
+  }
+  .header-meta .pref-switch.pref-dd select.pref-dd__native {
+    inline-size: 44px !important;
+    min-inline-size: 44px !important;
+    max-inline-size: 44px !important;
+    block-size: 44px !important;
+    min-block-size: 44px !important;
+    max-block-size: 44px !important;
+    justify-self: auto !important;
+  }
+  .header-meta .auth-btn.rail-icon-btn {
+    inline-size: 44px !important;
+    min-inline-size: 44px !important;
+    max-inline-size: 44px !important;
+    block-size: 44px !important;
+    min-block-size: 44px !important;
+    max-block-size: 44px !important;
+    align-self: flex-start;
+  }
   /* the legacy drawer pins the home button to 40x40 with !important */
   .header-meta .home-button {
     min-width: 44px !important;
@@ -1204,6 +1454,75 @@ tr:nth-child(even) td,
 }
 .year-btn:focus-visible { outline: none; box-shadow: var(--hb3d-focus-ring); }
 
+/* The package UA reset zeroes the button padding, so the legacy metrics have
+   to be re-declared here — otherwise the digits overflow their buttons and
+   the year becomes unreadable. */
+.year-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 56px;
+  padding: 10px 18px;
+  font-family: var(--hb3d-font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.year-selector-buttons { gap: 8px; }
+@media (max-width: 768px) {
+  .year-btn {
+    min-block-size: 44px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .year-selector-buttons { gap: 6px; }
+}
+
+/* ---- mobile fullscreen report ("Просмотр") -------------------------------
+ * The legacy overlay is a navy plate with a cyan close button — on a phone
+ * it is the only screen the owner sees, so it has to be sage + gold. */
+.section-mobile-hint {
+  border-color: var(--hb3d-border-gold);
+  color: var(--hb3d-gold-100);
+  background: var(--hb3d-surface-raised);
+  animation: hb3d-section-hint-pulse 1.8s ease-in-out infinite;
+}
+@keyframes hb3d-section-hint-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--hb3d-gold-500) 34%, transparent);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--hb3d-gold-500) 0%, transparent);
+  }
+}
+.section-mobile-close {
+  border: 1px solid var(--hb3d-border-gold);
+  background: var(--hb3d-surface-inset);
+  color: var(--hb3d-text-primary);
+}
+.report-mobile-overlay {
+  background: var(--hb3d-scrim);
+}
+.report-mobile-overlay .report-section.mobile-expanded {
+  background: var(--hb3d-surface-page);
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+}
+.report-mobile-overlay .report-section.mobile-expanded h3 {
+  background: var(--hb3d-surface-raised);
+  color: var(--hb3d-text-primary);
+}
+
 .report-section {
   background: var(--hb3d-surface-inset);
   background-image: none;
@@ -1695,13 +2014,22 @@ tr:nth-child(even) td,
 .unit-details-backdrop { background: var(--hb3d-scrim); }
 .unit-details-dialog {
   background: var(--hb3d-surface-panel);
+  background-image: none;
   border: 1px solid var(--hb3d-border-gold);
+  border-radius: var(--hb3d-radius-md);
   box-shadow: var(--hb3d-shadow-menu);
+  color: var(--hb3d-text-primary);
 }
 .unit-details-close {
+  inline-size: 44px;
+  block-size: 44px;
   border: 1px solid var(--hb3d-border-gold);
   background: var(--hb3d-surface-inset);
   color: var(--hb3d-text-primary);
+}
+.unit-details-close:hover {
+  border-color: var(--hb3d-gold-300);
+  color: var(--hb3d-gold-300);
 }
 .unit-details-header h3 { color: var(--hb3d-gold-300); }
 .unit-details-header p,
@@ -1899,40 +2227,27 @@ body * {
 }
 
 /* ==========================================================================
- * Loading spinner (css/components/spinner.css) — cyan conic ring -> gold
+ * Loading spinner (css/components/spinner.css) — cyan conic ring / mobile
+ * cyan pulse -> the sales-style gold arc family (track + gold arc + glow).
+ * The legacy mobile block swaps the ring for a cyan border pulse, so the
+ * arc metrics are re-declared here for every breakpoint.
  * ========================================================================== */
 .spinner {
-  background: conic-gradient(
-    from 0deg,
-    color-mix(in srgb, var(--hb3d-gold-500) 24%, transparent) 0deg 275deg,
-    var(--hb3d-gold-500) 315deg 360deg
-  );
-  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--hb3d-gold-500) 42%, transparent));
+  inline-size: 48px;
+  block-size: 48px;
+  border: 3px solid var(--hb3d-loader-track);
+  border-block-start-color: var(--hb3d-loader-stop-1);
+  border-inline-end-color: var(--hb3d-loader-stop-3);
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  filter: none;
+  box-shadow: 0 0 10px var(--hb3d-loader-arc-glow);
+  animation: hb3d-spinner-arc 0.9s linear infinite;
 }
-@media (max-width: 768px) {
-  .spinner {
-    background: none;
-    border: 4px solid color-mix(in srgb, var(--hb3d-gold-500) 56%, transparent);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--hb3d-gold-500) 18%, transparent);
-    filter: none;
-    animation: hb3d-spinner-pulse 1.1s ease-in-out infinite;
-  }
-}
-@keyframes hb3d-spinner-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.72;
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--hb3d-gold-500) 16%, transparent),
-      0 0 14px color-mix(in srgb, var(--hb3d-gold-500) 16%, transparent);
-  }
-  50% {
-    transform: scale(1.05);
-    opacity: 1;
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--hb3d-gold-500) 24%, transparent),
-      0 0 22px color-mix(in srgb, var(--hb3d-gold-500) 24%, transparent);
-  }
+@keyframes hb3d-spinner-arc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* ==========================================================================
