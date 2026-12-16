@@ -113,9 +113,12 @@ a:hover { color: var(--hb3d-gold-100); }
     0 8px 18px var(--hb3d-shadow-ink);
 }
 
-/* Home button -> invest parity: a 30x30 plate with a 17px glyph.
- * The button box stays 44x44 (the icon is the only affordance, so the hit area
- * has to carry the touch target); the plate is drawn by ::before. */
+/* Home button -> invest / sales parity: the element IS the plate, a snug
+ * square box with a 17px glyph (the twins draw it exactly that way: the
+ * container hugs the icon instead of floating in an oversized transparent
+ * box). Desktop 34x34 like invest's .home-button, mobile 40x40 like the
+ * legacy pin / invest / sales; the painted plate is the element itself and a
+ * transparent ::after ring keeps the 44x44 touch target. */
 .home-button,
 .topbar .home-button,
 .header-meta .home-button {
@@ -123,63 +126,56 @@ a:hover { color: var(--hb3d-gold-100); }
   inset: auto;
   display: inline-grid;
   place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: 34px;
+  block-size: 34px;
+  min-inline-size: 34px;
+  min-block-size: 34px;
   padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  background-image: none;
-  box-shadow: none;
-  backdrop-filter: none;
-  color: var(--hb3d-gold-300);
-}
-.home-button::before,
-.topbar .home-button::before,
-.header-meta .home-button::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
   border: 1px solid var(--hb3d-border-gold);
   border-radius: var(--hb3d-radius-sm);
   background-color: var(--hb3d-surface-raised);
+  background-image: none;
   box-shadow: var(--hb3d-shadow-raised);
+  backdrop-filter: none;
+  color: var(--hb3d-gold-300);
   transition: border-color var(--hb3d-dur-fast) var(--hb3d-ease),
     background-color var(--hb3d-dur-fast) var(--hb3d-ease),
     box-shadow var(--hb3d-dur-fast) var(--hb3d-ease);
+}
+/* transparent 44x44 hit area around the 40x40 plate (explicit box: the
+ * pseudo's containing block is the PADDING box, so an `inset` alone would
+ * depend on the border width) */
+.home-button::after,
+.topbar .home-button::after,
+.header-meta .home-button::after {
+  content: "";
+  position: absolute;
+  inline-size: 44px;
+  block-size: 44px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: inherit;
 }
 .home-button:hover,
 .topbar .home-button:hover,
 .header-meta .home-button:hover {
   transform: translateY(-1px);
   color: var(--hb3d-gold-100);
-}
-.home-button:hover::before,
-.topbar .home-button:hover::before,
-.header-meta .home-button:hover::before {
   border-color: var(--hb3d-border-gold-strong);
   background-color: var(--hb3d-surface-raised-hover);
   box-shadow: var(--hb3d-shadow-raised-gold);
 }
 .home-button:focus-visible,
-.topbar .home-button:focus-visible {
+.topbar .home-button:focus-visible,
+.header-meta .home-button:focus-visible {
   outline: none;
-  box-shadow: none;
-}
-.home-button:focus-visible::before,
-.topbar .home-button:focus-visible::before,
-.header-meta .home-button:focus-visible::before {
-  border-color: var(--hb3d-gold-500);
   box-shadow: var(--hb3d-focus-ring);
 }
 .home-button svg,
 .topbar .home-button svg {
   inline-size: 17px;
   block-size: 17px;
-  /* the plate is a positioned pseudo-element: it paints above the static
-   * glyph, so the glyph needs its own stacking slot */
-  position: relative;
-  z-index: 1;
 }
 
 .identity-chip {
@@ -285,7 +281,24 @@ a:hover { color: var(--hb3d-gold-100); }
   border-color: var(--hb3d-gold-500);
   box-shadow: var(--hb3d-focus-ring);
 }
-.menu-toggle-btn { min-width: 44px; min-height: 44px; }
+.menu-toggle-btn {
+  position: relative;
+  inline-size: 40px;
+  block-size: 40px;
+  min-width: 40px;
+  min-height: 40px;
+}
+/* transparent 44x44 hit area around the 40x40 burger plate */
+.menu-toggle-btn::after {
+  content: "";
+  position: absolute;
+  inline-size: 44px;
+  block-size: 44px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: inherit;
+}
 
 .pref-switch span { color: var(--hb3d-text-muted); }
 .pref-switch select {
@@ -331,17 +344,16 @@ a:hover { color: var(--hb3d-gold-100); }
 .pref-dd__trigger {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-block-size: 34px;
-  padding-block: 4px;
-  padding-inline: 10px;
+  gap: var(--hb3d-space-2);
+  min-block-size: var(--hb3d-control-height-sm);
+  padding-block: 2px;
+  padding-inline: var(--hb3d-space-2);
   background-color: var(--hb3d-surface-raised);
   color: var(--hb3d-text-secondary);
   border: 1px solid var(--hb3d-hairline);
   border-radius: var(--hb3d-radius-sm);
   font-family: var(--hb3d-font-sans);
   font-size: 12px;
-  font-weight: 600;
   cursor: pointer;
   transition: color var(--hb3d-dur-fast) var(--hb3d-ease),
     border-color var(--hb3d-dur-fast) var(--hb3d-ease),
@@ -435,10 +447,9 @@ a:hover { color: var(--hb3d-gold-100); }
 .pref-dd__item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-block-size: 44px;
-  padding-block: 6px;
-  padding-inline: 10px;
+  gap: var(--hb3d-space-2);
+  padding-block: var(--hb3d-space-1);
+  padding-inline: var(--hb3d-space-2);
   border: 0;
   border-radius: var(--hb3d-radius-sm);
   background: transparent;
@@ -465,22 +476,21 @@ a:hover { color: var(--hb3d-gold-100); }
 }
 
 /* auth button -> icon only (guest glyph <-> user glyph).
- * Invest parity: a 30x30 plate with a 17px glyph. The button box stays 44x44
- * on every breakpoint: the icon is the only affordance, so the hit area has to
- * carry the touch target (WCAG 2.5.8 / project gate >= 44px). The plate is
- * drawn by ::before, the box itself stays transparent. */
+ * Invest parity: the element IS the plate — a snug 30x30 box with a 17px
+ * glyph (rim + raised surface, exactly like .rail-icon-btn in invest). The
+ * transparent ::after ring keeps the 44x44 touch target. */
 .auth-btn.rail-icon-btn {
   position: relative;
   display: inline-grid;
   place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
-  min-inline-size: 44px;
-  min-block-size: 44px;
+  inline-size: 30px;
+  block-size: 30px;
+  min-inline-size: 30px;
+  min-block-size: 30px;
   padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
+  border: 1px solid var(--hb3d-hairline);
+  border-radius: var(--hb3d-radius-sm);
+  background-color: var(--hb3d-surface-raised);
   background-image: none;
   color: var(--hb3d-text-secondary);
   box-shadow: none;
@@ -488,44 +498,34 @@ a:hover { color: var(--hb3d-gold-100); }
   text-decoration: none;
   cursor: pointer;
   filter: none;
-  transition: color var(--hb3d-dur-fast) var(--hb3d-ease);
-}
-.auth-btn.rail-icon-btn::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px solid var(--hb3d-hairline);
-  border-radius: var(--hb3d-radius-sm);
-  background-color: var(--hb3d-surface-raised);
-  box-shadow: none;
-  transition: border-color var(--hb3d-dur-fast) var(--hb3d-ease),
+  transition: color var(--hb3d-dur-fast) var(--hb3d-ease),
+    border-color var(--hb3d-dur-fast) var(--hb3d-ease),
     background-color var(--hb3d-dur-fast) var(--hb3d-ease),
     box-shadow var(--hb3d-dur-fast) var(--hb3d-ease);
 }
+/* transparent 44x44 hit area around the 30x30 plate */
+.auth-btn.rail-icon-btn::after {
+  content: "";
+  position: absolute;
+  inline-size: 44px;
+  block-size: 44px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: inherit;
+}
 .auth-btn.rail-icon-btn:hover {
   color: var(--hb3d-gold-300);
-  background: none;
-  background-image: none;
-  box-shadow: none;
-  filter: none;
-}
-.auth-btn.rail-icon-btn:hover::before {
-  border-color: var(--hb3d-border-gold);
   background-color: var(--hb3d-surface-raised-hover);
+  border-color: var(--hb3d-border-gold);
   box-shadow: 0 0 10px var(--hb3d-gold-glow-soft);
 }
 .auth-btn.rail-icon-btn:focus-visible {
   outline: none;
-  box-shadow: none;
-}
-.auth-btn.rail-icon-btn:focus-visible::before {
-  border-color: var(--hb3d-gold-500);
   box-shadow: var(--hb3d-focus-ring);
 }
 .auth-btn.rail-icon-btn.is-user {
   color: var(--hb3d-gold-300);
-}
-.auth-btn.rail-icon-btn.is-user::before {
   border-color: var(--hb3d-border-gold);
   box-shadow: 0 0 8px var(--hb3d-gold-glow-soft);
 }
@@ -537,9 +537,6 @@ a:hover { color: var(--hb3d-gold-100); }
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-  /* above the ::before plate (see .home-button svg) */
-  position: relative;
-  z-index: 1;
 }
 /* state swap: guest glyph for guests, user glyph when signed in */
 .rail-icon--user { display: none; }
@@ -596,11 +593,10 @@ body.header-rails-active .header-rail-right {
 .menu-backdrop { background: var(--hb3d-scrim); }
 @media (max-width: 900px) {
   .header-meta { border-left: 1px solid color-mix(in srgb, var(--hb3d-gold-500) 45%, transparent); }
-  .header-meta .home-button,
+  /* the icon containers hug their glyph (40x40 home, 30x30 auth) and carry a
+     transparent 44x44 touch ring instead of padding the box out */
   .header-meta .lang-btn,
-  .header-meta .pref-switch select,
-  .header-meta .lang-mobile-select,
-  .header-meta .auth-btn { min-height: 44px !important; }
+  .header-meta .pref-switch select { min-height: 44px !important; }
   /* the legacy drawer turns every preference row into a 2-column grid
      (label | native select) and stretches the auth button to the full drawer
      width — the hb3d controls are custom: the trigger IS the control and the
@@ -627,25 +623,29 @@ body.header-rails-active .header-rail-right {
     justify-self: auto !important;
   }
   .header-meta .auth-btn.rail-icon-btn {
-    inline-size: 44px !important;
-    min-inline-size: 44px !important;
-    max-inline-size: 44px !important;
-    block-size: 44px !important;
-    min-block-size: 44px !important;
-    max-block-size: 44px !important;
+    inline-size: 30px !important;
+    min-inline-size: 30px !important;
+    max-inline-size: 30px !important;
+    block-size: 30px !important;
+    min-block-size: 30px !important;
+    max-block-size: 30px !important;
     align-self: flex-start;
   }
   /* the legacy drawer pins the home button to 40x40 with !important */
   .header-meta .home-button {
-    min-width: 44px !important;
-    width: 44px !important;
-    height: 44px !important;
+    min-width: 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    border-radius: var(--hb3d-radius-sm) !important;
   }
   /* ...and so does the mobile topbar home button */
   .brand-wrap .home-button {
-    min-width: 44px !important;
-    width: 44px !important;
-    height: 44px !important;
+    min-width: 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    border-radius: var(--hb3d-radius-sm) !important;
   }
   /* the legacy mobile drawer paints itself with !important, so the map has to
      answer with !important as well (navy plate -> sage plate) */
@@ -1069,9 +1069,12 @@ input[type="file"]::file-selector-button {
   box-shadow: var(--hb3d-shadow-menu);
 }
 .dropdown-item {
-  color: var(--hb3d-text-primary);
+  color: var(--hb3d-text-secondary);
   background: transparent;
   border-radius: var(--hb3d-radius-sm);
+  font-family: var(--hb3d-font-sans);
+  font-size: 13px;
+  font-weight: 600;
 }
 .dropdown-item:hover,
 .dropdown-item:focus-visible {
@@ -1114,19 +1117,21 @@ input[type="file"]::file-selector-button {
   padding: 10px 16px;
   border-radius: var(--hb3d-radius-pill);
 }
-/* Mobile language select: the legacy 54px box clipped "RU" down to "R" — the
- * package UA reset killed the 11px label (font-size: inherit -> 16px) while the
- * native dropdown arrow kept its own space. Widen the control and restore a
- * compact label so the whole language code stays readable. */
+/* Mobile language select -> sales parity: a compact 54x40 control with an
+ * 11px label. The legacy 54px box clipped "RU" down to "R" because the
+ * package UA reset killed the 11px label (font-size: inherit -> 16px) while
+ * the native dropdown arrow kept its own space — so the size AND the padding
+ * are declared explicitly here (the reset zeroes padding). At 54px the
+ * control also stops climbing onto the centred Arabic brand. */
 .lang-mobile-select {
-  inline-size: 76px;
-  min-inline-size: 76px;
-  max-inline-size: 76px;
-  block-size: 44px;
-  min-block-size: 44px;
-  max-block-size: 44px;
-  padding: 8px 4px 8px 10px;
-  font-size: 13px;
+  inline-size: 54px;
+  min-inline-size: 54px;
+  max-inline-size: 54px;
+  block-size: 40px;
+  min-block-size: 40px;
+  max-block-size: 40px;
+  padding: 6px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1;
   text-align: start;
@@ -1139,9 +1144,7 @@ input[type="file"]::file-selector-button {
 }
 .btn-close,
 .btn-icon,
-.dashboard-back-icon,
-.home-button,
-.menu-toggle-btn {
+.dashboard-back-icon {
   min-width: 44px;
   min-height: 44px;
 }
