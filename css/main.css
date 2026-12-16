@@ -12,58 +12,58 @@
  */
 
 /* ==================== BASE ==================== */
-@import "./base/reset.css?v=20261216b";
-@import "./base/variables.css?v=20261216b";
-@import "./base/buttons-3d-variables.css?v=20261216b";
-@import "./base/typography.css?v=20261216b";
+@import "./base/reset.css?v=20261216c";
+@import "./base/variables.css?v=20261216c";
+@import "./base/buttons-3d-variables.css?v=20261216c";
+@import "./base/typography.css?v=20261216c";
 
 /* ==================== LAYOUT ==================== */
-@import "./layout/body.css?v=20261216b";
-@import "./layout/container.css?v=20261216b";
-@import "./layout/visibility.css?v=20261216b";
+@import "./layout/body.css?v=20261216c";
+@import "./layout/container.css?v=20261216c";
+@import "./layout/visibility.css?v=20261216c";
 
 /* ==================== EFFECTS ==================== */
-@import "./effects/backgrounds.css?v=20261216b";
-@import "./effects/animations.css?v=20261216b";
+@import "./effects/backgrounds.css?v=20261216c";
+@import "./effects/animations.css?v=20261216c";
 
 /* ==================== COMPONENTS ==================== */
-@import "./components/spinner.css?v=20261216b";
-@import "./components/buttons.css?v=20261216b";
-@import "./components/buttons-3d.css?v=20261216b";
-@import "./components/forms.css?v=20261216b";
-@import "./components/cards.css?v=20261216b";
-@import "./components/dropdown.css?v=20261216b";
-@import "./components/modal.css?v=20261216b";
-@import "./components/languageSwitcher.css?v=20261216b";  /* ✅ NEW: Language switcher */
-@import "./components/hayati-id.css?v=20261216b";
-@import "./components/home-button.css?v=20261216b";
-@import "./components/invest-topbar.css?v=20261216b";
-@import "./components/bitrix-widget.css?v=20261216b";
+@import "./components/spinner.css?v=20261216c";
+@import "./components/buttons.css?v=20261216c";
+@import "./components/buttons-3d.css?v=20261216c";
+@import "./components/forms.css?v=20261216c";
+@import "./components/cards.css?v=20261216c";
+@import "./components/dropdown.css?v=20261216c";
+@import "./components/modal.css?v=20261216c";
+@import "./components/languageSwitcher.css?v=20261216c";  /* ✅ NEW: Language switcher */
+@import "./components/hayati-id.css?v=20261216c";
+@import "./components/home-button.css?v=20261216c";
+@import "./components/invest-topbar.css?v=20261216c";
+@import "./components/bitrix-widget.css?v=20261216c";
 
 /* ==================== SCREENS ==================== */
-@import "./screens/loading.css?v=20261216b";
+@import "./screens/loading.css?v=20261216c";
 
 /* ==================== MODULES (isolated) ==================== */
-@import "../cabinet/cabinet.css?v=20261216b";
-@import "../accountDashboard/dashboard.css?v=20261216b";
-@import "../finStatement/financial-report.css?v=20261216b";
-@import "../offeringZone/offering-zone.css?v=20261216b";
-@import "../investments/investments.css?v=20261216b";
-@import "../businessTriangle/triangle.css?v=20261216b";
-@import "../20L/20L.css?v=20261216b";
-@import "../HayatiCoin/hayatiCoin.css?v=20261216b";
+@import "../cabinet/cabinet.css?v=20261216c";
+@import "../accountDashboard/dashboard.css?v=20261216c";
+@import "../finStatement/financial-report.css?v=20261216c";
+@import "../offeringZone/offering-zone.css?v=20261216c";
+@import "../investments/investments.css?v=20261216c";
+@import "../businessTriangle/triangle.css?v=20261216c";
+@import "../20L/20L.css?v=20261216c";
+@import "../HayatiCoin/hayatiCoin.css?v=20261216c";
 
 /* ==================== RESPONSIVE ==================== */
-@import "./responsive.css?v=20261216b";
+@import "./responsive.css?v=20261216c";
 
 
 /* ==================== HB3D (green-gold-brand-3d, SAGE) ==================== */
-@import "./hb3d/tokens.css?v=20261216b";
-@import "./hb3d/components.css?v=20261216b";
-@import "./hb3d/hb3d-home.css?v=20261216b";
-@import "./hb3d/hb3d-header.css?v=20261216b";
-@import "./hb3d/hb3d-loader.css?v=20261216b";
-@import "./hb3d-cabinet-map.css?v=20261216b";
+@import "./hb3d/tokens.css?v=20261216c";
+@import "./hb3d/components.css?v=20261216c";
+@import "./hb3d/hb3d-home.css?v=20261216c";
+@import "./hb3d/hb3d-header.css?v=20261216c";
+@import "./hb3d/hb3d-loader.css?v=20261216c";
+@import "./hb3d-cabinet-map.css?v=20261216c";
 
 /* Hide translatable text until i18n is applied to prevent mojibake flash */
 body.i18n-pending [data-i18n]:not(input):not(textarea) {

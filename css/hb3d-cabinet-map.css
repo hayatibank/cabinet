@@ -387,15 +387,19 @@ a:hover { color: var(--hb3d-gold-100); }
   margin-block-start: 2px;
 }
 /* the value span lives inside .pref-switch, so the legacy `.pref-switch span`
-   rule has to be out-specified (it is muted + !important sized on mobile) */
+   rule has to be out-specified (it is muted + !important sized on mobile).
+   Round 5 (owner): the menu headings (currency / metric / timezone) must be
+   QUIET - thin + grey, exactly like the live invest twin (the muted grey
+   token). They used to be white + 600, which shouted louder than the rest of
+   the header (invest renders the same value in the muted grey). */
 .pref-switch .pref-dd__value {
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--hb3d-text-primary);
+  color: var(--hb3d-text-muted);
   font-size: 12px !important;
-  font-weight: 600;
+  font-weight: 400;
 }
 /* keyboard focus on the (visually hidden) native select lights the trigger */
 .pref-switch.pref-dd:focus-within .pref-dd__trigger {
@@ -584,11 +588,15 @@ body.header-rails-active .header-rail-right {
   border-radius: var(--hb3d-radius-pill);
 }
 
-/* ---- drawer (mobile) ----------------------------------------------------- */
+/* ---- header right column -------------------------------------------------
+ * Round 5 (owner): the desktop strip between the Arabic brand plate and the
+ * language switch must read as ONE header surface. The map painted
+ * .header-meta with its own panel/inset gradient, so that band came out
+ * darker than the topbar (the red-marked strip in the owner's screenshot).
+ * The live invest twin keeps .header-meta transparent -> same approach; the
+ * mobile drawer still gets its own plate inside the media query below. */
 .header-meta {
-  background:
-    radial-gradient(120% 55% at 100% 0%, var(--hb3d-gold-glow-soft), transparent 62%),
-    linear-gradient(180deg, color-mix(in srgb, var(--hb3d-surface-panel) 97%, transparent), color-mix(in srgb, var(--hb3d-surface-inset) 97%, transparent));
+  background: transparent;
 }
 .menu-backdrop { background: var(--hb3d-scrim); }
 @media (max-width: 900px) {

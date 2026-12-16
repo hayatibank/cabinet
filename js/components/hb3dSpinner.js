@@ -9,7 +9,7 @@
  * (account navigation, dashboard, offering zone, financial report) are picked
  * up by the MutationObserver.
  */
-import { create, markup } from "../../css/hb3d/hb3d-loader.js?v=20261216b";
+import { create, markup } from "../../css/hb3d/hb3d-loader.js?v=20261216c";
 
 const MARK = "data-hb3d-spinner";
 const STAGES = [{ name: "load", weight: 100 }];
