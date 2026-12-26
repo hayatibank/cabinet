@@ -10,7 +10,7 @@
 // - Fixed duplicate showEditModal import
 
 import { getFinancialReport, calculateAnalysis } from './reportService.js?v=20260801f';
-import { initReportManager } from './reportManager.js?v=20260809d';
+import { initReportManager } from './reportManager.js?v=20261226a';
 import { 
   formatIncomeSection, 
   formatExpensesSection,
@@ -18,7 +18,7 @@ import {
   formatLiabilitiesSection,
   formatAnalysisSection,
   setReportCurrency 
-} from './reportFormatters.js?v=20260809d';
+} from './reportFormatters.js?v=20261226a';
 import { getFinstCurrency } from '../js/finstReportCurrency.js?v=20260809h';
 import { renderOfferingZone } from '../offeringZone/offeringZone.js?v=20260801e';
 
@@ -80,7 +80,7 @@ export async function renderFinancialReport(accountId, year = new Date().getFull
     initReportManager(accountId, year);
     
     // Import and expose showEditModal dynamically
-    const { showEditModal } = await import('./reportManager.js?v=20260809d');
+    const { showEditModal } = await import('./reportManager.js?v=20261226a');
     window.reportManager = { showEditModal };
     
     // Render report

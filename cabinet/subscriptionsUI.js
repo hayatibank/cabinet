@@ -5,7 +5,9 @@ import { getSession } from '../js/session.js';
 
 const PRODUCT_INFO = {
   'report-platform': { price: '199 ₽/мес', serviceUrl: 'https://finst.hayatibank.ru/' },
-  'money': { price: '299 ₽/мес', serviceUrl: 'https://money.hayatibank.ru/' }
+  'money': { price: '299 ₽/мес', serviceUrl: 'https://money.hayatibank.ru/' },
+  'report-platform-annual': { price: '1 990 ₽/год', serviceUrl: 'https://finst.hayatibank.ru/' },
+  'money-annual': { price: '2 990 ₽/год', serviceUrl: 'https://money.hayatibank.ru/' }
 };
 
 const SUB_STATUSES = ['active', 'expired'];
@@ -36,7 +38,8 @@ function formatDate(iso) {
 }
 
 function mapSub(productId, raw) {
-  const info = PRODUCT_INFO[productId] || { price: '-', serviceUrl: 'https://hayatibank.ru/pricing' };
+  // productId = ключ сервиса; raw.productId = что реально купили (месяц или год)
+  const info = PRODUCT_INFO[raw.productId] || PRODUCT_INFO[productId] || { price: '-', serviceUrl: 'https://hayatibank.ru/pricing' };
   return {
     productId,
     nameKey: `subscriptions.product.${productId}`,

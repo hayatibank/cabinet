@@ -2,8 +2,8 @@
 // CRUD management for financial report snapshot items
 
 import { getSession } from '../js/session.js?v=20260801e';
-import { renderFinancialReport } from './financialReport.js?v=20260809d';
-import { getCurrencySymbol } from './reportFormatters.js?v=20260809d';
+import { renderFinancialReport } from './financialReport.js?v=20261226a';
+import { getCurrencySymbol } from './reportFormatters.js?v=20261226a';
 import {
   buildSnapshotDocument,
   ensureSnapshotCollections,
