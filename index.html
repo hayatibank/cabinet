@@ -3,20 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style id="cabinetBootCritical">
+    /* Pre-JS critical ring — same standard spinner as hayatibank.ru / finance /
+       rko / invest: fixed opaque sage background, 123px ring with gold arc,
+       no words. Hidden as soon as app.js loads the fixed package page loader. */
+    #bootRing { position: fixed; inset: 0; z-index: 4000; display: grid; place-items: center; box-sizing: border-box; padding-bottom: 58px; background: #3f463f; }
+    #bootRing::before { content: ""; inline-size: 123px; block-size: 123px; box-sizing: border-box; border-radius: 50%; border: 9px solid #252b25; border-top-color: #f5ecd8; border-right-color: #c9a45c; animation: cabinetBootSpin 1.1s linear infinite; filter: drop-shadow(0 0 6px rgba(212, 189, 148, 0.3)); }
+    html.cabinet-booted #bootRing { display: none; }
+    @keyframes cabinetBootSpin { to { transform: rotate(1turn); } }
+    @media (prefers-reduced-motion: reduce) { #bootRing::before { animation-duration: 3s; } }
+  </style>
   <title data-i18n="app.title">🏦 FH of Hayati — Sign In</title>
   
   <!-- Favicon -->
-  <link rel="icon" href="/favicon.ico?v=20261216c" sizes="any">
-  <link rel="icon" type="image/png" sizes="120x120" href="/favicon-120.png?v=20261216c">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261216c">
+  <link rel="icon" href="/favicon.ico?v=20261226b" sizes="any">
+  <link rel="icon" type="image/png" sizes="120x120" href="/favicon-120.png?v=20261226b">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261226b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/main.css?v=20261216c">
+  <link rel="stylesheet" href="css/main.css?v=20261226b">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body class="i18n-pending">
+  <div id="bootRing" aria-hidden="true"></div>
   <header class="topbar">
     <div class="brand-wrap">
       <a class="logo-seal logo-seal-link" href="https://hayatibank.ru" aria-label="HayatiBank home">
@@ -539,12 +550,12 @@
 
   <!-- Profile Menu & Password Toggle Functions -->
   <script type="module" src="js/settings/profileSettings.js?v=20260801e"></script>
-  <script type="module" src="js/settings/profileEditor.js?v=20261216c"></script>
+  <script type="module" src="js/settings/profileEditor.js?v=20261226b"></script>
   <script type="module" src="js/finstReportCurrency.js?v=20260809h"></script>
   <!-- hb3d header controls: preference dropdowns + icon-only auth button -->
-  <script type="module" src="js/components/headerControls.js?v=20261216c"></script>
+  <script type="module" src="js/components/headerControls.js?v=20261226b"></script>
   <!-- hb3d spinner: legacy .spinner -> sales-style loader (ring + %) -->
-  <script type="module" src="js/components/hb3dSpinner.js?v=20261216c"></script>
+  <script type="module" src="js/components/hb3dSpinner.js?v=20261226b"></script>
   
   <!-- Additional CSS for settings -->
   <style>
@@ -1163,7 +1174,7 @@
 
   <!-- HB3D map layer re-loaded AFTER the inline <style> above, so it wins at equal
        specificity over the legacy inline rules (.setting-select/.setting-input/etc). -->
-  <link rel="stylesheet" href="css/hb3d-cabinet-map.css?v=20261216c">
+  <link rel="stylesheet" href="css/hb3d-cabinet-map.css?v=20261226b">
 
 <!-- ======================== -->
   <!-- ANDROID FREEZE DETECTOR (TEMPORARY) -->
@@ -1213,7 +1224,7 @@
   </script>
 
   <!-- Firebase & App -->
-  <script type="module" src="app.js?v=20261226a"></script>
+  <script type="module" src="app.js?v=20261226b"></script>
 
 </body>
 </html>

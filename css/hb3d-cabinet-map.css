@@ -2374,6 +2374,24 @@ body * {
   font-size: 20px;
 }
 
+/* Boot loader (same standard as hayatibank.ru / finance / rko / invest):
+   pre-JS #bootRing hands over to js/boot-loader.js — fixed opaque sage host
+   covering the whole screen with the package page ring, % and stage labels. */
+.cabinet-boot-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-items: center;
+  background: var(--hb3d-surface-page);
+}
+.cabinet-boot-loader .hb3d-loader--page {
+  inline-size: min(420px, calc(100vw - 32px));
+}
+.cabinet-boot-loader .hb3d-loader__stage {
+  color: var(--hb3d-text-secondary);
+}
+
 /* ==========================================================================
  * Account picker screen — the legacy ID rules (0,3,0) out-rank the class
  * map, so the sage plate has to be answered with the same specificity

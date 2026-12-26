@@ -27,25 +27,26 @@
 // - ADDED: Wait for DOM to be fully ready before first translation update
 
 // ==================== STEP 1: LOAD I18N FIRST ====================
-import './js/i18n-manager.js?v=20261226a';
-import './js/components/languageSwitcher.js?v=20261226a';
-import './js/components/investTopbarControls.js?v=20261226a';
+import './js/i18n-manager.js?v=20261226b';
+import './js/components/languageSwitcher.js?v=20261226b';
+import './js/components/investTopbarControls.js?v=20261226b';
 
 // ==================== STEP 2: FIREBASE IMPORTS ====================
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js';
 import { getAuth, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
 import { initializeFirestore, CACHE_SIZE_UNLIMITED } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js';
 
-import { FIREBASE_CONFIG } from './js/config.js?v=20261226a';
-import { getSession, saveSession, getCurrentChatId, listAllSessions } from './js/session.js?v=20261226a';
-import { showLoadingScreen, showAuthScreen, showCabinet } from './js/ui.js?v=20261226a';
-import { setupTokenInterceptor, setupPeriodicTokenCheck, setupBackgroundTokenRefresh, ensureFreshToken } from './js/tokenManager.js?v=20261226a';
-import { getUserData } from './js/userService.js?v=20261226a';
-import { setupSessionMonitor, setupVisibilityMonitor } from './js/sessionMonitor.js?v=20261226a';
-import { setupPreferencesCloudSync, refreshPreferencesCloudSync } from './js/settings/preferencesCloudSync.js?v=20261226a';
-import './js/accountActions.js?v=20261226a';
-import './cabinet/accountsUI.js?v=20261226a';
-import { claimHYC } from './HayatiCoin/hycService.js?v=20261226a';
+import { FIREBASE_CONFIG } from './js/config.js?v=20261226b';
+import { getSession, saveSession, getCurrentChatId, listAllSessions } from './js/session.js?v=20261226b';
+import { showLoadingScreen, showAuthScreen, showCabinet } from './js/ui.js?v=20261226b';
+import { createBootLoader, boot } from './js/boot-loader.js?v=20261226b';
+import { setupTokenInterceptor, setupPeriodicTokenCheck, setupBackgroundTokenRefresh, ensureFreshToken } from './js/tokenManager.js?v=20261226b';
+import { getUserData } from './js/userService.js?v=20261226b';
+import { setupSessionMonitor, setupVisibilityMonitor } from './js/sessionMonitor.js?v=20261226b';
+import { setupPreferencesCloudSync, refreshPreferencesCloudSync } from './js/settings/preferencesCloudSync.js?v=20261226b';
+import './js/accountActions.js?v=20261226b';
+import './cabinet/accountsUI.js?v=20261226b';
+import { claimHYC } from './HayatiCoin/hycService.js?v=20261226b';
 const ME_API_URL = 'https://api.hayatibank.ru/api/me';
 const B24_WIDGET_STATE_KEY = 'cabinetB24WidgetHidden';
 const B24_TOGGLE_DELAY_MS = 115000;
@@ -278,9 +279,25 @@ async function restoreSessionFromServerCookie(auth) {
   }
 }
 
+// Pre-JS critical ring in <head>/#bootRing hands over to the fixed package page
+// loader right before the app boots (same spinner as hayatibank.ru/finance/rko).
+document.documentElement.classList.add('cabinet-booted');
+document.getElementById('bootRing')?.remove();
+createBootLoader({
+  lang: (() => {
+    try {
+      const prefs = JSON.parse(localStorage.getItem('hayati_prefs_v1') || 'null');
+      const raw = String((prefs && prefs.language) || localStorage.getItem('hb_lang') || localStorage.getItem('hayati_lang') || 'ru').toLowerCase();
+      return raw === 'en' ? 'en' : 'ru';
+    } catch (_e) {
+      return 'ru';
+    }
+  })()
+});
+
 // ==================== INITIALIZATION ====================
 window.addEventListener('DOMContentLoaded', async () => {
-  
+  boot.step('i18n');
   try {
     setupMobileTopbarAutoHide();
     initAdaptiveHeaderRails();
@@ -312,6 +329,7 @@ window.addEventListener('DOMContentLoaded', async () => {
       
     }
     
+    boot.step('boot');
     // ==================== STEP 3: FIREBASE INIT ====================
     
     let app;
@@ -353,6 +371,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     
     showLoadingScreen(window.i18n.t('common.loading'));
     
+    boot.step('session');
     // ==================== STEP 7: SESSION CHECK ====================
     
     const chatId = getCurrentChatId();

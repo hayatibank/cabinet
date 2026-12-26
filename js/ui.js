@@ -4,6 +4,7 @@
 // - FIXED: Title updates on language change while staying on current screen
 // - KEPT: Existing screen/error/success APIs
 
+import { boot } from './boot-loader.js?v=20261226b';
 import { getHYCBalance } from '../HayatiCoin/hycService.js';
 import { renderHYCBalance } from '../HayatiCoin/hycUI.js';
 import { renderHayatiIdInCabinet } from './components/hayatiIdDisplay.js';
@@ -183,6 +184,8 @@ export function showLoadingScreen(message = 'Loading...') {
 }
 
 export function showAuthScreen(mode = 'login') {
+  boot.step('render');
+  boot.done();
   const target = new URL(UNIFIED_AUTH_URL);
   setReturnCookie(window.location.href);
   if (mode && mode !== 'login') target.searchParams.set('mode', mode);
@@ -191,6 +194,8 @@ export function showAuthScreen(mode = 'login') {
 
 export async function showCabinet(userData) {
   showScreen('cabinetScreen');
+  boot.step('render');
+  boot.done();
   setDocumentTitle('cabinet');
   setCabinetHeaderTitle(false);
 
