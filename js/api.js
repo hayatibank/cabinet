@@ -47,27 +47,40 @@ export async function linkTelegramAccount(uid, authToken, telegramData) {
 
 /**
  * Delete user account (backend endpoint)
+ * Returns { ok, status, code, error }. uid is taken from the token on the server.
  */
-export async function deleteUserAccount(uid, authToken) {
+export async function deleteUserAccount(authToken) {
   try {
     const response = await fetch(`${API_URL}/api/delete-account`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ uid, authToken })
+      body: JSON.stringify({ authToken })
     });
 
-    if (!response.ok) {
-      console.error('[api] Account deletion failed:', response.status);
-      return false;
+    let payload = null;
+    try {
+      payload = await response.json();
+    } catch (_e) {
+      payload = null;
     }
 
-    const result = await response.json();
-    return result.success === true;
+    if (!response.ok) {
+      const code = (payload && (payload.code || payload.error)) || '';
+      console.error('[api] Account deletion failed:', response.status, code);
+      return {
+        ok: false,
+        status: response.status,
+        code: String(code || ''),
+        error: (payload && (payload.error || payload.message)) || ''
+      };
+    }
+
+    return { ok: Boolean(payload && payload.success === true), status: response.status, code: '', error: '' };
   } catch (err) {
     console.error('[api] Error deleting account:', err);
-    return false;
+    return { ok: false, status: 0, code: 'NETWORK', error: String(err?.message || err || '') };
   }
 }
 
