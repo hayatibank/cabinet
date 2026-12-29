@@ -186,7 +186,7 @@ export async function getFinancialStatementInputItems(authToken) {
   }
 
   if (!referenceItemsPromise) {
-    referenceItemsPromise = loadAndSeedReferenceItems(authToken)
+    referenceItemsPromise = loadReferenceItems(authToken)
       .then((items) => {
         referenceItemsCache = items;
         return items;
@@ -274,41 +274,12 @@ export async function setFirestoreDocument(path, docId, data, authToken) {
   return response.json();
 }
 
-async function loadAndSeedReferenceItems(authToken) {
+// Reference items are seeded in Firestore by an admin (referenceBooksCabinet is
+// a read-only public prefix for regular users in the cabinet Firestore proxy).
+// This loader only reads and normalizes them.
+async function loadReferenceItems(authToken) {
   const existingDocs = await fetchFirestoreCollection(REFERENCE_COLLECTION_PATH, authToken);
-  const existingByCode = new Map(existingDocs.map((doc) => [String(doc.reportCode || '').trim(), doc]));
-
-  const writes = INPUT_ITEMS_SEED
-    .filter((seed) => needsReferenceUpsert(existingByCode.get(seed.reportCode), seed))
-    .map((seed) => {
-      const existing = existingByCode.get(seed.reportCode);
-      const docId = reportCodeToDocId(seed.reportCode);
-
-      return setFirestoreDocument(
-        REFERENCE_COLLECTION_PATH,
-        docId,
-        {
-          status: seed.status,
-          createdAt: existing?.createdAt || new Date().toISOString(),
-          label: seed.label,
-          reportSection: seed.reportSection,
-          reportSubsection: seed.reportSubsection,
-          reportCode: seed.reportCode,
-          order: seed.order
-        },
-        authToken
-      );
-    });
-
-  if (writes.length) {
-    await Promise.all(writes);
-  }
-
-  const finalDocs = writes.length
-    ? await fetchFirestoreCollection(REFERENCE_COLLECTION_PATH, authToken)
-    : existingDocs;
-
-  return normalizeReferenceItems(finalDocs);
+  return normalizeReferenceItems(existingDocs);
 }
 
 async function seedSnapshotCollections(accountId, year, authToken, referenceItems) {
@@ -419,19 +390,6 @@ function buildSnapshotDocument(item, amount = 0, createdAt = null) {
     labelMap: item.label,
     amount: Number(amount) || 0
   };
-}
-
-function needsReferenceUpsert(existing, seed) {
-  if (!existing) return true;
-
-  return (
-    String(existing.status || '') !== seed.status ||
-    String(existing.reportSection || '') !== seed.reportSection ||
-    String(existing.reportSubsection || '') !== seed.reportSubsection ||
-    String(existing.reportCode || '') !== seed.reportCode ||
-    Number(existing.order) !== Number(seed.order) ||
-    JSON.stringify(normalizeLabelMap(existing.label)) !== JSON.stringify(normalizeLabelMap(seed.label))
-  );
 }
 
 function normalizeReferenceItems(docs) {

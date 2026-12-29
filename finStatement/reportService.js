@@ -17,7 +17,7 @@ import {
   getItemLabelKey,
   getGroupLabelKey,
   SNAPSHOT_COLLECTIONS
-} from './inputItemsReference.js?v=20260801f';
+} from './inputItemsReference.js?v=20261229a';
 
 function localizeStructureItem(item) {
   const t = window.i18n?.t?.bind(window.i18n);
