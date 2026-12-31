@@ -47,6 +47,18 @@ import { setupPreferencesCloudSync, refreshPreferencesCloudSync } from './js/set
 import './js/accountActions.js?v=20261226b';
 import './cabinet/accountsUI.js?v=20261226b';
 import { claimHYC } from './HayatiCoin/hycService.js?v=20261226b';
+import { syncAgentWidget } from './components/agent/AgentDock.js?v=wafa1183d';
+
+// Assistant orb (HB-AGENT-5): shown on the cabinet main screen only; public
+// mode only (the widget never sends credentials or user data). Follows the
+// cabinet language switch via the languageChanged event.
+function syncCabinetAgentWidget() {
+  try {
+    const lang = window.i18n && typeof window.i18n.getCurrentLanguage === 'function' ? window.i18n.getCurrentLanguage() : 'ru';
+    syncAgentWidget({ path: '/', locale: lang });
+  } catch (_e) { /* the widget must never break the cabinet */ }
+}
+window.addEventListener('languageChanged', syncCabinetAgentWidget);
 const ME_API_URL = 'https://api.hayatibank.ru/api/me';
 const B24_WIDGET_STATE_KEY = 'cabinetB24WidgetHidden';
 const B24_TOGGLE_DELAY_MS = 115000;
@@ -393,6 +405,7 @@ window.addEventListener('DOMContentLoaded', async () => {
             userData = null;
           }
           showCabinet(userData || restored);
+          syncCabinetAgentWidget();
           refreshPreferencesCloudSync();
         } else {
           showAuthScreen('login');
@@ -409,6 +422,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         }
 
         showCabinet(userData || { uid: session.uid, email: session.email });
+        syncCabinetAgentWidget();
         refreshPreferencesCloudSync();
       }
     } else {
