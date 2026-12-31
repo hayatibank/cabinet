@@ -6,7 +6,7 @@
 
 // Bumped by sync-agent-widget (cache-busting token for /css/agent.css when the
 // site has no explicit <link> to it).
-export const AGENT_WIDGET_VERSION = 'wafa1183d';
+export const AGENT_WIDGET_VERSION = 'w0721cfa2';
 
 export const AGENT_STRINGS = {
   ru: {

@@ -11,17 +11,18 @@
 // conversation survives SPA navigation.
 
 import { AGENT_CONFIG } from './agent.config.js';
-import { AGENT_WIDGET_VERSION } from './agentStrings.js?v=wafa1183d';
-import { chat, t, loadConfig, refreshLocale, sendText, sendChip } from './agentChat.js?v=wafa1183d';
-import { createAgentOrb } from './AgentOrb.js?v=wafa1183d';
-import { createAgentPanel } from './AgentPanel.js?v=wafa1183d';
-import { createAgentLayout } from './agentLayout.js?v=wafa1183d';
+import { AGENT_WIDGET_VERSION } from './agentStrings.js?v=w0721cfa2';
+import { chat, t, loadConfig, refreshLocale, sendText, sendChip } from './agentChat.js?v=w0721cfa2';
+import { createAgentOrb } from './AgentOrb.js?v=w0721cfa2';
+import { createAgentPanel } from './AgentPanel.js?v=w0721cfa2';
+import { createAgentLayout } from './agentLayout.js?v=w0721cfa2';
 
 export const AGENT_ROUTES = AGENT_CONFIG.routes;
 
 const ui = {
   currentPath: '',
   mounted: false,
+  mounting: false,
   open: false,
   root: null,
   layout: null,
@@ -48,17 +49,49 @@ function syncViewport() {
   if (ui.mounted && ui.layout) ui.layout.syncViewport();
 }
 
-function ensureStyles() {
-  if (document.querySelector('link[href*="/css/agent.css"]')) return;
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = `/css/agent.css?v=${AGENT_WIDGET_VERSION}`;
-  document.head.appendChild(link);
+// Finds the site's stylesheet link (normally in <head>); creates one only if
+// the site has none. Returns null when the stylesheet is already loaded.
+function pendingStylesheet() {
+  let link = document.querySelector('link[href*="/css/agent.css"]');
+  if (link && link.sheet) return null;
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `/css/agent.css?v=${AGENT_WIDGET_VERSION}`;
+    document.head.appendChild(link);
+  }
+  return link;
 }
 
+// Never insert the dock DOM before its stylesheet is ready: an unstyled panel
+// would flash on screen for a frame (seen on cabinet / rko before the links
+// were added to their <head>).
 function ensureMounted() {
+  if (ui.mounted || ui.mounting || !chat.config) return;
+  const pending = pendingStylesheet();
+  if (pending) {
+    ui.mounting = true;
+    let settled = false;
+    const done = (ok) => {
+      if (settled) return;
+      settled = true;
+      ui.mounting = false;
+      pending.removeEventListener('load', onLoad);
+      pending.removeEventListener('error', onError);
+      // Never mount without styles: an unstyled dock would flash on screen.
+      if (ok) mountDock();
+    };
+    const onLoad = () => done(true);
+    const onError = () => done(false);
+    pending.addEventListener('load', onLoad);
+    pending.addEventListener('error', onError);
+    return;
+  }
+  mountDock();
+}
+
+function mountDock() {
   if (ui.mounted || !chat.config) return;
-  ensureStyles();
   const root = document.createElement('div');
   root.className = 'agent-dock';
   const orb = createAgentOrb({
