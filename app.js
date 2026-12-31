@@ -437,6 +437,7 @@ window.addEventListener('DOMContentLoaded', async () => {
           userData = null;
         }
         showCabinet(userData || restored);
+        syncCabinetAgentWidget();
         refreshPreferencesCloudSync();
         return;
       }
