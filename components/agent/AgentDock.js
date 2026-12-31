@@ -11,11 +11,11 @@
 // conversation survives SPA navigation.
 
 import { AGENT_CONFIG } from './agent.config.js';
-import { AGENT_WIDGET_VERSION } from './agentStrings.js?v=w0721cfa2';
-import { chat, t, loadConfig, refreshLocale, sendText, sendChip } from './agentChat.js?v=w0721cfa2';
-import { createAgentOrb } from './AgentOrb.js?v=w0721cfa2';
-import { createAgentPanel } from './AgentPanel.js?v=w0721cfa2';
-import { createAgentLayout } from './agentLayout.js?v=w0721cfa2';
+import { AGENT_WIDGET_VERSION } from './agentStrings.js?v=w1a520ed0';
+import { chat, t, loadConfig, refreshLocale, sendText, sendChip } from './agentChat.js?v=w1a520ed0';
+import { createAgentOrb } from './AgentOrb.js?v=w1a520ed0';
+import { createAgentPanel } from './AgentPanel.js?v=w1a520ed0';
+import { createAgentLayout } from './agentLayout.js?v=w1a520ed0';
 
 export const AGENT_ROUTES = AGENT_CONFIG.routes;
 

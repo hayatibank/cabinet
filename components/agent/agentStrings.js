@@ -6,7 +6,7 @@
 
 // Bumped by sync-agent-widget (cache-busting token for /css/agent.css when the
 // site has no explicit <link> to it).
-export const AGENT_WIDGET_VERSION = 'w0721cfa2';
+export const AGENT_WIDGET_VERSION = 'w1a520ed0';
 
 export const AGENT_STRINGS = {
   ru: {
@@ -14,6 +14,7 @@ export const AGENT_STRINGS = {
     close: 'Закрыть',
     send: 'Отправить',
     placeholder: 'Задайте вопрос...',
+    typing: 'Агент печатает...',
     rateLimited: 'Слишком много вопросов, попробуйте позже.',
     unavailable: 'Ассистент временно недоступен.',
   },
@@ -22,6 +23,7 @@ export const AGENT_STRINGS = {
     close: 'Close',
     send: 'Send',
     placeholder: 'Ask a question...',
+    typing: 'Agent is typing...',
     rateLimited: 'Too many questions, try again later.',
     unavailable: 'Assistant is temporarily unavailable.',
   },

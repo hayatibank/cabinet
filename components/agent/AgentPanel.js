@@ -137,6 +137,30 @@ export function createAgentPanel({ onClose, onSubmit, onChip }) {
         messagesEl.appendChild(row);
       }
 
+      // Typing status while the assistant is answering (never counted as an
+      // assistant bubble: its row has no .agent-msg--assistant class).
+      if (busy) {
+        const row = document.createElement('div');
+        row.className = 'agent-msg agent-msg--typing';
+        row.setAttribute('role', 'status');
+        const bubble = document.createElement('div');
+        bubble.className = 'agent-msg__bubble agent-typing';
+        const dots = document.createElement('span');
+        dots.className = 'agent-typing__dots';
+        dots.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 3; i += 1) {
+          const dot = document.createElement('span');
+          dot.className = 'agent-typing__dot';
+          dots.appendChild(dot);
+        }
+        const label = document.createElement('span');
+        label.className = 'agent-typing__label';
+        label.textContent = t('typing');
+        bubble.append(dots, label);
+        row.appendChild(bubble);
+        messagesEl.appendChild(row);
+      }
+
       // Quick-question chips.
       chipsEl.textContent = '';
       for (const chip of chips || []) {

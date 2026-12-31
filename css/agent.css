@@ -203,6 +203,70 @@
   color: var(--hb3d-text-primary, #edf2f0);
 }
 
+/* Typing status while the assistant is answering. Dots + text in an
+   assistant-style bubble so a slow reply never feels like nothing happened. */
+.agent-msg--typing .agent-msg__bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: none;
+  background: var(--hb3d-gold-soft, rgba(212, 189, 148, 0.12));
+  border: 1px solid var(--hb3d-border-gold, #d4af57);
+  border-bottom-left-radius: 4px;
+  color: var(--hb3d-text-muted, #bac7c2);
+  animation: agent-typing-in 160ms ease-out;
+}
+
+.agent-typing__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.agent-typing__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hb3d-gold-300, #d4bd94);
+  animation: agent-typing-dot 1.1s infinite ease-in-out;
+}
+
+.agent-typing__dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.agent-typing__dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.agent-typing__label {
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+@keyframes agent-typing-dot {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@keyframes agent-typing-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .agent-msg--error .agent-msg__bubble {
   background: var(--hb3d-danger-soft, rgba(180, 59, 42, 0.18));
   border: 1px solid var(--hb3d-danger-rim, rgba(231, 154, 132, 0.75));
@@ -381,5 +445,10 @@
   .agent-orb:hover,
   .agent-chip:hover:not(:disabled) {
     transform: none;
+  }
+
+  .agent-typing,
+  .agent-typing__dot {
+    animation: none;
   }
 }
